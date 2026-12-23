@@ -690,7 +690,7 @@ header a.cta-pill{min-height:46px}
 .share-ic{width:17px;height:17px;flex:0 0 auto}
 .shareOverlay{position:fixed;inset:0;background:rgba(4,10,24,.62);z-index:9998;display:flex;align-items:flex-end;justify-content:center;padding:16px}
 .shareSheet{background:#fff;color:#14213d;width:min(440px,100%);border-radius:20px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.35);font-family:inherit}
-.shareSheet h3{margin:0 36px 6px 0;font-size:20px;color:#0b2341}.shareSheet p{margin:0 0 16px;color:#5b6b82;font-size:14px;word-break:break-all}
+.shareStoryImg{width:112px;height:199px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 14px;border:2px solid #c9a86a}.shareSheet h3{margin:0 36px 6px 0;font-size:20px;color:#0b2341}.shareSheet p{margin:0 0 16px;color:#5b6b82;font-size:14px;word-break:break-all}
 .shareGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shareGrid a,.shareGrid button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:11px 12px;border:1px solid #d8e0ec;border-radius:12px;background:#f7f9fc;color:#0b2341;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
 .shareClose{float:right;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#42526b;padding:4px 8px}
 .shareCopied{margin-top:12px!important;color:#14743c!important;font-weight:700}
@@ -1112,12 +1112,13 @@ updateFloat();
 <script id="project-share-js">
 (function(){
 var base='https://chiranthanrealty.venthancs.com';
-function shareData(btn){var id=btn.getAttribute('data-share-id');return{title:btn.getAttribute('data-share-title'),text:btn.getAttribute('data-share-text'),url:base+'/#'+id};}
+function shareData(btn){var id=btn.getAttribute('data-share-id');return{id:id,title:btn.getAttribute('data-share-title'),text:btn.getAttribute('data-share-text'),url:base+'/#'+id,story:base+'/story/'+id+'-story.svg'};}
 function fallback(d){
  var old=document.querySelector('.shareOverlay');if(old)old.remove();
  var ov=document.createElement('div');ov.className='shareOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Share '+d.title);
  var enc=encodeURIComponent,full=d.title+' — '+d.text+' '+d.url;
- ov.innerHTML='<div class="shareSheet"><button class="shareClose" aria-label="Close share menu">&times;</button><h3>Share '+d.title+'</h3><p>'+d.url+'</p><div class="shareGrid">'
+ ov.innerHTML='<div class="shareSheet"><button class="shareClose" aria-label="Close share menu">&times;</button><img class="shareStoryImg" src="'+d.story+'" alt="'+d.title+' Instagram Story preview"><h3>Share '+d.title+'</h3><p>'+d.url+'</p><div class="shareGrid">'
+ +'<button type="button" data-story>Instagram Story</button>'
  +'<button type="button" data-copy>Copy Link</button>'
  +'<a target="_blank" rel="noopener" href="https://wa.me/?text='+enc(full)+'">WhatsApp</a>'
  +'<a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc(d.url)+'&text='+enc(d.title+' — '+d.text)+'">Telegram</a>'
@@ -1129,6 +1130,20 @@ function fallback(d){
  function esc(e){if(e.key==='Escape')close();}
  document.addEventListener('keydown',esc);
  ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.shareClose'))close();});
+ ov.querySelector('[data-story]').addEventListener('click',function(){
+   var msg=ov.querySelector('.shareCopied');msg.textContent='Preparing story image...';
+   fetch(d.story).then(function(r){return r.blob();}).then(function(svgBlob){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=1080;c.height=1920;c.getContext('2d').drawImage(img,0,0,1080,1920);c.toBlob(function(b){b?res(b):rej(new Error('convert'));},'image/jpeg',0.92);};img.onerror=rej;img.src=URL.createObjectURL(svgBlob);});}).then(function(blob){
+     var file=new File([blob],d.id+'-story.jpg',{type:'image/jpeg'});
+     if(navigator.canShare&&navigator.canShare({files:[file]})){
+       return navigator.share({files:[file],title:d.title,text:d.title+' - '+d.text+' '+d.url}).then(function(){msg.textContent='Choose Instagram, then Story. Add the link sticker: '+d.url;});
+     }
+     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=d.id+'-story.jpg';document.body.appendChild(a);a.click();a.remove();
+     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(d.url);
+     msg.textContent='Story image downloaded and link copied. Open Instagram > Story > upload this image > add Link sticker and paste the link.';
+   }).catch(function(e){if(e&&e.name==='AbortError'){msg.textContent='';return;}
+     var a=document.createElement('a');a.href=d.story;a.download=d.id+'-story.jpg';document.body.appendChild(a);a.click();a.remove();
+     msg.textContent='Story image downloading. Open Instagram > Story > upload it > add Link sticker: '+d.url;});
+ });
  ov.querySelector('[data-copy]').addEventListener('click',function(){
    var done=function(){ov.querySelector('.shareCopied').textContent='Link copied. Paste it in any chat, story or post.';};
    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d.url).then(done,function(){window.prompt('Copy this project link:',d.url);});}
@@ -1139,8 +1154,7 @@ function fallback(d){
 document.querySelectorAll('.shareBtn').forEach(function(btn){
  btn.addEventListener('click',function(){
   var d=shareData(btn);
-  if(navigator.share){navigator.share(d).catch(function(e){if(!e||e.name!=='AbortError')fallback(d);});}
-  else fallback(d);
+  fallback(d);
  });
 });
 function openProject(){
