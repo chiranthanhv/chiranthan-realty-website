@@ -1,6 +1,6 @@
 # Chiranthan Realty Website
 
-Premium marketing website for Chiranthan Realty, Mysuru — marketing and digital-presence partner for SLV Developers Mysore projects (MyScape, MyDhāma, MyVista, SLV Enclave, Prithvi Enclave).
+Premium marketing website for Chiranthan Realty, Mysuru — marketing and digital-presence partner for SLV Developers Mysore projects (MyScape, MyDhāma, MyVista, SLV Enclave).
 
 Static site: `index.html` (self-contained). Hosted on Netlify.
 
