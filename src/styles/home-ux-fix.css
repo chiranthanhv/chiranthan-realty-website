@@ -1,0 +1,7 @@
+/* UX audit fix 2026-12-27: blog-nav class issues checked site-wide */
+:focus-visible{outline:3px solid #c9a86a;outline-offset:2px}
+.nav nav a{font-size:.82rem}
+.chip{font-size:.8rem}
+.btn{font-size:.82rem;min-height:48px}
+summary,footer a,.footLinks a{min-height:44px}
+@media(max-width:640px){.chip{flex:1 1 42%;justify-content:center;text-align:center}}

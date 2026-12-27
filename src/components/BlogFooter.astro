@@ -1,0 +1,7 @@
+---
+const links = [
+  ['Home', '/'], ['Projects', '/#projects'], ['Documents', '/#documents'],
+  ['FAQ', '/#faq'], ['Contact', '/#enquire'],
+];
+---
+<footer><div class="wrap"><div>Chiranthan Realty markets SLV Developers projects and handles digital presence. Projects belong to SLV Developers.<br />Call / WhatsApp: <a href="tel:+919019174520">9019174520</a></div><div>{links.map(([t, u]) => <a href={u}>{t}</a>)}<a href="/blog/">Blog</a></div></div></footer>

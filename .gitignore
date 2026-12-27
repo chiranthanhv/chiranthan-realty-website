@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+# Copied into public/ by scripts/copy-assets.mjs at build time (prebuild).
+# Sources stay at brochures/, story/, blog/posts.json, robots.txt in the repo;
+# the copies are build artefacts, not committed (PDFs are binary).
+public/brochures/
+public/story/
+public/blog/
+public/robots.txt
+public/sitemap.xml

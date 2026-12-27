@@ -1,0 +1,18 @@
+---
+import '../styles/blog.css';
+import BlogHeader from '../components/BlogHeader.astro';
+import BlogFooter from '../components/BlogFooter.astro';
+const { title, description, canonical, schema } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title><meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="article" /><meta property="og:title" content={title} />
+<meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary" />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>}
+</head>
+<body><BlogHeader /><slot /><BlogFooter />
+<script>import '../scripts/blog.js';</script>
+</body></html>

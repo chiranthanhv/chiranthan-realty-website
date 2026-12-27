@@ -1,0 +1,19 @@
+{
+  "name": "chiranthan-realty-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prebuild": "node scripts/copy-assets.mjs",
+    "dev": "node scripts/copy-assets.mjs && astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "leaflet": "1.9.4"
+  }
+}

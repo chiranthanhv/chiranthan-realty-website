@@ -1,0 +1,8 @@
+---
+const { post, dateLabel } = Astro.props;
+const searchText = (post.title + ' ' + post.excerpt + ' ' + post.keywords.join(' ')).toLowerCase();
+---
+<article class="card" data-cat={post.category} data-text={searchText}>
+<div class="meta">{post.category} · {post.readingTime}</div>
+<h2><a href={`/blog/${post.slug}/`}>{post.title}</a></h2><p>{post.excerpt}</p>
+<div class="meta">{dateLabel}</div><a class="read" href={`/blog/${post.slug}/`}>Read article →</a></article>

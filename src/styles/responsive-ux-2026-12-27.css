@@ -1,0 +1,84 @@
+/* Responsiveness + UX pass 2026-12-27: 320-1440, tap targets, equal heights */
+img{object-fit:cover}
+.nav .brand img,footer img.logo,.slv-logo-img{object-fit:contain}
+.menuBtn{border-radius:12px;align-items:center;justify-content:center}
+.menuBtn .ic{width:22px;height:22px}
+.nav nav a{position:relative}
+.nav nav a.active{color:var(--gold2)}
+.nav nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--gold);border-radius:2px}
+.card .thumb{aspect-ratio:16/10;flex:none}
+.card .thumb img{width:100%;height:100%}
+#mysthala .thumb img{width:auto;max-width:82%;max-height:72%;height:auto;object-fit:contain}
+.card .foot .enq,.card .foot .shareBtn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.card .foot .shareBtn{color:var(--gold2);border-color:rgba(201,168,106,.55);padding:12px 20px}
+.reelCard{display:flex;flex-direction:column;height:100%}
+.reelCard>span:last-child{margin-top:auto}
+.split .txt{width:100%}
+.shareSheet{max-height:calc(100dvh - 32px);overflow-y:auto}
+.shareClose{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
+.legal a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}
+form input[aria-invalid="true"]{border-color:#e07856;box-shadow:0 0 0 3px rgba(224,120,86,.2)}
+.backTop{position:fixed;right:22px;bottom:96px;z-index:59;width:48px;height:48px;border-radius:50%;
+ border:1px solid var(--line);background:rgba(12,12,12,.92);color:var(--gold2);cursor:pointer;
+ display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(10px);
+ transition:.3s;box-shadow:0 14px 32px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+.backTop.show{opacity:1;pointer-events:auto;transform:none}
+.backTop svg{width:20px;height:20px}
+img[data-clone-src]:not([src]){opacity:0}
+@media(min-width:961px){
+ #slv-enclave{grid-column:span 6;flex-direction:row}
+ #slv-enclave .thumb{flex:1.15;aspect-ratio:auto;min-height:300px}
+ #slv-enclave .body{flex:1;justify-content:center}
+}
+@media(max-width:980px){
+ .nav nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;
+  max-height:calc(100dvh - 72px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:#0c0c0c;padding:6px clamp(18px,4vw,22px) 16px;border-bottom:1px solid var(--line)}
+ .nav nav.open{display:flex}
+ .nav nav a{padding:15px 0;min-height:52px;border-bottom:1px solid rgba(201,168,106,.12)}
+ .nav nav a.active::after{left:0;right:auto;width:34px;bottom:8px}
+ .nav nav a.navCta{display:flex;color:var(--gold2);font-weight:600;justify-content:flex-start;margin-top:12px}
+ .menuBtn{display:inline-flex}
+}
+@media(max-width:700px){.card .thumb{aspect-ratio:16/9}}
+@media(max-width:640px){
+ .nav nav{top:64px;max-height:calc(100dvh - 64px)}
+ .backTop{right:16px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .card .foot{gap:10px}
+ .card .foot .price{flex:1 1 100%}
+ .card .foot .enq{flex:1 1 42%;width:auto;padding:12px 14px}
+ .card .foot .brochureBtn{order:3;flex:1 1 100%}
+ .card .foot .shareBtn{flex:1 1 42%}
+ .heroMeta b{white-space:normal}
+}
+@media(max-width:560px){
+ .trust .wrap{grid-template-columns:1fr;gap:6px;padding-top:14px;padding-bottom:14px}
+ .trust div{align-items:center;padding:6px 0}
+ .trust .slv-logo-img{width:44px!important;height:40px!important}
+}
+@media(max-width:430px){
+ .heroMeta{padding:2px 14px 12px;gap:0 10px}
+ .heroMeta b{font-size:1.12rem}
+ .heroMeta span{font-size:.58rem;letter-spacing:.1em}
+ .eyebrow{letter-spacing:.18em;font-size:.66rem}
+ .shareGrid{grid-template-columns:1fr}
+ .shareOverlay{padding:10px}
+ .shareSheet{padding:18px}
+ .facts{grid-template-columns:1fr 1fr}
+ .cardLinks{gap:6px 18px}
+}
+@media(max-width:360px){
+ .wrap{padding:0 14px}
+ .brand b{font-size:.82rem}
+ .brand span{letter-spacing:.26em}
+ .nav .brand img{width:36px;height:36px}
+ .hero h1{font-size:2.25rem}
+ .chip{padding:10px 8px;letter-spacing:.08em}
+ .card .body{padding:22px 16px 24px}
+ .footCta a.cta-pill{flex-basis:100%}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .backTop{bottom:16px}
+ .shareStoryImg{width:84px;height:149px}
+}
+@media(prefers-reduced-motion:reduce){.backTop{transition:none}}

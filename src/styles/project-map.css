@@ -1,0 +1,154 @@
+/* Interactive project map (#map) — premium CR black/gold, 320-1440. */
+.mapSec{background:linear-gradient(180deg,var(--black),#100e0a 35%,var(--black))}
+.mapTools{display:grid;gap:14px;margin:34px 0 6px}
+.mapSearch label{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;color:var(--gold);margin:0 0 8px}
+.mapSearch input{width:min(520px,100%);min-height:52px;padding:12px 18px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ivory);font-size:1rem}
+.mapSearch input::placeholder{color:#9d937c}
+.mapSearch input:focus{border-color:var(--gold2);outline:none;box-shadow:0 0 0 3px rgba(201,168,106,.22)}
+.mapFilterRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mapFilterLabel{letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;color:var(--muted);min-width:118px}
+.mapChip{background:none;border:1px solid var(--line);color:var(--muted);padding:10px 18px;min-height:44px;
+  letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;cursor:pointer;border-radius:999px;transition:.2s}
+.mapChip:hover{border-color:var(--gold);color:var(--gold2)}
+.mapChip[aria-pressed="true"]{background:var(--gold);color:#181106;border-color:var(--gold);font-weight:600}
+.mapCount{color:var(--muted);font-size:.92rem;margin:14px 0 0}
+
+.mapLayout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;margin-top:22px;align-items:start}
+.mapShell{position:relative;border:1px solid rgba(201,168,106,.35);background:#141310;overflow:hidden}
+.mapCanvas{height:560px;width:100%;background:#191712;z-index:0}
+.mapShell:fullscreen{background:var(--black)}
+.mapShell:fullscreen .mapCanvas{height:100%}
+.mapPlaceholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px;color:var(--muted);pointer-events:none}
+.mapPlaceholder strong{font-family:var(--serif);font-size:1.6rem;color:var(--gold2);font-weight:500}
+.mapPlaceholder p{margin:6px 0;max-width:38ch}
+.mapShell.mapReady .mapPlaceholder{display:none}
+.mapControls{position:absolute;top:12px;left:12px;right:12px;z-index:600;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.mapControls>*{pointer-events:auto}
+.mapLayerToggle{display:flex;border:1px solid rgba(201,168,106,.5);border-radius:999px;overflow:hidden;background:rgba(12,12,12,.88)}
+.mapCtlBtn{min-height:44px;padding:10px 16px;border:1px solid rgba(201,168,106,.5);border-radius:999px;
+  background:rgba(12,12,12,.88);color:var(--ivory);letter-spacing:.1em;text-transform:uppercase;
+  font-size:.7rem;font-weight:600;cursor:pointer}
+.mapLayerToggle .mapCtlBtn{border:none;border-radius:0;background:transparent}
+.mapCtlBtn[aria-pressed="true"]{background:var(--gold);color:#181106}
+.mapStatus{position:absolute;left:12px;bottom:26px;z-index:600;margin:0;max-width:min(420px,calc(100% - 24px));
+  background:rgba(12,12,12,.9);border:1px solid var(--line);color:var(--gold2);padding:10px 14px;
+  border-radius:12px;font-size:.86rem;display:none}
+.mapStatus.show{display:block}
+
+/* Leaflet chrome, restyled to brand (attribution stays visible). */
+.mapCanvas .leaflet-control-attribution{background:rgba(12,12,12,.82);color:#c9c0ab;font-size:10px;padding:2px 6px}
+.mapCanvas .leaflet-control-attribution a{color:var(--gold2)}
+.mapCanvas .leaflet-bar{border:1px solid rgba(201,168,106,.5);box-shadow:none}
+.mapCanvas .leaflet-bar a{background:rgba(12,12,12,.9);color:var(--gold2);width:44px;height:44px;line-height:44px;border-bottom-color:rgba(201,168,106,.3)}
+.mapCanvas .leaflet-bar a:hover{background:#241f14}
+.mapCanvas .leaflet-popup-content-wrapper{background:#141310;color:var(--ivory);border:1px solid var(--gold);
+  border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.mapCanvas .leaflet-popup-tip{background:#141310;border:1px solid var(--gold)}
+.mapCanvas .leaflet-popup-content{margin:16px 18px;font-family:var(--sans);line-height:1.5;min-width:230px}
+.mapCanvas .leaflet-popup-close-button{color:var(--gold2)!important;width:44px!important;height:44px!important;
+  font-size:22px!important;line-height:44px!important}
+.mapPopup h3{font-family:var(--serif);font-size:1.45rem;color:var(--gold2);margin:0 28px 2px 0}
+.mapPopup .popArea{color:var(--muted);margin:0 0 8px;font-size:.9rem}
+.mapPopup .popMeta{margin:0 0 6px;font-size:.9rem}
+.mapPopup .popPrice{margin:8px 0 2px}
+.mapPopup .popPrice strong{font-family:var(--serif);font-size:1.3rem;color:var(--gold2);display:block;line-height:1.15}
+.mapPopup .popPrice small,.mapPopup .popPin{color:var(--muted);font-size:.82rem}
+.mapPopup .popDist{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.mapPopup .popActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mapPopup .popActions a,.mapPopup .popActions button{display:inline-flex;align-items:center;min-height:44px;
+  padding:10px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);background:transparent;
+  text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem;font-weight:600;cursor:pointer}
+.mapPopup .popActions a.popWa{background:var(--green);border-color:var(--green);color:#06280f}
+.mapDistChip{border:1px solid rgba(201,168,106,.4);color:var(--gold2);border-radius:999px;
+  padding:4px 10px;font-size:.74rem;letter-spacing:.04em;white-space:nowrap}
+
+/* Premium divIcon markers (no default Leaflet marker images). */
+.mapCanvas .crMarker,.mapCanvas .crPin{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.crPinDot{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:linear-gradient(135deg,var(--gold2),var(--gold));border:2px solid #141005;
+  box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.crPinLabel{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:rgba(12,12,12,.9);border:1px solid var(--line);color:var(--ivory);border-radius:999px;
+  padding:3px 10px;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.04em}
+.crMarker.isApprox .crPinDot{background:rgba(12,12,12,.85);border-color:var(--gold2)}
+.crMarker.isActive .crPinDot{width:24px;height:24px;background:var(--gold2);box-shadow:0 0 0 6px rgba(201,168,106,.35),0 6px 18px rgba(0,0,0,.6)}
+.crMarker.isActive .crPinLabel{background:var(--gold);color:#181106;border-color:var(--gold)}
+.crLandmark{background:none;border:none}
+.crLandmarkDot{width:12px;height:12px;border-radius:50%;background:#f7f2e7;border:2px solid #141005;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.crLandmarkLabel{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:rgba(247,242,231,.92);color:#241f14;border-radius:999px;padding:2px 8px;
+  font-family:var(--sans);font-size:.66rem;font-weight:600}
+.crUserDot{width:18px;height:18px;border-radius:50%;background:#4da3ff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(77,163,255,.3)}
+
+/* Side panel (desktop) / bottom-sheet style snap cards (mobile). */
+.mapList{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-height:560px;overflow-y:auto;
+  padding-right:4px;scrollbar-width:thin}
+.mapList>li{min-width:0}
+.mapCard{background:var(--panel);border:1px solid rgba(201,168,106,.18);transition:border-color .25s}
+.mapCard.isActive{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.mapCard[hidden]{display:none}
+.mapCardMain{display:block;width:100%;text-align:left;background:none;border:none;color:inherit;cursor:pointer;
+  padding:18px 18px 8px;min-height:44px}
+.mapCardTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mapCardName{font-family:var(--serif);font-size:1.55rem;line-height:1.1;color:var(--ivory)}
+.mapPinBadge{flex:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:4px 10px;
+  font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.mapPinBadge[data-pin="none"]{color:var(--muted)}
+.mapCardArea{display:block;color:var(--gold2);margin:6px 0 2px;font-size:.95rem}
+.mapCardMeta,.mapCardSizes{display:block;color:var(--muted);font-size:.88rem}
+.mapDistChips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.mapCardPrice{display:block;margin:12px 0 2px}
+.mapCardPrice strong{font-family:var(--serif);font-size:1.4rem;color:var(--gold2);display:block;line-height:1.15}
+.mapCardPrice small{color:var(--muted);font-size:.82rem}
+.mapCardPinNote{display:block;color:#9d937c;font-size:.8rem;margin:6px 0 8px}
+.mapCardActions{display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px 18px;border-top:1px solid rgba(201,168,106,.14)}
+.mapCardActions a,.mapCardActions button{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;
+  border:1px solid rgba(201,168,106,.5);border-radius:999px;color:var(--gold2);background:transparent;
+  text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem;font-weight:600;cursor:pointer}
+.mapCardActions a:first-child{background:var(--green);border-color:var(--green);color:#06280f}
+.mapCardActions a:hover,.mapCardActions button:hover{border-color:var(--gold2)}
+.mapEmpty{color:var(--muted);margin:18px 0 0}
+.mapEmpty button{min-height:44px;background:none;border:1px solid var(--gold);border-radius:999px;
+  color:var(--gold2);padding:10px 18px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;font-weight:600}
+.mapLandmarkList{margin-top:26px;border-top:1px solid rgba(201,168,106,.16)}
+.mapLandmarkList summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gold2);
+  letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;font-weight:600}
+.mapLandmarkList ul{color:var(--muted);margin:6px 0 0;padding-left:20px}
+.mapLandmarkList li{margin:6px 0}
+
+/* Keep the 9-link header (with Map) on one line; burger below 981px. */
+@media(min-width:981px){
+  .nav{gap:20px}.nav nav{gap:16px}.nav nav a{font-size:.78rem}
+  .nav .btn{padding-left:20px;padding-right:20px}
+}
+@media(min-width:981px) and (max-width:1180px){
+  .nav{gap:14px}.nav nav{gap:13px}.nav nav a{font-size:.76rem;letter-spacing:.12em}
+}
+
+@media(max-width:960px){
+  .mapLayout{grid-template-columns:minmax(0,1fr)}
+  .mapCanvas{height:440px}
+  .mapList{display:flex;gap:14px;max-height:none;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;padding:2px 2px 14px;-webkit-overflow-scrolling:touch}
+  .mapList>li{flex:0 0 min(320px,86vw);scroll-snap-align:start;display:flex}
+  .mapCard{flex:1;display:flex;flex-direction:column}
+  .mapCardMain{flex:1}
+}
+@media(max-width:640px){
+  .mapCanvas{height:380px}
+  .mapFilterLabel{min-width:0;flex:1 1 100%}
+  .mapChip{flex:1 1 42%;justify-content:center;text-align:center}
+  .mapControls{top:8px;left:8px;right:8px}
+  .mapCtlBtn{padding:10px 12px}
+}
+@media(max-width:400px){
+  .mapCanvas{height:340px}
+  .mapCardName{font-size:1.35rem}
+  .mapCardMain{padding:16px 14px 6px}
+  .mapCardActions{padding:10px 14px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mapCard,.mapChip{transition:none}
+}
