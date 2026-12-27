@@ -1,4 +1,4 @@
-const CACHE='cr-slv-crm-v5';
+const CACHE='cr-slv-crm-v6';
 const BASE=new URL('./',self.location.href).pathname;
 const SHELL=['','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/cr-transparent.png','icons/slv-transparent.png'].map(p=>BASE+p);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
