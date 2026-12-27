@@ -13,10 +13,86 @@
 <link rel="manifest" href="manifest.webmanifest"/>
 <link rel="icon" href="/.netlify/functions/crm-icon?name=icon-192.png"/>
 <link rel="apple-touch-icon" href="/.netlify/functions/crm-icon?name=apple-touch-icon.png"/>
-  <script type="module" crossorigin src="/crm/assets/index-DAv8No1h.js"></script>
+<style>
+  html,body{margin:0;background:#0c0c0c;color:#f5f0e6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  #crm-loading{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;box-sizing:border-box}
+  #crm-loading .mark{font-family:Georgia,serif;font-size:30px;letter-spacing:.04em;color:#c9a86a}
+  #crm-loading p{margin:0;color:#cfc7b4;font-size:15px;line-height:1.5;max-width:340px}
+  #crm-loading .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(201,168,106,.25);border-top-color:#c9a86a;animation:crmspin .9s linear infinite}
+  @keyframes crmspin{to{transform:rotate(360deg)}}
+  #crm-loading button{appearance:none;border:1px solid #c9a86a;background:#c9a86a;color:#0c0c0c;font-size:16px;font-weight:600;padding:13px 22px;border-radius:12px;min-height:48px;cursor:pointer}
+  #crm-loading button.secondary{background:transparent;color:#c9a86a}
+  #crm-loading .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style>
+  <script type="module" crossorigin src="/crm/assets/index-Ba8HjREz.js"></script>
   <link rel="stylesheet" crossorigin href="/crm/assets/index-BYjlOhuY.css">
 </head>
 <body>
-<div id="root"></div>
+<div id="root">
+  <div id="crm-loading" role="status" aria-live="polite">
+    <div class="mark">CR · SLV CRM</div>
+    <div class="spin" aria-hidden="true"></div>
+    <p>Loading your dashboard from saved JSON…</p>
+  </div>
+</div>
+<script>
+  // Boot watchdog: if the app bundle is stale/missing (old cached HTML after a
+  // deploy) the screen must never stay blank. Show recovery actions instead.
+  // Clear-cache here removes ONLY service workers + Cache Storage; local CRM
+  // data and PIN in localStorage are preserved.
+  (function () {
+    var shown = false;
+    function clearCacheAndReload() {
+      var done = function () { location.replace(location.pathname + '?v=' + Date.now()); };
+      var jobs = [];
+      try {
+        if ('serviceWorker' in navigator) {
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          }).catch(function () {}));
+        }
+        if ('caches' in window) {
+          jobs.push(caches.keys().then(function (keys) {
+            return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+          }).catch(function () {}));
+        }
+      } catch (e) { /* fall through to reload */ }
+      Promise.all(jobs).then(done, done);
+      setTimeout(done, 2500);
+    }
+    window.__CRM_CLEAR_CACHE__ = clearCacheAndReload;
+    function showRecovery() {
+      if (shown || window.__CRM_BOOTED__) return;
+      shown = true;
+      var el = document.getElementById('crm-loading');
+      if (!el) return;
+      el.innerHTML =
+        '<div class="mark">CR · SLV CRM</div>' +
+        '<p>The app did not finish loading. This usually happens when an old cached version is on the phone after an update.</p>' +
+        '<p>Tap Clear cache &amp; reload. Your leads and PIN saved on this phone will not be deleted.</p>' +
+        '<div class="row"><button id="crm-clear" type="button">Clear cache &amp; reload</button>' +
+        '<button id="crm-reload" type="button" class="secondary">Reload</button></div>';
+      document.getElementById('crm-clear').addEventListener('click', clearCacheAndReload);
+      document.getElementById('crm-reload').addEventListener('click', function () { location.reload(); });
+    }
+    window.__CRM_SHOW_RECOVERY__ = showRecovery;
+    setTimeout(showRecovery, 7000);
+    window.addEventListener('error', function (e) {
+      var t = e && e.target;
+      if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) setTimeout(showRecovery, 400);
+    }, true);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'crm-stale-asset') {
+          try {
+            if (sessionStorage.getItem('crm-stale-reload')) { showRecovery(); return; }
+            sessionStorage.setItem('crm-stale-reload', '1');
+          } catch (err) { /* ignore */ }
+          location.replace(location.pathname + '?v=' + Date.now());
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>
