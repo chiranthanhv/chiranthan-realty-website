@@ -90,3 +90,26 @@ test('reply-to only with consented visitor email', () => {
   assert.equal(buildEmail({ ...convo, lead: { ...convo.lead, email: 'visitor@example.test', consent: false } }).replyTo, undefined);
   assert.equal(buildEmail(convo).replyTo, undefined);
 });
+test('chat lead also saves to CRM Mongo; email still works if Mongo fails', async () => {
+  const event = { httpMethod: 'POST', headers: { 'x-forwarded-for': '10.2.2.2' },
+    body: JSON.stringify({ conversation: convo, website: '', startedAt: Date.now() - 10000 }) };
+  const env = { GMAIL_USER: 'owner@gmail.example', GMAIL_APP_PASSWORD: 'abcd efgh ijkl mnop',
+    CHAT_EMAIL_TO: 'owner@gmail.example', MONGODB_URI: 'mongodb+srv://fake.invalid/x' };
+  const transport = { sendMail: async () => {} };
+  let savedConvo = null;
+  const ok = await handler(event, {}, { env, transport,
+    saveToCrm: async (c) => { savedConvo = c; return { saved: true, brand: 'chiranthan-realty' }; } });
+  assert.equal(JSON.parse(ok.body).emailed, true);
+  assert.equal(JSON.parse(ok.body).savedToCrm, true);
+  assert.equal(savedConvo.id, convo.id);
+  const mongoDown = await handler(event, {}, { env, transport,
+    saveToCrm: async () => ({ saved: false, reason: 'mongo_failed' }) });
+  assert.equal(JSON.parse(mongoDown.body).emailed, true);
+  assert.equal(JSON.parse(mongoDown.body).savedToCrm, false);
+  const emailOff = await handler(event, {}, { env: { MONGODB_URI: env.MONGODB_URI },
+    saveToCrm: async () => ({ saved: true, brand: 'chiranthan-realty' }) });
+  assert.equal(JSON.parse(emailOff.body).savedToCrm, true);
+  assert.equal(JSON.parse(emailOff.body).emailed, false);
+  const status = await handler({ httpMethod: 'GET', headers: {} }, {}, { env });
+  assert.equal(JSON.parse(status.body).crmConfigured, true);
+});

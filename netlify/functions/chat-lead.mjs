@@ -4,7 +4,11 @@
 // settings, scope: Functions): GMAIL_USER, GMAIL_APP_PASSWORD (Google
 // App Password, requires 2-Step Verification), CHAT_EMAIL_TO.
 // Never hardcode an email address or password.
+// When MONGODB_URI is set, the lead + transcript summary are also saved to
+// MongoDB (db chiranthan_crm, collection leads) for the CRM PWA. Email still
+// sends if MongoDB fails, and the lead still saves if email is not configured.
 import nodemailer from 'nodemailer';
+import { saveChatLeadToMongo } from './crm-api.mjs';
 const rate = new Map();
 const json = (statusCode, body) => ({ statusCode, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }, body: JSON.stringify(body) });
 const clean = (s, max = 2000) => String(s ?? '').replace(/<[^>]*>/g, '').slice(0, max);
@@ -69,7 +73,8 @@ async function sendEmail(email, env, deps) {
 export async function handler(event, context, deps = {}) {
   const env = deps.env || process.env;
   if (event.httpMethod === 'GET')
-    return json(200, { ok: true, provider: 'gmail', emailConfigured: gmailConfigured(env) });
+    return json(200, { ok: true, provider: 'gmail', emailConfigured: gmailConfigured(env),
+      crmConfigured: Boolean(env.MONGODB_URI) });
   if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' });
   if ((event.body || '').length > 65536) return json(413, { ok: false, error: 'too_large' });
   const ip = event.headers?.['x-nf-client-connection-ip'] || event.headers?.['x-forwarded-for'] || 'unknown';
@@ -82,11 +87,17 @@ export async function handler(event, context, deps = {}) {
   const error = validatePayload(body);
   if (error) return json(error === 'spam_honeypot' ? 200 : 400, { ok: false, emailed: false, error });
   const email = buildEmail(body.conversation);
+  // Save to CRM first (never throws); email outcome is reported separately.
+  const crm = await (deps.saveToCrm || saveChatLeadToMongo)(body.conversation, env, deps);
   try {
     const provider = await sendEmail(email, env, deps);
-    if (!provider) return json(202, { ok: true, emailed: false, queued: true, reason: 'email_not_configured' });
-    return json(200, { ok: true, emailed: true, provider });
+    if (!provider) {
+      if (crm.saved) return json(200, { ok: true, emailed: false, savedToCrm: true, reason: 'email_not_configured' });
+      return json(202, { ok: true, emailed: false, savedToCrm: false, queued: true, reason: 'email_not_configured' });
+    }
+    return json(200, { ok: true, emailed: true, provider, savedToCrm: crm.saved });
   } catch (e) {
-    return json(502, { ok: false, emailed: false, queued: true, error: 'email_provider_failed' });
+    if (crm.saved) return json(200, { ok: true, emailed: false, savedToCrm: true, error: 'email_provider_failed' });
+    return json(502, { ok: false, emailed: false, savedToCrm: false, queued: true, error: 'email_provider_failed' });
   }
 }

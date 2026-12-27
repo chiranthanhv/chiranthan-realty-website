@@ -20,6 +20,18 @@
   status = 200
 
 [[redirects]]
+  from = "/api/crm-health"
+  to = "/.netlify/functions/crm-api?action=health"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/crm-api"
+  to = "/.netlify/functions/crm-api"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/crm/icons/icon-192.png"
   to = "/.netlify/functions/crm-icon?name=icon-192.png"
   status = 200
