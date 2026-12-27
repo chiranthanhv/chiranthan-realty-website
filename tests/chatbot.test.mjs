@@ -64,13 +64,29 @@ test('email payload + validation', () => {
   assert.equal(validatePayload({ conversation: convo, website: '', startedAt: Date.now() - 10000 }), null);
   assert.equal(validatePayload({ conversation: convo, website: 'spam' }), 'spam_honeypot');
 });
-test('email handler mock provider + not configured', async () => {
+test('email handler Gmail mock transport + not configured', async () => {
   const event = { httpMethod: 'POST', headers: {}, body: JSON.stringify({ conversation: convo, website: '', startedAt: Date.now() - 10000 }) };
-  let sent = null;
-  const ok = await handler(event, {}, { env: { RESEND_API_KEY: 'test', CHAT_EMAIL_TO: 'owner@example.test', CHAT_EMAIL_FROM: 'chat@example.test' },
-    fetchFn: async (url, opts) => { sent = { url, opts }; return { ok: true, status: 200 }; } });
+  let sent = null, transportOpts = null;
+  const env = { GMAIL_USER: 'owner@gmail.example', GMAIL_APP_PASSWORD: 'abcd efgh ijkl mnop', CHAT_EMAIL_TO: 'owner@gmail.example' };
+  const ok = await handler(event, {}, { env,
+    createTransport: (opts) => { transportOpts = opts; return { sendMail: async (mail) => { sent = mail; } }; } });
   assert.equal(JSON.parse(ok.body).emailed, true);
-  assert.match(sent.opts.body, /Transcript/);
-  const queued = await handler(event, {}, { env: {}, fetchFn: async () => ({ ok: true }) });
+  assert.equal(JSON.parse(ok.body).provider, 'gmail');
+  assert.equal(transportOpts.host, 'smtp.gmail.com');
+  assert.equal(transportOpts.auth.pass, 'abcdefghijklmnop');
+  assert.equal(sent.from, 'owner@gmail.example');
+  assert.equal(sent.to, 'owner@gmail.example');
+  assert.match(sent.subject, /myscape/);
+  assert.match(sent.text, /Transcript:/);
+  const status = await handler({ httpMethod: 'GET', headers: {} }, {}, { env });
+  assert.equal(JSON.parse(status.body).emailConfigured, true);
+  const queued = await handler(event, {}, { env: {} });
   assert.equal(JSON.parse(queued.body).reason, 'email_not_configured');
+  const statusOff = await handler({ httpMethod: 'GET', headers: {} }, {}, { env: {} });
+  assert.equal(JSON.parse(statusOff.body).emailConfigured, false);
+});
+test('reply-to only with consented visitor email', () => {
+  assert.equal(buildEmail({ ...convo, lead: { ...convo.lead, email: 'visitor@example.test' } }).replyTo, 'visitor@example.test');
+  assert.equal(buildEmail({ ...convo, lead: { ...convo.lead, email: 'visitor@example.test', consent: false } }).replyTo, undefined);
+  assert.equal(buildEmail(convo).replyTo, undefined);
 });

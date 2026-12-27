@@ -28,31 +28,45 @@ to `/api/conversations` and store in `conversations`/`leads` tables.
 
 **No MongoDB needed for v1.** Knowledge is grouped JSON, leads/transcripts go by email, and undelivered chats queue in the visitor's browser. The CRM-ready conversation/lead schema means Postgres or MongoDB can be added later with the CRM dashboard — no MongoDB credentials are required now, and the legacy SLV MongoDB/secrets are untouched.
 
-## Email setup (needed from Chiranthan)
+## Email setup — Gmail (owner choice, 27 Dec 2026)
 
 Endpoint: `POST /api/chat-lead` → Netlify Function
-`netlify/functions/chat-lead.mjs`. Until configured it returns
-`email_not_configured` and chats queue on the visitor's device.
+`netlify/functions/chat-lead.mjs`, sending via Gmail SMTP
+(`smtp.gmail.com:465`, nodemailer). Owner does not want Resend/Netlify
+mail. Until configured it returns `email_not_configured` and chats
+queue on the visitor's device with WhatsApp/download fallback.
 
-1. **Recipient email** — the inbox that should receive transcripts
-   (`CHAT_EMAIL_TO`). Not stored in code.
-2. **Provider choice** (env vars in Netlify, scope: Functions; secrets
-   via Secure Vault / Netlify UI only, never chat):
-   - **Resend (recommended):** create account, verify a sending domain
-     (or use their test sender first), set `RESEND_API_KEY`,
-     `CHAT_EMAIL_FROM` (verified sender), `CHAT_EMAIL_TO`.
-   - **Webhook:** `CHAT_EMAIL_WEBHOOK_URL` (+ optional
-     `CHAT_EMAIL_WEBHOOK_SECRET`) pointing at Make/Zapier or a Muse
-     Mail forwarding flow; payload is `{to, from, subject, text}`.
-     Note: mailing Muse Mail reaches Muse, not Chiranthan — use it
-     only as an extra copy, with `CHAT_EMAIL_TO` as his inbox.
-   - **SMTP:** not wired by default (no mail dependency in the static
-     build). If preferred, add `nodemailer` and an SMTP branch in
-     `chat-lead.mjs` with `SMTP_HOST/PORT/USER/PASS` env vars.
-3. **Privacy policy approval** — approve publishing a privacy page
-   covering chat transcripts/lead data before announcing the chatbot;
-   the widget already shows a privacy note and consent checkbox, and
-   tells visitors not to share Aadhaar/bank/document copies.
+Env vars (Netlify, scope: Functions, BOTH sites; secrets via Secure
+Vault / Netlify UI only, never chat, never committed):
+
+- `GMAIL_USER` — Gmail address that sends (also the From address)
+- `GMAIL_APP_PASSWORD` — Google App Password for Mail (not the
+  account password)
+- `CHAT_EMAIL_TO` — inbox receiving transcripts; owner supplied
+  hvchiranthan@gmail.com (set in env, not hardcoded in code)
+
+Steps needed from Chiranthan:
+
+1. On the Google account: enable **2-Step Verification**
+   (myaccount.google.com → Security).
+2. Create an **App Password** for Mail
+   (myaccount.google.com/apppasswords), name it e.g. "Website chatbot".
+3. Enter `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `CHAT_EMAIL_TO` in
+   Netlify env for both sites via Secure Vault / Netlify UI — or
+   approve browser help to set Netlify env (he enters the App Password
+   himself in the secure card/UI).
+4. Redeploy both sites, then `GET /api/chat-lead` should return
+   `emailConfigured:true`; send a test chat and confirm the transcript
+   email arrives.
+
+Notes: Gmail free sending limit is about 500 recipients/day (Google
+Workspace higher); normal chatbot lead volume is far below that.
+First emails may land in Spam/Promotions — mark "Not spam" once.
+Reply-To is set only when the visitor gave an email with consent.
+
+Privacy policy published at /privacy/ (src/data/privacy.json) covering
+chat transcripts/lead data; widget shows privacy note + consent and
+tells visitors not to share Aadhaar/bank/document copies.
 
 Anti-spam: honeypot field, minimum-time check, payload/message limits,
 phone validation, per-IP rate limit (best-effort in-memory), HTML
@@ -64,12 +78,3 @@ stripped from email. No sensitive documents are collected or stored.
 npm test   # engine conversations + email payload/mock provider
 ```
 
-## Recipient + Resend setup (27 Dec 2026)
-Recipient supplied by owner: hvchiranthan@gmail.com — set as Netlify env
-`CHAT_EMAIL_TO` (Functions scope) on both sites; not hardcoded in code.
-Still needed: Resend account, verify sender domain venthancs.com (add
-Resend DKIM/SPF DNS records in Netlify DNS), create API key, set
-`RESEND_API_KEY` + `CHAT_EMAIL_FROM` (e.g. chatbot@venthancs.com) in
-Netlify env via Secure Vault/Netlify UI. Until then endpoint returns
-emailConfigured:false and transcripts queue in visitor browser.
-Privacy policy published at /privacy/ (src/data/privacy.json).

@@ -1,12 +1,14 @@
-// Website chatbot -> email endpoint (Netlify Function).
+// Website chatbot -> Gmail email endpoint (Netlify Function).
+// Owner chose Gmail sending (27 Dec 2026); no Resend/Netlify mail.
 // Secrets/recipient come ONLY from environment variables (Netlify site
-// settings, scope: Functions). Never hardcode an email address or API key.
-// Providers: Resend (RESEND_API_KEY) or a generic webhook
-// (CHAT_EMAIL_WEBHOOK_URL, e.g. Make/Zapier/Muse Mail forwarding).
-// SMTP is documented in CHATBOT-README.md (add nodemailer if chosen).
+// settings, scope: Functions): GMAIL_USER, GMAIL_APP_PASSWORD (Google
+// App Password, requires 2-Step Verification), CHAT_EMAIL_TO.
+// Never hardcode an email address or password.
+import nodemailer from 'nodemailer';
 const rate = new Map();
 const json = (statusCode, body) => ({ statusCode, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }, body: JSON.stringify(body) });
 const clean = (s, max = 2000) => String(s ?? '').replace(/<[^>]*>/g, '').slice(0, max);
+const validEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || ''));
 export function buildEmail(conversation) {
   const lead = conversation.lead || {};
   const project = lead.projectId || 'general enquiry';
@@ -21,6 +23,7 @@ export function buildEmail(conversation) {
     'Lead details:',
     `Name: ${clean(lead.name, 120) || '-'}`,
     `Phone: ${clean(lead.phone, 30) || '-'}`,
+    `Email: ${validEmail(lead.email) ? clean(lead.email, 120) : '-'}`,
     `Project: ${project}`,
     `Budget (INR): ${lead.budget ?? '-'}`,
     `Size: ${clean(lead.size, 80) || '-'}`,
@@ -33,7 +36,8 @@ export function buildEmail(conversation) {
     'CRM lead JSON:',
     JSON.stringify(lead, null, 2),
   ];
-  return { subject, text: lines.join('\n') };
+  const replyTo = lead.consent && validEmail(lead.email) ? clean(lead.email, 120) : undefined;
+  return { subject, text: lines.join('\n'), replyTo };
 }
 export function validatePayload(body) {
   if (!body || typeof body !== 'object') return 'invalid_json';
@@ -48,34 +52,24 @@ export function validatePayload(body) {
   if (started && Date.now() - started < 3000) return 'too_fast';
   return null;
 }
-async function sendEmail(email, env, fetchFn) {
-  const to = env.CHAT_EMAIL_TO, from = env.CHAT_EMAIL_FROM;
-  if (env.RESEND_API_KEY && to && from) {
-    const res = await fetchFn('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], subject: email.subject, text: email.text }),
-    });
-    if (!res.ok) throw new Error('resend_' + res.status);
-    return 'resend';
-  }
-  if (env.CHAT_EMAIL_WEBHOOK_URL && to) {
-    const headers = { 'content-type': 'application/json' };
-    if (env.CHAT_EMAIL_WEBHOOK_SECRET) headers.authorization = `Bearer ${env.CHAT_EMAIL_WEBHOOK_SECRET}`;
-    const res = await fetchFn(env.CHAT_EMAIL_WEBHOOK_URL, {
-      method: 'POST', headers,
-      body: JSON.stringify({ to, from: from || null, subject: email.subject, text: email.text }),
-    });
-    if (!res.ok) throw new Error('webhook_' + res.status);
-    return 'webhook';
-  }
-  return null;
+export const gmailConfigured = (env) => Boolean(env.GMAIL_USER && env.GMAIL_APP_PASSWORD && env.CHAT_EMAIL_TO);
+async function sendEmail(email, env, deps) {
+  if (!gmailConfigured(env)) return null;
+  const transport = deps.transport || (deps.createTransport || nodemailer.createTransport)({
+    host: 'smtp.gmail.com', port: 465, secure: true,
+    auth: { user: env.GMAIL_USER, pass: String(env.GMAIL_APP_PASSWORD).replace(/\s+/g, '') },
+  });
+  await transport.sendMail({
+    from: env.GMAIL_USER, to: env.CHAT_EMAIL_TO,
+    subject: email.subject, text: email.text,
+    ...(email.replyTo ? { replyTo: email.replyTo } : {}),
+  });
+  return 'gmail';
 }
 export async function handler(event, context, deps = {}) {
   const env = deps.env || process.env;
-  const fetchFn = deps.fetchFn || fetch;
   if (event.httpMethod === 'GET')
-    return json(200, { ok: true, emailConfigured: Boolean((env.RESEND_API_KEY || env.CHAT_EMAIL_WEBHOOK_URL) && env.CHAT_EMAIL_TO) });
+    return json(200, { ok: true, provider: 'gmail', emailConfigured: gmailConfigured(env) });
   if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' });
   if ((event.body || '').length > 65536) return json(413, { ok: false, error: 'too_large' });
   const ip = event.headers?.['x-nf-client-connection-ip'] || event.headers?.['x-forwarded-for'] || 'unknown';
@@ -89,7 +83,7 @@ export async function handler(event, context, deps = {}) {
   if (error) return json(error === 'spam_honeypot' ? 200 : 400, { ok: false, emailed: false, error });
   const email = buildEmail(body.conversation);
   try {
-    const provider = await sendEmail(email, env, fetchFn);
+    const provider = await sendEmail(email, env, deps);
     if (!provider) return json(202, { ok: true, emailed: false, queued: true, reason: 'email_not_configured' });
     return json(200, { ok: true, emailed: true, provider });
   } catch (e) {
