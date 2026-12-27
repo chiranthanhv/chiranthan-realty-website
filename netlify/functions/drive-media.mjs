@@ -21,7 +21,9 @@
 //   POST ?action=share {fileId,public}     public=anyone-with-link reader (website use)
 //   GET  ?action=registry&brand=           website media registry entries
 // Files are PRIVATE by default. Public only when share public=true explicitly.
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+
+export const DRIVE_MEDIA_VERSION = 'drive-media-v2-env-normalize';
 
 export const BRANDS = {
   'chiranthan-realty': 'Chiranthan Realty',
@@ -58,15 +60,60 @@ const json = (statusCode, body) => ({
   body: JSON.stringify(body),
 });
 const fail = (code, error, extra = {}) => json(code, { ok: false, error, ...extra });
-export const isDriveConfigured = (env) =>
-  Boolean(env.GOOGLE_DRIVE_CLIENT_ID && env.GOOGLE_DRIVE_CLIENT_SECRET &&
-    env.GOOGLE_DRIVE_REFRESH_TOKEN && env.CRM_API_SECRET);
+// Netlify env values pasted/typed in a browser can pick up surrounding
+// quotes, trailing newlines or stray spaces. Google OAuth values never
+// contain whitespace, so strip it all; other secrets only get trimmed.
+export function cleanEnvValue(value, { stripAllWhitespace = false } = {}) {
+  if (value == null) return value;
+  let v = String(value).trim();
+  if (v.length >= 2 && ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'")))) {
+    v = v.slice(1, -1).trim();
+  }
+  return stripAllWhitespace ? v.replace(/\s+/g, '') : v;
+}
+const OAUTH_KEYS = ['GOOGLE_DRIVE_CLIENT_ID', 'GOOGLE_DRIVE_CLIENT_SECRET', 'GOOGLE_DRIVE_REFRESH_TOKEN'];
+export function normalizeEnv(env = {}) {
+  const out = { ...env };
+  for (const k of OAUTH_KEYS) if (k in out) out[k] = cleanEnvValue(out[k], { stripAllWhitespace: true });
+  for (const k of ['CRM_API_SECRET', 'GOOGLE_DRIVE_ROOT_FOLDER_ID', 'GOOGLE_DRIVE_CR_ROOT_ID', 'GOOGLE_DRIVE_SLV_ROOT_ID']) {
+    if (k in out) out[k] = cleanEnvValue(out[k]);
+  }
+  return out;
+}
+// Safe diagnostics: booleans/lengths/shape only, never values. Shape checks
+// catch swapped, truncated or wrongly-copied env vars after OAuth reconnects.
+export function envDiagnostics(rawEnv = {}) {
+  const env = normalizeEnv(rawEnv);
+  const shape = (k, re) => Boolean(env[k] && re.test(env[k]));
+  return {
+    version: DRIVE_MEDIA_VERSION,
+    configured: isDriveConfigured(env),
+    whitespaceOrQuotesStripped: [...OAUTH_KEYS, 'CRM_API_SECRET'].some(
+      (k) => rawEnv[k] != null && String(rawEnv[k]) !== env[k]),
+    lengths: Object.fromEntries([...OAUTH_KEYS, 'CRM_API_SECRET'].map((k) => [k, env[k] ? env[k].length : 0])),
+    shapeOk: {
+      clientId: shape('GOOGLE_DRIVE_CLIENT_ID', /\.apps\.googleusercontent\.com$/),
+      clientSecret: shape('GOOGLE_DRIVE_CLIENT_SECRET', /^GOCSPX-/),
+      refreshToken: shape('GOOGLE_DRIVE_REFRESH_TOKEN', /^1\/\//),
+    },
+    // Non-reversible fingerprint so browser recheck can confirm the deployed
+    // function sees the same trio that was entered, without revealing values.
+    fingerprint: createHash('sha256')
+      .update(OAUTH_KEYS.map((k) => env[k] || '').join('|')).digest('hex').slice(0, 12),
+  };
+}
+export const isDriveConfigured = (env) => {
+  const e = normalizeEnv(env || {});
+  return Boolean(e.GOOGLE_DRIVE_CLIENT_ID && e.GOOGLE_DRIVE_CLIENT_SECRET &&
+    e.GOOGLE_DRIVE_REFRESH_TOKEN && e.CRM_API_SECRET);
+};
 
 const safeEqual = (a, b) => {
   const ba = Buffer.from(String(a)); const bb = Buffer.from(String(b));
   return ba.length === bb.length && timingSafeEqual(ba, bb);
 };
-export function verifyToken(token, env, now = Date.now()) {
+export function verifyToken(token, rawEnv, now = Date.now()) {
+  const env = normalizeEnv(rawEnv || {});
   if (!token || !env.CRM_API_SECRET) return false;
   const [body, sig] = String(token).split('.');
   if (!body || !sig) return false;
@@ -79,24 +126,51 @@ export function verifyToken(token, env, now = Date.now()) {
 }
 
 // ---- Google OAuth + Drive REST (fetch injectable for tests) ----------------
-let cachedToken = null; // {accessToken, exp}
-export async function accessToken(env, fetchFn = fetch, now = Date.now()) {
-  if (cachedToken && cachedToken.exp > now + 60000) return cachedToken.accessToken;
-  const res = await fetchFn('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      client_id: env.GOOGLE_DRIVE_CLIENT_ID,
-      client_secret: env.GOOGLE_DRIVE_CLIENT_SECRET,
-      refresh_token: env.GOOGLE_DRIVE_REFRESH_TOKEN,
-      grant_type: 'refresh_token',
-    }).toString(),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.access_token) throw Object.assign(new Error('drive_auth_failed'),
-    { status: 502, code: 'drive_auth_failed', detail: String(data.error || res.status).slice(0, 80) });
-  cachedToken = { accessToken: data.access_token, exp: now + (data.expires_in || 3600) * 1000 };
-  return cachedToken.accessToken;
+let cachedToken = null; // {accessToken, exp, fingerprint}
+export async function accessToken(rawEnv, fetchFn = fetch, now = Date.now()) {
+  const env = normalizeEnv(rawEnv || {});
+  const fingerprint = envDiagnostics(env).fingerprint;
+  // Key the cache to the credential trio: after an env rotation a warm
+  // function instance must not keep serving a token from the old trio.
+  if (cachedToken && cachedToken.fingerprint === fingerprint && cachedToken.exp > now + 60000) {
+    return cachedToken.accessToken;
+  }
+  let lastError = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let res; let data = {};
+    try {
+      res = await fetchFn('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          client_id: env.GOOGLE_DRIVE_CLIENT_ID || '',
+          client_secret: env.GOOGLE_DRIVE_CLIENT_SECRET || '',
+          refresh_token: env.GOOGLE_DRIVE_REFRESH_TOKEN || '',
+          grant_type: 'refresh_token',
+        }).toString(),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (e) {
+      lastError = Object.assign(new Error('drive_auth_failed'),
+        { status: 502, code: 'drive_auth_failed', detail: 'network_error', googleError: 'network_error' });
+      continue; // transient: retry once
+    }
+    if (res.ok && data.access_token) {
+      cachedToken = { accessToken: data.access_token, fingerprint,
+        exp: now + (data.expires_in || 3600) * 1000 };
+      return cachedToken.accessToken;
+    }
+    // Preserve Google's exact error code (invalid_grant = token revoked/
+    // mismatched client, invalid_client = wrong id/secret pair, ...).
+    const googleError = String(data.error || `http_${res.status}`).slice(0, 80);
+    lastError = Object.assign(new Error('drive_auth_failed'),
+      { status: 502, code: 'drive_auth_failed', detail: googleError, googleError,
+        httpStatus: res.status,
+        googleErrorDescription: String(data.error_description || '').slice(0, 160) || null });
+    if (res.status < 500) break; // 4xx will not fix itself; 5xx retries once
+  }
+  cachedToken = null;
+  throw lastError;
 }
 export const _resetToken = () => { cachedToken = null; };
 
@@ -201,14 +275,26 @@ export function validateUpload({ name, mimeType, size }) {
 }
 
 export async function handler(event, deps = {}) {
-  const env = deps.env || process.env;
+  const rawEnv = deps.env || process.env;
+  const env = normalizeEnv(rawEnv);
   const fetchFn = deps.fetchFn || fetch;
   const params = event.queryStringParameters || {};
   const action = params.action || 'health';
-  if (action === 'health') return json(200, { ok: true, service: 'drive-media', configured: isDriveConfigured(env) });
+  if (action === 'health') {
+    const d = envDiagnostics(rawEnv);
+    return json(200, { ok: true, service: 'drive-media', configured: d.configured,
+      version: d.version, whitespaceOrQuotesStripped: d.whitespaceOrQuotesStripped,
+      shapeOk: d.shapeOk, fingerprint: d.fingerprint });
+  }
   if (!isDriveConfigured(env)) return fail(503, 'drive_not_configured');
   const auth = event.headers?.authorization || event.headers?.Authorization || '';
-  if (!verifyToken(auth.replace(/^Bearer\s+/i, ''), env)) return fail(401, 'session_expired');
+  if (!verifyToken(auth.replace(/^Bearer\s+/i, ''), env)) {
+    // CRM session problem, distinct from Drive OAuth failure below.
+    return action === 'diagnose'
+      ? json(401, { ok: false, error: 'session_expired',
+          stages: { configured: true, session: false }, env: envDiagnostics(rawEnv) })
+      : fail(401, 'session_expired');
+  }
   let body = {};
   try { body = event.body ? JSON.parse(event.body) : {}; } catch { return fail(400, 'bad_json'); }
   const brand = body.brand || params.brand;
@@ -217,13 +303,17 @@ export async function handler(event, deps = {}) {
     if (action === 'diagnose') {
       const stages = { configured: true, session: true };
       try { await accessToken(env, fetchFn); stages.tokenRefresh = true; }
-      catch (e) { return json(200, { ok: false, stages, error: e.code || 'drive_auth_failed', detail: e.detail || null }); }
+      catch (e) { return json(200, { ok: false, stages, error: e.code || 'drive_auth_failed',
+        detail: e.detail || null, googleError: e.googleError || e.detail || null,
+        httpStatus: e.httpStatus || null,
+        googleErrorDescription: e.googleErrorDescription || null,
+        env: envDiagnostics(rawEnv) }); }
       const tree = await ensureTree(env, fetchFn, brand || 'chiranthan-realty');
       stages.folderSource = tree.source; stages.brandFolder = tree.brand;
       const files = await listMedia(env, fetchFn, { brand: brand || 'chiranthan-realty',
         folderId: folderFor(tree, { project: 'General', category: 'Projects' }) });
       stages.listOk = true; stages.fileCount = files.length;
-      return json(200, { ok: true, stages });
+      return json(200, { ok: true, stages, env: envDiagnostics(rawEnv) });
     }
     if (action === 'folders') {
       const tree = await ensureTree(env, fetchFn, brand);
@@ -305,6 +395,9 @@ export async function handler(event, deps = {}) {
     }
     return fail(400, 'bad_action');
   } catch (e) {
-    return fail(e.status && e.status < 500 ? e.status : 502, e.code || e.message || 'drive_error', e.detail ? { detail: e.detail } : {});
+    return fail(e.status && e.status < 500 ? e.status : 502, e.code || e.message || 'drive_error',
+      { ...(e.detail ? { detail: e.detail } : {}),
+        ...(e.googleError ? { googleError: e.googleError } : {}),
+        ...(e.httpStatus ? { httpStatus: e.httpStatus } : {}) });
   }
 }
