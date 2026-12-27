@@ -1,0 +1,449 @@
+{
+ "schemaVersion": 1,
+ "status": "published",
+ "published": true,
+ "createdAt": "2026-12-27",
+ "updatedAt": "2026-12-27",
+ "id": "website-chatbot",
+ "sourceSite": "chiranthan-realty",
+ "assistantName": "Chiranthan Realty Assistant",
+ "theme": {
+  "launcherBg": "#0c0c0c",
+  "accent": "#c9a86a",
+  "accentText": "#0c0c0c",
+  "panelBg": "#121110",
+  "panelText": "#f5f0e6",
+  "muted": "#b8ad9c",
+  "botBubble": "#211d17",
+  "userBubble": "#c9a86a",
+  "userText": "#0c0c0c",
+  "border": "rgba(201,168,106,.45)"
+ },
+ "labels": {
+  "launcher": "Chat with us",
+  "launcherAria": "Open chat assistant",
+  "title": "Chat Assistant",
+  "subtitle": "Plots, prices, documents & site visits",
+  "close": "Close chat",
+  "placeholder": "Type your question…",
+  "send": "Send",
+  "typing": "Typing…",
+  "whatsapp": "WhatsApp Chiranthan",
+  "download": "Download transcript",
+  "endChat": "End & email chat",
+  "clear": "Clear chat",
+  "consentCheckbox": "I agree to share my details and this chat transcript so the team can contact me about my enquiry.",
+  "consentButton": "Agree & send",
+  "privacyNote": "Your chat is emailed to our team only when you submit details, ask for a human, or tap End & email chat. Please do not share Aadhaar, bank or document copies here.",
+  "emailSending": "Sending your chat to our team…",
+  "emailSent": "Done — your chat has been emailed to our team. We will contact you soon.",
+  "emailQueued": "Email is not connected yet, so we saved this chat on your device. Please download it or continue on WhatsApp — nothing is lost.",
+  "emailFailed": "We could not email the chat just now. It is saved on your device — please download it or continue on WhatsApp.",
+  "honeypotLabel": "Leave this field empty"
+ },
+ "greeting": {
+  "en": "Namaskara! I can help with SLV project prices, locations, brochures, documents, EMI and site visits. What would you like to know?",
+  "kn": "Namaskara! Project price, location, brochure, documents, EMI, site visit — ella help maadthini. Enu beku heli?"
+ },
+ "quickReplies": [
+  {
+   "id": "projects",
+   "label": "View projects",
+   "text": "Show all projects"
+  },
+  {
+   "id": "price",
+   "label": "Prices",
+   "text": "What are the prices?"
+  },
+  {
+   "id": "visit",
+   "label": "Book site visit",
+   "text": "Book a site visit"
+  },
+  {
+   "id": "documents",
+   "label": "Documents checklist",
+   "text": "What documents should I check?"
+  },
+  {
+   "id": "brochure",
+   "label": "Brochure",
+   "text": "Send brochure"
+  },
+  {
+   "id": "human",
+   "label": "Talk to Chiranthan",
+   "text": "Talk to Chiranthan"
+  }
+ ],
+ "projectAliases": {
+  "mysthala": [
+   "mysthala",
+   "my sthala",
+   "stala",
+   "varakodu"
+  ],
+  "myscape": [
+   "myscape",
+   "my scape",
+   "scape",
+   "hanchya",
+   "vardhaman"
+  ],
+  "mydhama": [
+   "mydhama",
+   "my dhama",
+   "dhama",
+   "galigarahundi"
+  ],
+  "myvista": [
+   "myvista",
+   "my vista",
+   "vista"
+  ],
+  "slv-enclave": [
+   "slv enclave",
+   "enclave"
+  ]
+ },
+ "intents": {
+  "greeting": [
+   "hello",
+   "hi",
+   "hey",
+   "namaskara",
+   "namaste",
+   "good morning",
+   "good evening"
+  ],
+  "kannada": [
+   "kannada",
+   "kannadadalli",
+   "beku",
+   "eshtu",
+   "heli",
+   "nodi",
+   "maadi",
+   "aagide"
+  ],
+  "english": [
+   "english",
+   "in english"
+  ],
+  "human": [
+   "talk to chiranthan",
+   "talk to human",
+   "human",
+   "call me",
+   "phone number",
+   "contact",
+   "whatsapp",
+   "agent",
+   "person"
+  ],
+  "visit": [
+   "site visit",
+   "book visit",
+   "visit",
+   "come see",
+   "appointment",
+   "schedule visit",
+   "nodoke barbeku"
+  ],
+  "brochure": [
+   "brochure",
+   "pdf",
+   "pamphlet",
+   "details send",
+   "send details"
+  ],
+  "location": [
+   "location",
+   "where",
+   "map",
+   "directions",
+   "distance",
+   "how far",
+   "address",
+   "elli"
+  ],
+  "price": [
+   "price",
+   "cost",
+   "rate",
+   "per sq ft",
+   "per sqft",
+   "eshtu",
+   "amount",
+   "total"
+  ],
+  "emi": [
+   "emi",
+   "loan",
+   "bank",
+   "interest",
+   "monthly",
+   "hdfc",
+   "icici"
+  ],
+  "documents": [
+   "document",
+   "documents",
+   "ec",
+   "khata",
+   "rtc",
+   "pahani",
+   "mother deed",
+   "approval",
+   "muda",
+   "dtcp",
+   "papers",
+   "checklist"
+  ],
+  "projects": [
+   "projects",
+   "all projects",
+   "list",
+   "options",
+   "plots",
+   "sites",
+   "layouts"
+  ],
+  "availability": [
+   "available",
+   "availability",
+   "booked",
+   "sold",
+   "remaining",
+   "vacant"
+  ],
+  "facing": [
+   "facing",
+   "east",
+   "west",
+   "north",
+   "south",
+   "corner"
+  ],
+  "size": [
+   "size",
+   "dimension",
+   "30x40",
+   "30*40",
+   "sq ft",
+   "sqft",
+   "measurement"
+  ],
+  "blog": [
+   "blog",
+   "guide",
+   "article",
+   "read",
+   "learn"
+  ],
+  "thanks": [
+   "thanks",
+   "thank you",
+   "dhanyavada",
+   "ok thanks"
+  ],
+  "bye": [
+   "bye",
+   "end chat",
+   "finish",
+   "done"
+  ]
+ },
+ "templates": {
+  "projectsList": {
+   "en": "Here are the current SLV Developers projects:\n{projects}\nTap a project or ask me its price, location or brochure.",
+   "kn": "Idu SLV Developers projects:\n{projects}\nProject select maadi, price/location/brochure kelabahudu."
+  },
+  "projectLine": "• {name} — {location} · {approvalLabel} · {priceLabel}",
+  "pricePublic": {
+   "en": "{name} is {priceLabel} {priceNote}. {extra}",
+   "kn": "{name} price {priceLabel} {priceNote}. {extra}"
+  },
+  "priceEnquiry": {
+   "en": "{name} price is shared on enquiry so you get the current rate and availability. {extra} Shall I take your details for a callback, or continue on WhatsApp?",
+   "kn": "{name} price enquiry mele helthivi — current rate mattu availability sigutte. {extra} Nimma details kodthira, illa WhatsApp alli continue maadona?"
+  },
+  "location": {
+   "en": "{name} is at {location}. {distances} {pinNote}",
+   "kn": "{name} location: {location}. {distances} {pinNote}"
+  },
+  "brochure": {
+   "en": "Here is the {name} brochure. Anything else — price, location or a site visit?",
+   "kn": "{name} brochure illi ide. Price, location, site visit — enadru beka?"
+  },
+  "brochureNone": {
+   "en": "{name} details are shared on enquiry — there is no public brochure yet. I can take your details or connect you on WhatsApp.",
+   "kn": "{name} details enquiry mele sigutte — public brochure illa. Nimma details kodthira, illa WhatsApp connect maadona?"
+  },
+  "chooseProject": {
+   "en": "Which project? Tap one below.",
+   "kn": "Yava project? Kelage select maadi."
+  },
+  "documents": {
+   "en": "Before paying any advance, check:\n{documents}\nThis is general information, not legal advice — verify originals with a qualified advocate.",
+   "kn": "Advance kodoke munche ee documents check maadi:\n{documents}\nIdu general information, legal advice alla — advocate hatra verify maadi."
+  },
+  "emi": {
+   "en": "Illustrative EMI: loan ₹{loan} at {rate}% for {years} years ≈ ₹{emi}/month. {loanNote} Bank approval, rate and tenure depend on income, CIBIL and documents — T&C apply.",
+   "kn": "Illustrative EMI: loan ₹{loan}, {rate}% interest, {years} years andre sumaaru ₹{emi}/month. {loanNote} Bank approval income, CIBIL, documents mele depend — T&C apply."
+  },
+  "loanTieUp": "{name} has a loan tie-up with {banks}.",
+  "loanGeneral": "Loan tie-up is confirmed only where we state it for a project; other projects are checked with the bank on enquiry.",
+  "availability": {
+   "en": "Current availability changes often, so I will not guess site numbers here. Share your budget and preferred size and we will confirm available sites for {name}.",
+   "kn": "Availability change aagthirutte, site number guess maadilla. Budget mattu size heli, {name} available sites confirm maadthivi."
+  },
+  "facing": {
+   "en": "{name}: {facingText}",
+   "kn": "{name}: {facingText}"
+  },
+  "size": {
+   "en": "{name} sizes: {sizes}. {extra}",
+   "kn": "{name} sizes: {sizes}. {extra}"
+  },
+  "blog": {
+   "en": "This guide may help: {title} ({category}).",
+   "kn": "Ee guide help aagbahudu: {title} ({category})."
+  },
+  "human": {
+   "en": "Of course — continue with Chiranthan on WhatsApp and your chat summary will be included. You can also leave your number here and we will email the transcript to the team.",
+   "kn": "Sari — Chiranthan jothe WhatsApp alli continue maadi, chat summary serutte. Illi number kottre transcript team-ge email maadthivi."
+  },
+  "fallback": {
+   "en": "I can help with project prices, locations, brochures, documents, EMI and site visits. Try “MyScape price”, “documents checklist” or tap a button below.",
+   "kn": "Project price, location, brochure, documents, EMI, site visit — help maadthini. “MyScape price” illa “documents” anta keli."
+  },
+  "thanks": {
+   "en": "You are welcome. Anything else about plots, documents or a site visit?",
+   "kn": "Dhanyavada. Plot, documents, site visit — innenu beka?"
+  },
+  "bye": {
+   "en": "Thank you for chatting. Tap End & email chat to send this conversation to our team, or continue on WhatsApp anytime.",
+   "kn": "Dhanyavada. End & email chat tap maadidre conversation team-ge hogutte, illa WhatsApp alli continue maadi."
+  },
+  "languageKn": "Sari, Kannadadalli maathadona. Enu beku heli?",
+  "languageEn": "Sure, we will continue in English. What would you like to know?"
+ },
+ "emiDefaults": {
+  "downPaymentPercent": 20,
+  "annualRatePercent": 8.5,
+  "years": 20,
+  "defaultProjectId": "myscape",
+  "defaultSizeSqft": 1163
+ },
+ "leadFlow": {
+  "intro": {
+   "en": "Great — I will take a few details for the site visit. You can skip budget/size by typing skip.",
+   "kn": "Sari — site visit-ge swalpa details beku. Budget/size skip maadbahudu."
+  },
+  "steps": [
+   {
+    "id": "projectId",
+    "prompt": {
+     "en": "Which project do you want to visit?",
+     "kn": "Yava project nodoke barthira?"
+    },
+    "type": "project"
+   },
+   {
+    "id": "name",
+    "prompt": {
+     "en": "Your name?",
+     "kn": "Nimma hesaru?"
+    },
+    "type": "text",
+    "required": true
+   },
+   {
+    "id": "phone",
+    "prompt": {
+     "en": "Your 10-digit WhatsApp number?",
+     "kn": "Nimma 10-digit WhatsApp number?"
+    },
+    "type": "phone",
+    "required": true
+   },
+   {
+    "id": "budget",
+    "prompt": {
+     "en": "Your budget? Example: 25 lakh, 50 lakh, 1 crore — or type skip.",
+     "kn": "Nimma budget? Example: 25 lakh, 50 lakh — illa skip heli."
+    },
+    "type": "budget",
+    "required": false
+   },
+   {
+    "id": "size",
+    "prompt": {
+     "en": "Preferred plot size? Example: 30x40, 1163 sq ft — or type skip.",
+     "kn": "Yava size beku? Example: 30x40, 1163 sq ft — illa skip heli."
+    },
+    "type": "text",
+    "required": false
+   },
+   {
+    "id": "visitDate",
+    "prompt": {
+     "en": "Preferred visit date? Example: 2026-12-29 or 29/12/2026 — or type skip.",
+     "kn": "Visit date? Example: 2026-12-29 — illa skip heli."
+    },
+    "type": "date",
+    "required": false
+   },
+   {
+    "id": "consent",
+    "prompt": {
+     "en": "Please tick the consent box below and tap Agree & send. Your details and this chat transcript will be emailed to our team.",
+     "kn": "Kelage consent box tick maadi Agree & send tap maadi. Nimma details mattu chat transcript team-ge email aagutte."
+    },
+    "type": "consent",
+    "required": true
+   }
+  ],
+  "invalidPhone": {
+   "en": "Please enter a valid 10-digit mobile number.",
+   "kn": "Sariyada 10-digit mobile number heli."
+  },
+  "invalidDate": {
+   "en": "Please use a date like 2026-12-29, or type skip.",
+   "kn": "Date 2026-12-29 thara heli, illa skip heli."
+  },
+  "complete": {
+   "en": "Thank you, {name}. Your site-visit request for {projectName} is noted. We are emailing this chat to our team and will contact you on {phone}.",
+   "kn": "Dhanyavada, {name}. {projectName} site visit request note aaytu. Chat team-ge email maadthidivi, {phone} ge contact maadthivi."
+  }
+ },
+ "email": {
+  "endpoint": "/api/chat-lead",
+  "subjectTemplate": "Website chat lead — {sourceSite} — {projectName} — {name}",
+  "sendOn": [
+   "lead-complete",
+   "handoff",
+   "end-chat"
+  ]
+ },
+ "conversationSchema": {
+  "id": "string, generated in browser",
+  "sourceSite": "chiranthan-realty|slv-developers",
+  "pageUrl": "string",
+  "language": "en|kn",
+  "messages": [
+   {
+    "role": "user|assistant",
+    "text": "string",
+    "createdAt": "ISO datetime"
+   }
+  ],
+  "lead": "enquiry.json leadSchema record or null",
+  "siteVisit": "enquiry.json siteVisitSchema record or null",
+  "status": "open|lead|handoff|emailed|queued",
+  "createdAt": "ISO datetime",
+  "updatedAt": "ISO datetime"
+ }
+}

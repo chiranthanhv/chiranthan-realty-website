@@ -10,3 +10,11 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/chat-lead"
+  to = "/.netlify/functions/chat-lead"
+  status = 200

@@ -10,7 +10,8 @@
     "prebuild": "node scripts/copy-assets.mjs",
     "dev": "node scripts/copy-assets.mjs && astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test tests/chatbot.test.mjs"
   },
   "dependencies": {
     "astro": "7.5.3",

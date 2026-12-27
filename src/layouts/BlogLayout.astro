@@ -1,5 +1,6 @@
 ---
 import '../styles/blog.css';
+import Chatbot from '../components/Chatbot.astro';
 import BlogHeader from '../components/BlogHeader.astro';
 import BlogFooter from '../components/BlogFooter.astro';
 import site from '../data/site.json';
@@ -17,4 +18,5 @@ const chrome = site.blogChrome;
 </head>
 <body data-table-hint={chrome.tableHint} data-table-region-label={chrome.tableRegionLabel}><BlogHeader /><slot /><BlogFooter />
 <script>import '../scripts/blog.js';</script>
+<Chatbot />
 </body></html>

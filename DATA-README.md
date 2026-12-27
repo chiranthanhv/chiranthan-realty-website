@@ -25,6 +25,7 @@ a price or phone number in a component — there isn't one there to edit.
 | `src/data/faq.json` | Homepage FAQ items |
 | `src/data/enquiry.json` | Enquiry section, steps, contact list, form labels/options/messages, plus CRM lead + site-visit schemas |
 | `blog/posts.json` | Blog articles (40). See `BLOG-README.md` |
+| `src/data/chatbot.json` | Website chatbot copy, theme, quick replies, intent keywords, reply templates, lead-flow prompts, consent/privacy text, email endpoint, CRM conversation schema. Project/FAQ/document/blog facts are reused from their JSON files. See `CHATBOT-README.md` |
 
 Images inside the JSON are `data:` URIs (the exact previous artwork, logos
 transparent with original colours). To swap an image, replace the whole
@@ -112,6 +113,7 @@ stored. A CRM backend should accept these exact field names.
 | `blog/posts.json` `posts[]` | `blog_posts` table · `/api/blog-posts` |
 | `map.json` `landmarks[]` | `landmarks` table · `/api/landmarks` |
 | `site.json`, `seo.json`, `hero.json`, `about.json`, `showcase.json` | `site_settings` / `content_blocks` (key = file + section id) · `/api/content/:key` |
+| `chatbot.json` `conversationSchema` | `conversations` table (`leadId` FK) · `POST /api/conversations` |
 
 Migration is a straight import: IDs are already stable primary keys,
 `projectId`/`leadId` are the foreign keys, enums above become column
