@@ -20,9 +20,29 @@
   status = 200
 
 [[redirects]]
-  from = "/crm/icons/*"
-  to = "/.netlify/functions/crm-icon?name=:splat"
+  from = "/crm/icons/icon-192.png"
+  to = "/.netlify/functions/crm-icon?name=icon-192.png"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "/crm/icons/icon-512.png"
+  to = "/.netlify/functions/crm-icon?name=icon-512.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/crm/icons/icon-maskable-512.png"
+  to = "/.netlify/functions/crm-icon?name=icon-maskable-512.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/crm/icons/apple-touch-icon.png"
+  to = "/.netlify/functions/crm-icon?name=apple-touch-icon.png"
+  status = 200
+  force = true
+
 
 [[redirects]]
   from = "/crm/*"
