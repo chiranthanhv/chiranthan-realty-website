@@ -1,6 +1,6 @@
 const CACHE='cr-slv-crm-v1';
 const BASE=new URL('./',self.location.href).pathname;
-const SHELL=['','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/cr-transparent.png','icons/slv-transparent.png'].map(p=>BASE+p);
+const SHELL=['','index.html','manifest.webmanifest','/.netlify/functions/crm-icon?name=icon-192.png','/.netlify/functions/crm-icon?name=icon-512.png','/.netlify/functions/crm-icon?name=apple-touch-icon.png','/.netlify/functions/crm-icon?name=cr-transparent.png','/.netlify/functions/crm-icon?name=slv-transparent.png'].map(p=>BASE+p);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
