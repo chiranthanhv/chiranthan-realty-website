@@ -81,3 +81,13 @@ be applied to the listed repo JSON files manually or by Muse.
   `chiranthan-realty-site/netlify/functions/website-publish.mjs`).
 - `tests/website-cms.test.mjs` — validation, diff, mock GitHub publish,
   rollback round-trip, no-token honesty.
+
+## JSON-first fallback (backend down = still works)
+
+All content is JSON: bundled snapshot (`src/website/snapshot.json`,
+`src/data/crm-data.json` for brands/projects/templates/settings) plus a
+last-known-good cache on the device. If the backend is offline, down or not
+configured, CRM and Website Control render from saved JSON with a
+"Working from saved JSON" banner, health re-checks every minute and on
+reconnect, edits/publishes queue locally (persisted JSON queue) and
+sync/publish automatically when the backend returns. Never a blank screen.
