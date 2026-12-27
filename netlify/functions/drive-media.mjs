@@ -30,6 +30,25 @@ export const BRANDS = {
 export const PROJECTS = ['MySthala', 'MyScape', 'MyDhama', 'MyVista', 'SLV Enclave', 'General'];
 export const CATEGORIES = ['Projects', 'Reels', 'Brochures', 'Website'];
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
+// Folders created 2026-12-27 via Muse's Drive connector. Under the CRM's
+// drive.file OAuth scope these are NOT visible (app only sees files it created),
+// so they are tried first and, if inaccessible, an app-owned tree with the
+// same names is created on first use and cached. Env overrides root ids:
+// GOOGLE_DRIVE_CR_ROOT_ID / GOOGLE_DRIVE_SLV_ROOT_ID.
+export const KNOWN_FOLDERS = {
+  'chiranthan-realty': { brand:'1nzznCttwQmKCZHcu5UKzGi_3xeW7KCvt',
+    categories:{ Projects:'1JpedyOXpzpkzpALPmvWJqJ-CVHiA0jfu', General:'19IfTsYR10Rjyvddfd5_lyzsXqgaRz2_q',
+      Reels:'1l6XYOYpz4-8Z3hr_NU_Od24q0YeD8RQV', Brochures:'161JQA16ExogvU8PwCX2GfL3Wg2NQV20y', Website:'1UsjzGpaWTlUvGvX_fVEvfUehBh9-i7N_' },
+    projects:{ MySthala:'1sYRHSHCYF505vqvAYLlMmGj904V9G-Bb', MyScape:'1_reC3SEYkoxZC6WivQ2tZ9dNIiJrRNIC',
+      MyDhama:'1Iy-zpHiZzJJ5KQa39U-cP3U1NdVngcF0', MyVista:'1-3HPaLtIleCucuN3tiCx5ZTxpmi74dbJ',
+      'SLV Enclave':'1qeF9KP2BmwrxqI4H-D6Tekz_0J5PNeBo', General:'19IfTsYR10Rjyvddfd5_lyzsXqgaRz2_q' } },
+  slv: { brand:'1tnH6NYk8ZK_G_bhA-Vgl4az-7P9WD1Vk',
+    categories:{ Projects:'1sk79GnU37Tg2-NgOidEq7ePIId6ojeiH', General:'13cKpgfLCxx_GizuFBQGcWuGmKu7lknca',
+      Reels:'1fMzKwHtPz7nR9Z6N7bdG25ThEW5R8clk', Brochures:'1A9w_K7ij05r1ZkIWOxZvWfCEpThmsBPk', Website:'1J7C24pD9ZpenZE7Py0cESnKo-VqRYjYx' },
+    projects:{ MySthala:'1EfX3gZbSlv_yFWxrvkypyQhE5LDWcc_k', MyScape:'1M365G56tKHHBAwvjl8TDlMraKUqGX19b',
+      MyDhama:'13i0v7pHPOvFb8KqUxVDJ-7nIER0O_hPx', MyVista:'1DnlKqTBPMHwBNtyEWmr3jz1ltZH5B5dO',
+      'SLV Enclave':'1UGyoSlq8yxG2GEJlxbc5oTu9ZMIFls5_', General:'13cKpgfLCxx_GizuFBQGcWuGmKu7lknca' } },
+};
 const MAX_SIZE = 2 * 1024 * 1024 * 1024; // 2 GB per file via resumable upload
 export const ALLOWED = /^(image\/(jpeg|png|webp|gif|avif|heic)|video\/(mp4|quicktime|webm)|application\/pdf)$/;
 
@@ -38,7 +57,7 @@ const json = (statusCode, body) => ({
   headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },
   body: JSON.stringify(body),
 });
-const fail = (code, error) => json(code, { ok: false, error });
+const fail = (code, error, extra = {}) => json(code, { ok: false, error, ...extra });
 export const isDriveConfigured = (env) =>
   Boolean(env.GOOGLE_DRIVE_CLIENT_ID && env.GOOGLE_DRIVE_CLIENT_SECRET &&
     env.GOOGLE_DRIVE_REFRESH_TOKEN && env.CRM_API_SECRET);
@@ -74,13 +93,14 @@ export async function accessToken(env, fetchFn = fetch, now = Date.now()) {
     }).toString(),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.access_token) throw Object.assign(new Error('drive_auth_failed'), { status: 502 });
+  if (!res.ok || !data.access_token) throw Object.assign(new Error('drive_auth_failed'),
+    { status: 502, code: 'drive_auth_failed', detail: String(data.error || res.status).slice(0, 80) });
   cachedToken = { accessToken: data.access_token, exp: now + (data.expires_in || 3600) * 1000 };
   return cachedToken.accessToken;
 }
 export const _resetToken = () => { cachedToken = null; };
 
-async function drive(env, fetchFn, path, { method = 'GET', body, headers = {} } = {}) {
+async function drive(env, fetchFn, path, { method = 'GET', body, headers = {} } = {}, retry = true) {
   const token = await accessToken(env, fetchFn);
   const res = await fetchFn(`https://www.googleapis.com/drive/v3/${path}`, {
     method,
@@ -88,7 +108,13 @@ async function drive(env, fetchFn, path, { method = 'GET', body, headers = {} } 
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data?.error?.message || 'drive_error'), { status: res.status });
+  if (res.status === 401 && retry) { cachedToken = null; return drive(env, fetchFn, path, { method, body, headers }, false); }
+  if (!res.ok) {
+    const code = res.status === 401 ? 'drive_auth_failed' : res.status === 403 ? 'drive_forbidden'
+      : res.status === 404 ? 'drive_not_found' : 'drive_error';
+    throw Object.assign(new Error(code), { status: res.status < 500 ? res.status : 502, code,
+      detail: String(data?.error?.errors?.[0]?.reason || data?.error?.status || res.status).slice(0, 80) });
+  }
   return data;
 }
 const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -105,12 +131,39 @@ export async function ensureFolder(env, fetchFn, name, parentId) {
 }
 
 // Folder tree: <Brand>/{Projects/<Project>,Reels,Brochures,Website}
+// Cached per warm function instance: re-discovering 11 folders on every list
+// was slow and could time out. Known connector folders are used when the
+// OAuth scope can see them; under drive.file they 404, so an app-owned tree
+// with identical names is created once and reused.
+const treeCache = new Map();
+export const _resetTree = () => treeCache.clear();
 export async function ensureTree(env, fetchFn, brand) {
+  if (treeCache.has(brand)) return treeCache.get(brand);
+  const known = KNOWN_FOLDERS[brand];
+  const envRoot = brand === 'slv' ? env.GOOGLE_DRIVE_SLV_ROOT_ID : env.GOOGLE_DRIVE_CR_ROOT_ID;
+  if (known && !env.GOOGLE_DRIVE_ROOT_FOLDER_ID) {
+    try {
+      await drive(env, fetchFn, `files/${envRoot || known.brand}?fields=id,name,mimeType`);
+      const tree = { brand: envRoot || known.brand, categories: { ...known.categories },
+        projects: { ...known.projects }, source: 'known-folders' };
+      treeCache.set(brand, tree); return tree;
+    } catch (e) {
+      if (e.code !== 'drive_not_found' && e.code !== 'drive_forbidden') throw e;
+      // drive.file scope cannot see connector-created folders: fall through.
+    }
+  }
   const rootParent = env.GOOGLE_DRIVE_ROOT_FOLDER_ID || 'root';
   const brandId = await ensureFolder(env, fetchFn, BRANDS[brand], rootParent);
-  const tree = { brand: brandId, categories: {}, projects: {} };
-  for (const cat of CATEGORIES) tree.categories[cat] = await ensureFolder(env, fetchFn, cat, brandId);
-  for (const p of PROJECTS) tree.projects[p] = await ensureFolder(env, fetchFn, p, tree.categories.Projects);
+  const tree = { brand: brandId, categories: {}, projects: {}, source: 'app-owned' };
+  await Promise.all(CATEGORIES.map(async (cat) => {
+    tree.categories[cat] = await ensureFolder(env, fetchFn, cat, brandId);
+  }));
+  await Promise.all(PROJECTS.map(async (proj) => {
+    tree.projects[proj] = proj === 'General' && tree.categories.General
+      ? tree.categories.General
+      : await ensureFolder(env, fetchFn, proj, tree.categories.Projects);
+  }));
+  treeCache.set(brand, tree);
   return tree;
 }
 export function folderFor(tree, { project, category }) {
@@ -155,12 +208,23 @@ export async function handler(event, deps = {}) {
   if (action === 'health') return json(200, { ok: true, service: 'drive-media', configured: isDriveConfigured(env) });
   if (!isDriveConfigured(env)) return fail(503, 'drive_not_configured');
   const auth = event.headers?.authorization || event.headers?.Authorization || '';
-  if (!verifyToken(auth.replace(/^Bearer\s+/i, ''), env)) return fail(401, 'unauthorized');
+  if (!verifyToken(auth.replace(/^Bearer\s+/i, ''), env)) return fail(401, 'session_expired');
   let body = {};
   try { body = event.body ? JSON.parse(event.body) : {}; } catch { return fail(400, 'bad_json'); }
   const brand = body.brand || params.brand;
   if (brand && !BRANDS[brand]) return fail(400, 'bad_brand');
   try {
+    if (action === 'diagnose') {
+      const stages = { configured: true, session: true };
+      try { await accessToken(env, fetchFn); stages.tokenRefresh = true; }
+      catch (e) { return json(200, { ok: false, stages, error: e.code || 'drive_auth_failed', detail: e.detail || null }); }
+      const tree = await ensureTree(env, fetchFn, brand || 'chiranthan-realty');
+      stages.folderSource = tree.source; stages.brandFolder = tree.brand;
+      const files = await listMedia(env, fetchFn, { brand: brand || 'chiranthan-realty',
+        folderId: folderFor(tree, { project: 'General', category: 'Projects' }) });
+      stages.listOk = true; stages.fileCount = files.length;
+      return json(200, { ok: true, stages });
+    }
     if (action === 'folders') {
       const tree = await ensureTree(env, fetchFn, brand);
       return json(200, { ok: true, brand, tree, projects: PROJECTS, categories: CATEGORIES });
@@ -179,7 +243,7 @@ export async function handler(event, deps = {}) {
           })),
         });
       }
-      return json(200, { ok: true, brand, folderId, files });
+      return json(200, { ok: true, brand, folderId, folderSource: tree.source, files });
     }
     if (action === 'upload-session') {
       const bad = validateUpload(body);
@@ -241,6 +305,6 @@ export async function handler(event, deps = {}) {
     }
     return fail(400, 'bad_action');
   } catch (e) {
-    return fail(e.status && e.status < 500 ? e.status : 502, e.message || 'drive_error');
+    return fail(e.status && e.status < 500 ? e.status : 502, e.code || e.message || 'drive_error', e.detail ? { detail: e.detail } : {});
   }
 }

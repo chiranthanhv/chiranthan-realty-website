@@ -1,7 +1,7 @@
-// CR · SLV CRM service worker v11 — self-healing after deploys.
+// CR · SLV CRM service worker v12 — self-healing after deploys.
 // Old cached HTML pointing at a deleted hashed asset must never blank-screen:
 // stale asset responses trigger a client reload to fresh HTML.
-const CACHE = 'cr-slv-crm-v11';
+const CACHE = 'cr-slv-crm-v12';
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL = ['', 'index.html', 'manifest.webmanifest',
   '/.netlify/functions/crm-icon?name=icon-192.png',
