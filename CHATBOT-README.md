@@ -25,6 +25,9 @@ siteVisit (siteVisitSchema), status, createdAt, updatedAt` — see
 `chatbot.json` → `conversationSchema`. Future CRM: POST the same record
 to `/api/conversations` and store in `conversations`/`leads` tables.
 
+
+**No MongoDB needed for v1.** Knowledge is grouped JSON, leads/transcripts go by email, and undelivered chats queue in the visitor's browser. The CRM-ready conversation/lead schema means Postgres or MongoDB can be added later with the CRM dashboard — no MongoDB credentials are required now, and the legacy SLV MongoDB/secrets are untouched.
+
 ## Email setup (needed from Chiranthan)
 
 Endpoint: `POST /api/chat-lead` → Netlify Function
