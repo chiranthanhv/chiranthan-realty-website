@@ -1,0 +1,439 @@
+{
+  "site": "Chiranthan Realty",
+  "domain": "https://chiranthanrealty.venthancs.com",
+  "updated": "2026-12-27",
+  "posts": [
+    {
+      "slug": "rtc-column-11-karnataka-guide",
+      "title": "RTC Pahani Column 11 in Karnataka: The Column Most Plot Buyers Skip",
+      "category": "Property Documents",
+      "keywords": [
+        "RTC pahani column 11",
+        "RTC column 9 owner name",
+        "Bhoomi RTC online Karnataka",
+        "how to read RTC"
+      ],
+      "meta": "RTC in Karnataka has 13 columns. Column 9 shows the owner, Column 11 shows loans, mortgage and court entries. Learn how to read both before paying advance for a plot in Mysuru.",
+      "date": "2026-12-27",
+      "readingTime": "5 min read",
+      "excerpt": "Owner hesaru correct idru saku alla. Column 11 clean illandre plot risk. Here is how to read an RTC properly.",
+      "sections": [
+        {
+          "heading": "What is RTC (Pahani)?",
+          "html": "<p>RTC means <strong>Record of Rights, Tenancy and Crops</strong>. In Karnataka people also call it <strong>Pahani</strong>. It is the revenue record for a survey number — who holds the land, how much extent, what type of land, and what rights or liabilities are recorded against it. You can view it on the Bhoomi portal (landrecords.karnataka.gov.in) using district, taluk, hobli, village and survey number.</p><p>Important: RTC is a revenue record, not final proof of ownership by itself. It must match the sale deed chain, EC and khata.</p>"
+        },
+        {
+          "heading": "Column 9 vs Column 11",
+          "html": "<table><tr><th>Column</th><th>What it shows</th><th>Why it matters</th></tr><tr><td><strong>Column 9</strong></td><td>Owner / holder name, share extent and khata number</td><td>Confirms whose name is in revenue records</td></tr><tr><td><strong>Column 11</strong></td><td>Other rights and liabilities — loan, mortgage, charge, court stay entries</td><td>Shows money/legal burden recorded on the land</td></tr></table><p>Most buyers read only Column 9. That is the mistake. Owner name can be correct and still the land can carry a bank loan or a court entry in Column 11.</p>"
+        },
+        {
+          "heading": "How to check RTC step by step",
+          "html": "<ol><li>Open <strong>landrecords.karnataka.gov.in</strong> and choose View RTC and MR.</li><li>Select district (Mysuru), taluk, hobli and village.</li><li>Enter survey number, then surnoc and hissa if the land is subdivided.</li><li>Read Column 9 and Column 11 fully — not only the owner name.</li><li>Open the Mutation Register (MR) for the same survey number to see how the holder changed over time.</li><li>For a formal copy, download the digitally signed i-RTC.</li></ol>"
+        },
+        {
+          "heading": "Red flags in Column 11",
+          "html": "<ul><li>Bank loan / mortgage entry with no release or discharge entry after it.</li><li>Court stay, attachment or dispute remark.</li><li>Government or tenancy interest recorded.</li><li>Column 11 entry that the seller cannot explain with documents.</li></ul><p>Column 11 empty idru, loan illa anta guarantee illa. An empty column only means nothing is recorded there — you still need the Encumbrance Certificate (EC) from Kaveri to see registered sales and mortgages.</p>"
+        },
+        {
+          "heading": "RTC + EC + Khata: read all three together",
+          "html": "<p>Before advance, match three records: <strong>RTC</strong> (revenue holder and liabilities), <strong>EC</strong> (registered transactions and loans), and <strong>khata / e-Khata</strong> (local body tax record). Names, survey number, extent and boundaries should agree across all three and with the seller's sale deed. Any mismatch — stop and ask an advocate to verify before paying.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is RTC proof of ownership?",
+          "a": "No. RTC is a revenue record showing the holder and liabilities. Ownership is proved through the registered sale deed chain, supported by EC and khata records."
+        },
+        {
+          "q": "What does Column 11 in RTC show?",
+          "a": "Column 11 records other rights and liabilities such as loans, mortgage, charge and court-related entries against the land."
+        },
+        {
+          "q": "Where can I check RTC online in Karnataka?",
+          "a": "On the Bhoomi portal, landrecords.karnataka.gov.in, under View RTC and MR, using district, taluk, hobli, village and survey number."
+        }
+      ],
+      "cta": {
+        "label": "Ask for document guidance on WhatsApp",
+        "text": "Hi Chiranthan Realty, I want help checking RTC/EC documents before buying a plot in Mysuru"
+      }
+    },
+    {
+      "slug": "ec-encumbrance-certificate-karnataka-check",
+      "title": "How to Check EC (Encumbrance Certificate) in Karnataka Before Paying Advance",
+      "category": "Property Documents",
+      "keywords": [
+        "how to check EC online Karnataka",
+        "encumbrance certificate Kaveri",
+        "EC Form 15 Form 16",
+        "nil EC meaning"
+      ],
+      "meta": "Check EC online on Kaveri 2.0 before buying a plot in Karnataka. Form 15 vs Form 16, how many years to search, and what a nil EC really means.",
+      "date": "2026-12-27",
+      "readingTime": "5 min read",
+      "excerpt": "EC tells you the registered money history of a plot — sales, loans, mortgages and releases. Check it before advance, not after.",
+      "sections": [
+        {
+          "heading": "What is an Encumbrance Certificate?",
+          "html": "<p>An <strong>Encumbrance Certificate (EC)</strong> is an extract from the Sub-Registrar's records. For the property and period you specify, it lists registered documents affecting the property — sale deeds, mortgages, releases, leases and similar transactions, with document number, date and parties.</p><p>In Karnataka, EC is issued through <strong>Kaveri 2.0</strong> (kaveri.karnataka.gov.in), the Stamps and Registration Department portal. It is not issued on Bhoomi — Bhoomi is for RTC and mutation records.</p>"
+        },
+        {
+          "heading": "Form 15 vs Form 16",
+          "html": "<table><tr><th>Form</th><th>Meaning</th></tr><tr><td><strong>Form 15</strong></td><td>Registered transactions were found in the searched period; each is listed</td></tr><tr><td><strong>Form 16 (Nil EC)</strong></td><td>No registered transaction found for the details and period searched</td></tr></table><p>You do not choose the form. A nil EC is only as good as the details you searched — search under a wrong survey number or wrong boundaries and you can get a clean-looking nil EC for the wrong property.</p>"
+        },
+        {
+          "heading": "How many years of EC should you check?",
+          "html": "<p>For plot purchases, advocates commonly ask for <strong>13 to 30 years</strong> of EC, matched against the mother deed and title chain. Online EC on Kaveri covers digitised records from around 2004; older years may need a certified EC from the Sub-Registrar office. Ask your advocate what period fits the property.</p>"
+        },
+        {
+          "heading": "How to get EC online",
+          "html": "<ol><li>Register and log in on <strong>kaveri.karnataka.gov.in</strong>.</li><li>Open the Online EC service.</li><li>Enter exact property details — survey number, boundaries, extent, village/area as in the deed.</li><li>Choose the search period and pay the fee shown by the portal.</li><li>Download and read every entry, not only the last one.</li></ol>"
+        },
+        {
+          "heading": "How to read the EC",
+          "html": "<ul><li>Every sale in the title chain should appear; every EC entry should be explained by a deed you have seen.</li><li>A mortgage entry must have a matching release/discharge. No release means a lender may still have a claim.</li><li>Check names and survey numbers in each entry against the seller's documents.</li><li>EC does not show unregistered agreements, most court cases or unpaid dues — those need separate checks.</li></ul>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Where do I get EC in Karnataka?",
+          "a": "On Kaveri 2.0, kaveri.karnataka.gov.in, after registering and logging in. Bhoomi does not issue EC; Bhoomi is for RTC."
+        },
+        {
+          "q": "What is a nil EC?",
+          "a": "Form 16, issued when no registered transaction is found for the property details and period searched. It is reliable only if the searched details exactly match the property."
+        },
+        {
+          "q": "Does a clean EC mean the title is clear?",
+          "a": "Not alone. EC shows registered transactions. You still need the mother deed chain, RTC, khata, approval plan and an advocate's title opinion."
+        }
+      ],
+      "cta": {
+        "label": "Get EC check guidance on WhatsApp",
+        "text": "Hi Chiranthan Realty, I want guidance to check EC before buying a plot in Mysuru"
+      }
+    },
+    {
+      "slug": "muda-vs-dtcp-approved-plots-mysore",
+      "title": "MUDA vs DTCP Approved Plots in Mysore: Which One Should You Buy?",
+      "category": "Real Estate Law",
+      "keywords": [
+        "MUDA vs DTCP approved plots Mysore",
+        "MUDA approved meaning",
+        "DTCP approved plots Mysore",
+        "MDA Mysuru Development Authority"
+      ],
+      "meta": "MUDA (now MDA) vs DTCP approved plots in Mysuru — jurisdiction, price, loan comfort, building plan and resale. How to choose by budget and timeline, and what to verify either way.",
+      "date": "2026-12-27",
+      "readingTime": "6 min read",
+      "excerpt": "Approval label decides building plan, bank comfort and price. Understand MUDA/MDA and DTCP before choosing a plot in Mysuru.",
+      "sections": [
+        {
+          "heading": "First, a name change: MUDA is now MDA",
+          "html": "<p>For decades the <strong>Mysore Urban Development Authority (MUDA)</strong> approved layouts in the Mysuru planning area. From <strong>23 May 2025</strong>, the Mysuru Development Authority (MDA) replaced MUDA for the same planning area. Approvals MUDA already granted remain valid, and the market still says 'MUDA approved' for those layouts. New approvals in the planning area now come from MDA.</p>"
+        },
+        {
+          "heading": "What DTCP approval means",
+          "html": "<p>Layouts outside a development authority's planning area follow the town-planning route — in the Mysuru market these are usually called <strong>DTCP approved</strong> (Department/Directorate of Town and Country Planning involvement with the local planning authority). Growth corridors outside city limits, including parts of the Bannur Road side, commonly have DTCP-route layouts at lower entry prices.</p>"
+        },
+        {
+          "heading": "MUDA/MDA vs DTCP at a glance",
+          "html": "<table><tr><th>Point</th><th>MUDA / MDA layout</th><th>DTCP-route layout</th></tr><tr><td>Where</td><td>Mysuru planning area</td><td>Outside planning area, growth corridors</td></tr><tr><td>Typical price</td><td>Higher per sq ft</td><td>Lower entry price</td></tr><tr><td>Development around</td><td>Usually more developed</td><td>Developing; patience needed</td></tr><tr><td>Bank loan comfort</td><td>Generally easier with clear title</td><td>Possible, bank verifies approval and title</td></tr><tr><td>Best for</td><td>Build and live in 1–2 years</td><td>Longer horizon, lower entry</td></tr></table><p>Prices vary by exact location and layout — compare specific projects, not labels alone.</p>"
+        },
+        {
+          "heading": "The label is not the verification",
+          "html": "<ul><li>Ask for the approved layout plan and approval order number/date; confirm your plot number is inside the approved plan.</li><li>Check conversion order, khata/e-Khata status, EC and title chain.</li><li>Layout approval and <strong>RERA registration are different</strong> — plotted projects above the statutory size limits generally need Karnataka RERA registration too. Verify on the RERA portal where applicable.</li><li>Confirm who sanctions your building plan and who provides water, drainage and power.</li></ul>"
+        },
+        {
+          "heading": "How to choose",
+          "html": "<p>Build soon and want city-side convenience and easier loans: a clear-title MUDA/MDA layout fits. Lower budget, 5+ year horizon, comfortable waiting for the corridor to develop: a verified DTCP-route layout can fit. Either way, the approval must be genuine, cover your plot, and match the documents. No approval label guarantees appreciation or loan sanction.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is MUDA approval still valid after MDA replaced MUDA?",
+          "a": "Yes. Permissions granted by MUDA are treated as granted under the new law; layouts approved by MUDA keep their approval."
+        },
+        {
+          "q": "Is DTCP approval safe?",
+          "a": "DTCP-route approval is a planning approval like MUDA/MDA approval, for areas outside the planning area. Safety depends on the approval being genuine, covering your plot, and title/khata being clear."
+        },
+        {
+          "q": "Can I get a bank loan for a DTCP plot?",
+          "a": "Banks generally lend for plots in approved layouts with clear title, after their own legal and technical checks. Sanction depends on the bank, project documents and your eligibility."
+        }
+      ],
+      "cta": {
+        "label": "Compare MUDA and DTCP options on WhatsApp",
+        "text": "Hi Chiranthan Realty, I want to compare MUDA and DTCP plots in Mysuru"
+      }
+    },
+    {
+      "slug": "flat-vs-plot-investment-india",
+      "title": "Flat vs Plot: Which Is the Better Investment for a Salaried Buyer?",
+      "category": "Investment",
+      "keywords": [
+        "flat vs plot which is better",
+        "plot investment Mysore",
+        "land investment India",
+        "flat or plot investment"
+      ],
+      "meta": "Flat vs plot investment compared on bank loan, tax benefit timing, maintenance, liquidity and control — with a Mysuru plot example and no return promises.",
+      "date": "2026-12-27",
+      "readingTime": "6 min read",
+      "excerpt": "A flat gives you a home now. A plot gives you land and control. The right choice depends on loan, tax, timeline and holding power.",
+      "sections": [
+        {
+          "heading": "What you actually own",
+          "html": "<p>With a <strong>plot</strong>, you own land outright and build when and how you choose, within local rules. With a <strong>flat</strong>, you own your unit plus an undivided share of the land and common areas, with shared maintenance and society rules. A plot is potential; a flat is a finished product.</p>"
+        },
+        {
+          "heading": "Bank loan: flat is easier, plot needs more own money",
+          "html": "<p>Home loans for flats follow RBI loan-to-value caps — up to 90% for loans up to ₹30 lakh, 80% between ₹30–75 lakh, 75% above — with tenure up to 30 years. Plot loans usually fund a smaller share (often around 65–75% of land value), run shorter (often up to about 15 years) and can cost slightly more. Same budget, a plot usually needs a bigger down payment and higher EMI per lakh borrowed.</p>"
+        },
+        {
+          "heading": "Tax benefits start at different times",
+          "html": "<p>Home-loan principal and interest deductions (old tax regime rules) begin when the house exists and possession/construction conditions are met. For a vacant plot, there is generally <strong>no tax deduction until a house is built</strong>. Tax law and regimes change — confirm current rules with your CA before deciding.</p>"
+        },
+        {
+          "heading": "Costs and liquidity",
+          "html": "<ul><li><strong>Flat:</strong> maintenance charges, property tax, possible rental income, easier to sell in a lived-in complex, building ages over time.</li><li><strong>Plot:</strong> low holding cost, no rent while vacant, value depends on location development, resale depends on documents and demand in that corridor.</li><li><strong>Both:</strong> stamp duty and registration at purchase; capital gains tax at sale — long-term (held over 24 months) generally 12.5% without indexation for recent purchases, with special rules for older purchases. Confirm with a CA.</li></ul>"
+        },
+        {
+          "heading": "A Mysuru example, without promises",
+          "html": "<p>In the Bannur Road corridor, an approved-layout plot can start far below a city flat's total cost — for example, SLV's MySthala at Varakodu is offered at ₹2,100/sq ft pre-launch, so a 1,163 sq ft site works out to about ₹24.42 lakh before registration and other charges. That lower entry is the plot argument. The flat argument is immediate living or rent. Neither guarantees appreciation — location, documents and your holding period decide the outcome.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is a plot better than a flat for investment?",
+          "a": "It depends on down payment capacity, loan need, tax position, whether you need rent or a home now, and how long you can hold. Plots need more own money and patience; flats give immediate use or rent."
+        },
+        {
+          "q": "Do plot loans get tax benefits?",
+          "a": "Generally no deduction while the land is vacant; benefits relate to the house after construction, under the applicable tax regime rules. Confirm with a CA."
+        },
+        {
+          "q": "How is profit taxed when I sell a plot?",
+          "a": "Held over 24 months, gains are long-term and generally taxed at 12.5% without indexation for recent purchases, plus surcharge and cess; older purchases have a comparison rule. TDS rules also apply at purchase above ₹50 lakh from a resident seller. Confirm current law with a CA."
+        }
+      ],
+      "cta": {
+        "label": "Discuss flat vs plot on WhatsApp",
+        "text": "Hi Chiranthan Realty, I want to discuss flat vs plot investment in Mysuru"
+      }
+    },
+    {
+      "slug": "plot-loan-vs-home-loan-emi-guide",
+      "title": "Plot Loan vs Home Loan: Eligibility, Down Payment and EMI Explained",
+      "category": "Finance",
+      "keywords": [
+        "plot loan vs home loan",
+        "plot loan eligibility",
+        "home loan CIBIL score",
+        "EMI calculator plot"
+      ],
+      "meta": "Plot loan vs home loan in India: loan-to-value, tenure, interest, construction condition, CIBIL and EMI example. Know your down payment before booking a site.",
+      "date": "2026-12-27",
+      "readingTime": "6 min read",
+      "excerpt": "Bank plot-ge estu loan kodutte, flat-ge estu? Down payment difference is where most buyers get surprised.",
+      "sections": [
+        {
+          "heading": "The core difference",
+          "html": "<p>A <strong>plot loan</strong> funds residential land you will build on. A <strong>home loan</strong> funds a ready or under-construction home, or construction. Banks treat bare land as riskier, so plot loans fund less, run shorter and may price slightly higher.</p>"
+        },
+        {
+          "heading": "Side-by-side",
+          "html": "<table><tr><th>Point</th><th>Plot loan</th><th>Home loan</th></tr><tr><td>Funds</td><td>Residential plot in approved layout</td><td>Flat / house / construction</td></tr><tr><td>Loan share</td><td>Often ~65–75% of land value</td><td>RBI caps 90% / 80% / 75% by loan size</td></tr><tr><td>Tenure</td><td>Often up to ~15 years</td><td>Up to 30 years</td></tr><tr><td>Tax deduction</td><td>None until house built</td><td>After possession/construction, regime rules apply</td></tr><tr><td>Condition</td><td>Declare you will build within bank's period</td><td>Approved plan for construction loans</td></tr></table>"
+        },
+        {
+          "heading": "Eligibility: income, CIBIL, documents",
+          "html": "<ul><li><strong>Income and existing EMIs</strong> decide how much EMI the bank allows.</li><li><strong>CIBIL / credit score</strong> affects approval and rate; missed payments hurt both.</li><li><strong>Property documents</strong> — approved layout, clear title, khata, EC — go through the bank's legal and technical check. A good borrower cannot fix a bad title.</li><li>Agricultural or unapproved-layout land is generally not funded as a residential plot loan.</li></ul>"
+        },
+        {
+          "heading": "EMI example (illustrative only)",
+          "html": "<p>Take a ₹47.68 lakh plot (1,163 sq ft at ₹4,100/sq ft, the MyScape size and rate). If a bank funded 70%, the loan would be about ₹33.4 lakh and your own contribution about ₹14.3 lakh plus registration and charges. At an illustrative 9% for 15 years, EMI on ₹33.4 lakh is roughly ₹33,900/month. Rates, funding share and tenure are decided by the bank for each borrower and project — use the EMI calculator on the SLV website for your own numbers, then confirm with the bank.</p>"
+        },
+        {
+          "heading": "Before you book",
+          "html": "<ol><li>Check your credit score and clear small dues.</li><li>Keep down payment + registration money ready; do not plan on 100% funding.</li><li>Ask which banks have a tie-up or have approved the specific project.</li><li>Get the loan sanction process and construction timeline in writing from the bank.</li></ol>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How much loan can I get for a plot?",
+          "a": "Often around 65–75% of the land value, decided by the bank after income, credit score and property document checks. It is not guaranteed."
+        },
+        {
+          "q": "Is plot loan interest higher than home loan?",
+          "a": "Usually slightly higher, because lenders see bare land as riskier. Exact rates change with repo rate and borrower profile — confirm with the bank."
+        },
+        {
+          "q": "Must I build a house after a plot loan?",
+          "a": "Banks finance plot purchase on a declaration that a house will be built within a period the bank sets. Ask your bank for its construction timeline condition."
+        }
+      ],
+      "cta": {
+        "label": "Ask about plot loan options on WhatsApp",
+        "text": "Hi Chiranthan Realty, I want plot loan and EMI details for Mysuru plots"
+      }
+    },
+    {
+      "slug": "stamp-duty-registration-charges-karnataka",
+      "title": "Stamp Duty and Registration Charges in Karnataka: Budget About 7.6% Extra",
+      "category": "Finance Law",
+      "keywords": [
+        "stamp duty in Karnataka",
+        "registration charges Karnataka",
+        "guidance value Karnataka",
+        "property registration cost"
+      ],
+      "meta": "Karnataka property registration cost in Dec 2026: 5% stamp duty, cess, surcharge and 2% registration fee — about 7.6% in urban areas, on higher of guidance value or sale price.",
+      "date": "2026-12-27",
+      "readingTime": "5 min read",
+      "excerpt": "Plot price is not total price. Registration cost in Karnataka is a big line item — budget it before booking.",
+      "sections": [
+        {
+          "heading": "The current breakup (December 2026)",
+          "html": "<table><tr><th>Component</th><th>Rate</th></tr><tr><td>Stamp duty</td><td>5% of higher of guidance value or sale price</td></tr><tr><td>Cess</td><td>10% of the stamp duty (about 0.5% of value)</td></tr><tr><td>Surcharge</td><td>2% of duty in urban areas; 3% of duty in rural/panchayat areas</td></tr><tr><td>Registration fee</td><td>2% of value (doubled from 1% on 31 August 2025)</td></tr><tr><td><strong>Total, urban</strong></td><td><strong>About 7.6% of value</strong></td></tr></table><p>Rates and concessions change by notification and property type/value band. Confirm the exact amount on Kaveri 2.0 or with the Sub-Registrar before paying — do not rely on old articles quoting about 6.6%.</p>"
+        },
+        {
+          "heading": "Guidance value decides the floor",
+          "html": "<p>Duty is charged on the <strong>higher of the sale price and the government guidance value</strong> for that area. If you buy below guidance value, you still pay duty on guidance value. Check the guidance value for the exact survey/area on Kaveri before finalising your budget.</p>"
+        },
+        {
+          "heading": "Worked example",
+          "html": "<p>For a ₹47.68 lakh plot in an urban area, registration-side cost at about 7.6% is roughly <strong>₹3.62 lakh</strong>, over and above the plot price and any loan processing or legal fees. For a ₹24.42 lakh plot, roughly ₹1.86 lakh at the same rate. Your actual figure depends on guidance value, area classification and current notifications.</p>"
+        },
+        {
+          "heading": "How registration happens now",
+          "html": "<ol><li>Documents checked: EC, khata/e-Khata or e-Swathu/RTC as applicable, approved plan, tax receipts.</li><li>Details entered on <strong>Kaveri 2.0</strong> (kaveri.karnataka.gov.in); duty calculated by the portal.</li><li>Pay stamp duty and registration fee online.</li><li>Book a Sub-Registrar slot and visit for biometrics and registration.</li><li>After registration, apply for khata/RTC transfer (mutation) into your name — registration alone does not update every record automatically.</li></ol>"
+        },
+        {
+          "heading": "Also budget: TDS on high-value purchases",
+          "html": "<p>If you buy immovable property (other than agricultural land) from a resident seller for <strong>₹50 lakh or more</strong>, the buyer must deduct <strong>1% TDS</strong> and deposit it with the government; the seller claims credit while filing returns. NRI sellers have different, higher deduction rules. Take CA guidance for your transaction.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How much is stamp duty in Karnataka?",
+          "a": "Generally 5% of the higher of guidance value or sale price, plus 10% cess on the duty and a surcharge on the duty, plus 2% registration fee — about 7.6% total in urban areas as of December 2026. Confirm current rates before paying."
+        },
+        {
+          "q": "What is guidance value?",
+          "a": "The government-notified minimum value for property in an area. Stamp duty is charged on guidance value if it is higher than your sale price."
+        },
+        {
+          "q": "When does 1% TDS apply on property purchase?",
+          "a": "When buying from a resident seller for ₹50 lakh or more (other than agricultural land). The buyer deducts and deposits it; NRI sellers follow different rules."
+        }
+      ],
+      "cta": {
+        "label": "Get total cost estimate on WhatsApp",
+        "text": "Hi Chiranthan Realty, I want total cost including registration for a Mysuru plot"
+      }
+    },
+    {
+      "slug": "e-khata-karnataka-explained",
+      "title": "e-Khata in Karnataka Explained: What It Is, Why Registration Needs It",
+      "category": "Real Estate Law",
+      "keywords": [
+        "e-Khata Karnataka",
+        "how to get e-Khata",
+        "khata transfer after registration",
+        "e-Swathu Form 9 11"
+      ],
+      "meta": "e-Khata is Karnataka's digital property tax record and is required for registration. e-Khata vs e-Swathu vs RTC, draft vs final, and khata transfer after buying a plot.",
+      "date": "2026-12-27",
+      "readingTime": "5 min read",
+      "excerpt": "Khata is not title, but without the right khata record your registration can stop. Understand e-Khata before buying.",
+      "sections": [
+        {
+          "heading": "What is a khata?",
+          "html": "<p>A <strong>khata</strong> is the local body's property tax record — who is assessed for tax on that property. It is <strong>not a title document</strong> and does not by itself prove ownership. But banks, registration and building-plan processes all look at it, so a missing or wrong-name khata creates real problems.</p>"
+        },
+        {
+          "heading": "e-Khata, e-Swathu and RTC — which applies where?",
+          "html": "<table><tr><th>Record</th><th>Where it applies</th></tr><tr><td><strong>e-Khata (e-Aasthi)</strong></td><td>Urban local body areas in Karnataka</td></tr><tr><td><strong>e-Swathu (Form 9 / Form 11)</strong></td><td>Gram panchayat areas</td></tr><tr><td><strong>RTC (Pahani)</strong></td><td>Revenue/agricultural land records on Bhoomi</td></tr></table><p>Since 30 September 2024, e-Khata has been mandatory for immovable property registration in Karnataka where it applies; a draft e-Khata is not the same as a final e-Khata. Ask which record applies to the exact plot you are buying.</p>"
+        },
+        {
+          "heading": "What to check before buying",
+          "html": "<ul><li>Khata/e-Khata is in the seller's name and matches the sale deed, survey number and extent.</li><li>Property tax is paid up to date; ask for latest tax receipts and check for dues or betterment charges.</li><li>For a plot in a new layout, ask how and when khata will be issued/transferred to buyers.</li><li>Any mismatch between khata, EC, RTC and deed — get it explained in writing before advance.</li></ul>"
+        },
+        {
+          "heading": "After registration: khata transfer",
+          "html": "<p>Registration records the sale. You must still get the khata transferred (mutation) into your name with the local body, and update revenue records where applicable. Keep the registered deed, EC after registration, tax receipts and transfer acknowledgement together — this file is what the next buyer, bank or advocate will ask for.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is khata proof of ownership?",
+          "a": "No. Khata is a property tax record. Ownership comes from the registered deed chain; khata, EC and RTC must agree with it."
+        },
+        {
+          "q": "Is e-Khata mandatory for registration in Karnataka?",
+          "a": "Yes, where e-Khata applies it has been required for registration since 30 September 2024, and a final e-Khata is needed, not only a draft. Panchayat areas use e-Swathu records."
+        },
+        {
+          "q": "What is e-Swathu?",
+          "a": "The gram panchayat property record system in Karnataka, issuing Form 9 / Form 11 records for village-area properties."
+        }
+      ],
+      "cta": {
+        "label": "Ask khata questions on WhatsApp",
+        "text": "Hi Chiranthan Realty, I have e-Khata questions before buying a plot in Mysuru"
+      }
+    },
+    {
+      "slug": "bannur-road-mysuru-plot-investment-guide",
+      "title": "Bannur Road, Mysuru: Plot Investment Guide — Areas, Prices and Checks",
+      "category": "Investment",
+      "keywords": [
+        "Bannur Road plots Mysore",
+        "plots for sale in Mysore",
+        "30x40 site Mysore price",
+        "MUDA plots Bannur Road"
+      ],
+      "meta": "Bannur Road corridor Mysuru plot guide: Hanchya, Vardhaman Nagar, Galigarahundi and Varakodu, what drives price per sq ft, and document checks before booking.",
+      "date": "2026-12-27",
+      "readingTime": "6 min read",
+      "excerpt": "Bannur Road is Mysuru's south-east growth corridor. Here is how areas and prices differ, and what to verify before booking.",
+      "sections": [
+        {
+          "heading": "Why buyers look at Bannur Road",
+          "html": "<p>Bannur Main Road connects Mysuru's Ring Road side (Devegowda Circle) towards Bannur, passing education and residential pockets — Vidya Vikas, Navkis, Jnanasarovara and ATME are among the institutions buyers ask about. Portals list many MUDA-approved plots in this corridor, with asking prices varying widely by exact location, road width, facing and layout development. That spread is exactly why per-sq-ft comparison must be done layout by layout.</p>"
+        },
+        {
+          "heading": "Micro-areas to know",
+          "html": "<table><tr><th>Area</th><th>Character</th></tr><tr><td><strong>Hanchya / Vardhaman Nagar</strong></td><td>Near VTU Regional Center and Ring Road; MUDA layouts; city-side convenience</td></tr><tr><td><strong>Galigarahundi Road</strong></td><td>Near Vidya Vikas and Bannur Main Road; MUDA layouts, residential + commercial plots</td></tr><tr><td><strong>Varakodu / Mellahalli side</strong></td><td>Further along the corridor; lower entry prices, developing area, longer horizon</td></tr></table>"
+        },
+        {
+          "heading": "Current SLV options in this corridor",
+          "html": "<ul><li><strong>MyScape</strong> (Hanchya, near VTU): MUDA layout, ₹4,100/sq ft slightly negotiable; the usual 30x40 is 9 m x 12 m = 1,163 sq ft, about ₹47.68 lakh. Loan tie-up with HDFC and ICICI for this project.</li><li><strong>MyDhāma</strong> (Galigarahundi Road): MUDA, west-facing sites only, price on enquiry.</li><li><strong>MyVista</strong> (Galigara Hundi Road): MUDA commercial + residential plots, price on enquiry.</li><li><strong>MySthala</strong> (Varakodu): 27 sites, ₹2,100/sq ft pre-launch, booking open, about 1.1 km from Bannur Main Road.</li></ul><p>These are SLV Developers projects; Chiranthan Realty markets them and handles digital presence. Prices and availability change — confirm current status before deciding.</p>"
+        },
+        {
+          "heading": "Checks before booking anywhere on Bannur Road",
+          "html": "<ol><li>Approval: MUDA/MDA or DTCP route — see the approved plan and order.</li><li>Documents: mother deed chain, EC, RTC Column 11, khata/e-Khata, conversion, tax receipts.</li><li>Site: road width, facing, neighbouring development, water/power/drainage status.</li><li>Total cost: plot price + about 7.6% registration-side cost in urban areas + loan/legal charges.</li><li>Timeline: build soon or hold — match the micro-area to your horizon.</li></ol>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the price of plots on Bannur Road, Mysore?",
+          "a": "It varies by micro-area, approval, road and development. In SLV's current corridor projects, MySthala at Varakodu is ₹2,100/sq ft pre-launch and MyScape at Hanchya is ₹4,100/sq ft slightly negotiable; MyDhāma and MyVista are price on enquiry."
+        },
+        {
+          "q": "Is Bannur Road good for plot investment?",
+          "a": "It is a growing corridor with institutions and Ring Road access, but returns are not guaranteed. Verify documents, approval and total cost, and match the area to your holding period."
+        },
+        {
+          "q": "What size is a 30x40 site in Mysuru layouts?",
+          "a": "Often it is actually 9 m x 12 m, which is 1,163 sq ft, not 1,200 sq ft. Always confirm measured dimensions before calculating total price."
+        }
+      ],
+      "cta": {
+        "label": "Book a Bannur Road site visit",
+        "text": "Hi Chiranthan Realty, I want a site visit for Bannur Road plots in Mysuru"
+      }
+    }
+  ]
+}
