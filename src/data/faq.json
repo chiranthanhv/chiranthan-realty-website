@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "section": {
+  "id": "faq",
+  "eyebrow": "Mysore Plot FAQs",
+  "heading": "Questions buyers ask us first.",
+  "lede": "Prices, locations, MUDA approvals and documents — the essentials before you visit a site in Mysore.",
+  "plusLabel": "+"
+ },
+ "items": [
+  {
+   "id": "myscape-price",
+   "open": true,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "question": "What is the price of plots in MyScape, Mysore?",
+   "answerHtml": "MyScape plots in Vardhaman Nagar, Hanchya are <b>₹4,100 per sq ft and slightly negotiable</b>. Current plot availability is confirmed on enquiry — <a href=\"#myscape\" style=\"color:var(--gold2)\">see MyScape details</a>."
+  },
+  {
+   "id": "bannur-road-plots",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "question": "Where are plots near Bannur Road, Mysore?",
+   "answerHtml": "We showcase SLV Developers projects around Bannur Road: <a href=\"#myscape\" style=\"color:var(--gold2)\">MyScape</a> in Vardhaman Nagar, Hanchya, and <a href=\"#mydhama\" style=\"color:var(--gold2)\">MyDhāma</a> and <a href=\"#myvista\" style=\"color:var(--gold2)\">MyVista</a> around Galigarahundi Road near Vidya Vikas College."
+  },
+  {
+   "id": "muda-projects",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "question": "Are these MUDA projects?",
+   "answerHtml": "MyScape, MyDhāma and MyVista are presented as MUDA projects by SLV Developers. Before booking, verify the <b>approval order, survey numbers, conversion and release documents</b> for your specific plot."
+  },
+  {
+   "id": "documents-to-check",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "question": "Which documents should I check before buying a site?",
+   "answerHtml": "Check the <b>Encumbrance Certificate (EC), Mother Deed</b> and ownership chain, <b>Khata</b>, layout approval, conversion order and release order — and verify originals with a qualified advocate. Our <a href=\"#documents\" style=\"color:var(--gold2)\">document guide</a> explains each one."
+  },
+  {
+   "id": "book-site-visit",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "question": "How do I book a site visit in Mysore?",
+   "answerHtml": "Call or WhatsApp <a href=\"tel:+919019174520\" style=\"color:var(--gold2)\">+91 90191 74520</a>, or use the <a href=\"#enquire\" style=\"color:var(--gold2)\">enquiry form</a> to choose a project, date and preferred time. We coordinate the visit and walk the layout with you."
+  },
+  {
+   "id": "land-and-homes",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "question": "Do you help with land and homes too?",
+   "answerHtml": "Yes — beyond SLV layouts, we present <a href=\"#plots\" style=\"color:var(--gold2)\">plots, land and homes around Mysuru</a>. Tell us your budget and preferred area and we will match options."
+  }
+ ],
+ "updatedAt": "2026-12-27"
+}

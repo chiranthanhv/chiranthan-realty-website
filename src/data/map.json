@@ -1,0 +1,189 @@
+{
+ "schemaVersion": 1,
+ "section": {
+  "id": "map",
+  "eyebrow": "Project Locations",
+  "heading": "SLV projects on the map",
+  "lede": "Every project below belongs to SLV Developers and is marketed by Chiranthan Realty. Tap a pin or a card to see the area, approval, sizes and how to reach it. Pins marked approx. show the general area — the exact pin is shared on enquiry.",
+  "searchLabel": "Search project or area",
+  "searchPlaceholder": "e.g. Hanchya, Varakodu, MUDA…",
+  "approvalFilterLabel": "Approval",
+  "approvalFilterAriaLabel": "Filter by approval",
+  "approvalFilters": [
+   {
+    "id": "all",
+    "label": "All"
+   },
+   {
+    "id": "MUDA",
+    "label": "MUDA"
+   },
+   {
+    "id": "DTCP",
+    "label": "DTCP"
+   }
+  ],
+  "budgetFilterLabel": "Status / budget",
+  "budgetFilterAriaLabel": "Filter by status and budget",
+  "budgetFilters": [
+   {
+    "id": "all",
+    "label": "All"
+   },
+   {
+    "id": "upcoming",
+    "label": "Upcoming / booking open"
+   },
+   {
+    "id": "under-2500",
+    "label": "Under ₹2,500/sq ft"
+   },
+   {
+    "id": "under-5000",
+    "label": "Under ₹5,000/sq ft"
+   },
+   {
+    "id": "enquiry",
+    "label": "Price on enquiry"
+   }
+  ],
+  "countAllTemplate": "Showing all {count} SLV projects.",
+  "countTemplate": "Showing {shown} of {count} SLV projects.",
+  "canvasAriaLabel": "Interactive map of SLV Developers project locations near Bannur Road, Mysuru. Use the project list beside the map for a keyboard-accessible alternative.",
+  "placeholderTitle": "Map loads as you scroll here.",
+  "placeholderText": "Project locations, directions and WhatsApp enquiry are in the list — no map needed.",
+  "controlsAriaLabel": "Map style",
+  "layers": [
+   {
+    "id": "street",
+    "label": "Street"
+   },
+   {
+    "id": "satellite",
+    "label": "Satellite"
+   }
+  ],
+  "landmarksButtonLabel": "Landmarks",
+  "locateButtonLabel": "Locate me",
+  "fullscreenButtonLabel": "Fullscreen",
+  "fullscreenAriaLabel": "View map fullscreen",
+  "listAriaLabel": "SLV project locations list",
+  "emptyText": "No project matches that search/filter.",
+  "resetLabel": "Show all projects",
+  "landmarksHeading": "Nearby landmarks shown on the map",
+  "noteHtml": "Map data © OpenStreetMap contributors; satellite imagery © Esri. Distances are the published project distances (approx. drive). Exact layout pins, approvals, current pricing and availability are confirmed on enquiry and verified during your site visit. WhatsApp: ",
+  "pinBadges": {
+   "exact": "Exact pin",
+   "approx": "Approx. area pin",
+   "none": "No public pin"
+  },
+  "cardAriaShowTemplate": "Show {projectName} on the map",
+  "cardAriaNoPinTemplate": "{projectName} — location on enquiry, no public pin",
+  "actions": {
+   "whatsapp": "WhatsApp enquiry",
+   "directions": "Directions",
+   "brochure": "Brochure ↓",
+   "share": "Share"
+  },
+  "approxSuffix": " (approx.)",
+  "markerTitleTemplate": "{projectName} — {pinNote}",
+  "markerAltTemplate": "{projectName} marker",
+  "landmarkTitleTemplate": "{landmarkName}",
+  "landmarkAltTemplate": "{landmarkName} landmark",
+  "popupPinTemplate": "{pinNote} · SLV Developers project, marketed by Chiranthan Realty.",
+  "shareTextTemplate": "{projectName} by SLV Developers — {area}. {approvalLabel}. {priceLabel}. Marketed by Chiranthan Realty.",
+  "messages": {
+   "noPinTemplate": "{projectName}: location on enquiry — WhatsApp {phoneNational} for the exact pin and a site visit.",
+   "linkCopiedTemplate": "Link for {projectName} copied — paste it anywhere to share.",
+   "copyLinkTemplate": "Copy this link to share {projectName}: {url}",
+   "tilesFailed": "Map tiles are not loading — project cards below still have directions, brochures and WhatsApp enquiry.",
+   "mapFailed": "The interactive map could not load — use the project cards for directions, brochures and WhatsApp enquiry.",
+   "locationUnavailable": "Location is not available in this browser.",
+   "locationAsking": "Asking your browser for location permission…",
+   "yourLocation": "Your location",
+   "youAreHere": "You are here (shown only on your device).",
+   "locationShown": "Showing your location on this device only — it is not stored or sent.",
+   "locationDenied": "Location permission was not granted — the map still works without it.",
+   "fullscreenUnavailable": "Fullscreen is not available in this browser."
+  },
+  "tiles": {
+   "street": {
+    "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxZoom": 19,
+    "attribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors"
+   },
+   "satellite": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 19,
+    "attribution": "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+   }
+  },
+  "directionsUrlTemplate": "https://www.google.com/maps/dir/?api=1&destination={lat},{lng}"
+ },
+ "landmarks": [
+  {
+   "id": "palace",
+   "name": "Mysore Palace",
+   "lat": 12.3052,
+   "lng": 76.6545,
+   "note": "Approx. position · MyDhāma 8 km · MyScape 10 km · MySthala 13.9 km (published distances)",
+   "published": true,
+   "updatedAt": "2026-12-27"
+  },
+  {
+   "id": "devegowda-circle",
+   "name": "Devegowda Circle / Ring Road",
+   "lat": 12.3046,
+   "lng": 76.7043,
+   "note": "Approx. position · Bannur Road × Ring Road junction",
+   "published": true,
+   "updatedAt": "2026-12-27"
+  },
+  {
+   "id": "vidya-vikas",
+   "name": "Vidya Vikas",
+   "lat": 12.3042,
+   "lng": 76.7113,
+   "note": "Approx. position · MyVista 0.75 km (published distance)",
+   "published": true,
+   "updatedAt": "2026-12-27"
+  },
+  {
+   "id": "vtu",
+   "name": "VTU Regional Centre",
+   "lat": 12.325,
+   "lng": 76.6991,
+   "note": "Approx. position · Hanchya Sathagalli, Ring Road — near MyScape",
+   "published": true,
+   "updatedAt": "2026-12-27"
+  },
+  {
+   "id": "atme",
+   "name": "ATME College",
+   "lat": 12.3145,
+   "lng": 76.7709,
+   "note": "Approx. position · Bannur Road, Mellahalli — near MySthala corridor",
+   "published": true,
+   "updatedAt": "2026-12-27"
+  },
+  {
+   "id": "navkis",
+   "name": "Navkis Educational Centre",
+   "lat": 12.3041,
+   "lng": 76.7181,
+   "note": "Approx. position · Bhugathahalli, Bannur Road",
+   "published": true,
+   "updatedAt": "2026-12-27"
+  },
+  {
+   "id": "jnanasarovara",
+   "name": "Jnanasarovara School",
+   "lat": 12.314,
+   "lng": 76.7287,
+   "note": "Approx. position · Bhugathahalli, Bannur Road",
+   "published": true,
+   "updatedAt": "2026-12-27"
+  }
+ ],
+ "updatedAt": "2026-12-27"
+}

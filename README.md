@@ -17,6 +17,12 @@ Structure: `src/pages/` (homepage, `blog/index.astro`, `blog/[slug].astro`),
 `src/components/` (Header, Footer, ProjectCard, blog header/footer/card, homepage
 sections), `src/layouts/`, `src/styles/` (extracted CSS), `src/scripts/` (extracted JS).
 
+Content: ALL user-facing content (brand/contact/nav/footer, hero/trust, projects,
+map, reels/plots, documents, FAQ, enquiry form, SEO) lives in grouped JSON under
+`src/data/` and is rendered from JSON at build — components/scripts hold no
+hardcoded prices, project names or contact details. The JSON is CRM-ready
+(stable project IDs, `sites[]`, lead/site-visit schemas). See `DATA-README.md`.
+
 Blog content lives in `blog/posts.json` — see `BLOG-README.md`. Adding a post is
 one JSON entry plus a build; article pages, blog index cards and `sitemap.xml`
 are generated from it.

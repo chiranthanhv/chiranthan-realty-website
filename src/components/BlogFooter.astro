@@ -1,7 +1,6 @@
 ---
-const links = [
-  ['Home', '/'], ['Projects', '/#projects'], ['Documents', '/#documents'],
-  ['FAQ', '/#faq'], ['Contact', '/#enquire'],
-];
+import site from '../data/site.json';
+import { telHref } from '../data/helpers.js';
+const chrome = site.blogChrome;
 ---
-<footer><div class="wrap"><div>Chiranthan Realty markets SLV Developers projects and handles digital presence. Projects belong to SLV Developers.<br />Call / WhatsApp: <a href="tel:+919019174520">9019174520</a></div><div>{links.map(([t, u]) => <a href={u}>{t}</a>)}<a href="/blog/">Blog</a></div></div></footer>
+<footer><div class="wrap"><div>{chrome.footerText}<br />{chrome.footerContactLabel} <a href={telHref}>{site.contact.phoneNational}</a></div><div>{chrome.links.map((l) => <a href={l.href}>{l.label}</a>)}<a href={chrome.blogHref}>{chrome.blogLabel}</a></div></div></footer>

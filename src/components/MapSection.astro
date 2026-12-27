@@ -1,68 +1,95 @@
 ---
-import { MAP_PROJECTS, MAP_LANDMARKS, whatsappLink, directionsLink } from '../data/map-projects.js';
-// Interactive project-location map. The list below is server-rendered and is
+import mapData from '../data/map.json';
+import projectsData from '../data/projects.json';
+import site from '../data/site.json';
+import { fill, waHref } from '../data/helpers.js';
+// Interactive project-location map. Project facts come from projects.json,
+// map copy/landmarks from map.json. The list below is server-rendered and is
 // the no-JS / tiles-failed fallback; Leaflet is lazy-loaded by
-// src/scripts/project-map.js only when this section nears the viewport.
-const pinBadge = (p) => p.pin === 'exact' ? 'Exact pin' : p.pin === 'approx' ? 'Approx. area pin' : 'No public pin';
+// src/scripts/project-map.js only when this section nears the viewport, and
+// that script reads the embedded JSON below (same source, no duplication).
+const { section, landmarks } = mapData;
+const projects = projectsData.projects.filter((p) => p.published).map((p) => ({
+  id: p.id, name: p.name, shortName: p.shortName,
+  area: p.map.area, approval: p.approval, approvalLabel: p.approvalLabel,
+  status: p.projectStatus, statusLabel: p.statusLabel, budget: p.map.budget,
+  priceLabel: p.priceLabel, priceNote: p.mapPriceNote ?? p.priceNote,
+  sizes: p.sizesLabel, detail: p.map.detail, distances: p.map.distances,
+  brochure: p.brochure?.mapHref ?? null,
+  lat: p.map.lat, lng: p.map.lng, pin: p.map.pin, pinNote: p.map.pinNote,
+  search: p.map.search,
+}));
+const whatsappLink = (p) => waHref(fill(site.contact.messages.mapProjectTemplate, { projectName: p.name }));
+const directionsLink = (p) => (p.lat == null || p.lng == null)
+  ? null : fill(section.directionsUrlTemplate, { lat: p.lat, lng: p.lng });
+const clientData = {
+  projects, landmarks,
+  labels: {
+    pinBadges: section.pinBadges, actions: section.actions,
+    approxSuffix: section.approxSuffix, markerTitleTemplate: section.markerTitleTemplate,
+    markerAltTemplate: section.markerAltTemplate, landmarkAltTemplate: section.landmarkAltTemplate,
+    popupPinTemplate: section.popupPinTemplate, shareTextTemplate: section.shareTextTemplate,
+    countAllTemplate: section.countAllTemplate, countTemplate: section.countTemplate,
+    messages: section.messages, tiles: section.tiles,
+  },
+  contact: { phoneNational: site.contact.phoneNational, whatsappNumber: site.contact.phoneInternational },
+  whatsappMessageTemplate: site.contact.messages.mapProjectTemplate,
+  directionsUrlTemplate: section.directionsUrlTemplate,
+};
 ---
-<section class="sec mapSec" id="map" aria-labelledby="mapTitle">
+<section class="sec mapSec" id={section.id} aria-labelledby="mapTitle">
   <div class="wrap">
-    <p class="eyebrow">Project Locations</p>
-    <h2 id="mapTitle">SLV projects on the map</h2>
-    <p class="lede">Every project below belongs to SLV Developers and is marketed by Chiranthan Realty. Tap a pin or a card to see the area, approval, sizes and how to reach it. Pins marked approx. show the general area — the exact pin is shared on enquiry.</p>
+    <p class="eyebrow">{section.eyebrow}</p>
+    <h2 id="mapTitle">{section.heading}</h2>
+    <p class="lede">{section.lede}</p>
 
     <div class="mapTools">
       <div class="mapSearch">
-        <label for="mapSearchInput">Search project or area</label>
-        <input id="mapSearchInput" type="search" placeholder="e.g. Hanchya, Varakodu, MUDA…" autocomplete="off">
+        <label for="mapSearchInput">{section.searchLabel}</label>
+        <input id="mapSearchInput" type="search" placeholder={section.searchPlaceholder} autocomplete="off">
       </div>
-      <div class="mapFilterRow" role="group" aria-label="Filter by approval">
-        <span class="mapFilterLabel" aria-hidden="true">Approval</span>
-        <button type="button" class="mapChip" data-map-approval="all" aria-pressed="true">All</button>
-        <button type="button" class="mapChip" data-map-approval="MUDA" aria-pressed="false">MUDA</button>
-        <button type="button" class="mapChip" data-map-approval="DTCP" aria-pressed="false">DTCP</button>
+      <div class="mapFilterRow" role="group" aria-label={section.approvalFilterAriaLabel}>
+        <span class="mapFilterLabel" aria-hidden="true">{section.approvalFilterLabel}</span>
+        {section.approvalFilters.map((f, i) => <button type="button" class="mapChip" data-map-approval={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
       </div>
-      <div class="mapFilterRow" role="group" aria-label="Filter by status and budget">
-        <span class="mapFilterLabel" aria-hidden="true">Status / budget</span>
-        <button type="button" class="mapChip" data-map-budget="all" aria-pressed="true">All</button>
-        <button type="button" class="mapChip" data-map-budget="upcoming" aria-pressed="false">Upcoming / booking open</button>
-        <button type="button" class="mapChip" data-map-budget="under-2500" aria-pressed="false">Under ₹2,500/sq ft</button>
-        <button type="button" class="mapChip" data-map-budget="under-5000" aria-pressed="false">Under ₹5,000/sq ft</button>
-        <button type="button" class="mapChip" data-map-budget="enquiry" aria-pressed="false">Price on enquiry</button>
+      <div class="mapFilterRow" role="group" aria-label={section.budgetFilterAriaLabel}>
+        <span class="mapFilterLabel" aria-hidden="true">{section.budgetFilterLabel}</span>
+        {section.budgetFilters.map((f, i) => <button type="button" class="mapChip" data-map-budget={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
       </div>
     </div>
-    <p class="mapCount" id="mapCount" aria-live="polite">Showing all 5 SLV projects.</p>
+    <p class="mapCount" id="mapCount" aria-live="polite">{fill(section.countAllTemplate, { count: projects.length })}</p>
 
     <div class="mapLayout">
       <div class="mapShell" id="mapShell">
-        <div class="mapCanvas" id="projectMap" role="region" aria-label="Interactive map of SLV Developers project locations near Bannur Road, Mysuru. Use the project list beside the map for a keyboard-accessible alternative."></div>
+        <div class="mapCanvas" id="projectMap" role="region" aria-label={section.canvasAriaLabel}></div>
         <div class="mapPlaceholder" id="mapPlaceholder">
-          <p><strong>Map loads as you scroll here.</strong></p>
-          <p>Project locations, directions and WhatsApp enquiry are in the list — no map needed.</p>
+          <p><strong>{section.placeholderTitle}</strong></p>
+          <p>{section.placeholderText}</p>
         </div>
         <div class="mapControls" id="mapControls" hidden>
-          <div class="mapLayerToggle" role="group" aria-label="Map style">
-            <button type="button" class="mapCtlBtn" data-map-layer="street" aria-pressed="true">Street</button>
-            <button type="button" class="mapCtlBtn" data-map-layer="satellite" aria-pressed="false">Satellite</button>
+          <div class="mapLayerToggle" role="group" aria-label={section.controlsAriaLabel}>
+            {section.layers.map((l, i) => <button type="button" class="mapCtlBtn" data-map-layer={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>{l.label}</button>)}
           </div>
-          <button type="button" class="mapCtlBtn" id="mapLandmarksBtn" aria-pressed="false">Landmarks</button>
-          <button type="button" class="mapCtlBtn" id="mapLocateBtn">Locate me</button>
-          <button type="button" class="mapCtlBtn" id="mapFullscreenBtn" aria-label="View map fullscreen">Fullscreen</button>
+          <button type="button" class="mapCtlBtn" id="mapLandmarksBtn" aria-pressed="false">{section.landmarksButtonLabel}</button>
+          <button type="button" class="mapCtlBtn" id="mapLocateBtn">{section.locateButtonLabel}</button>
+          <button type="button" class="mapCtlBtn" id="mapFullscreenBtn" aria-label={section.fullscreenAriaLabel}>{section.fullscreenButtonLabel}</button>
         </div>
         <p class="mapStatus" id="mapStatus" aria-live="polite"></p>
       </div>
 
-      <ul class="mapList" id="mapList" aria-label="SLV project locations list">
-        {MAP_PROJECTS.map((p) => (
+      <ul class="mapList" id="mapList" aria-label={section.listAriaLabel}>
+        {projects.map((p) => (
           <li>
             <article class="mapCard" id={`map-card-${p.id}`} data-map-card={p.id}
               data-approval={p.approval} data-budget={p.budget} data-status={p.status}
               data-search={`${p.name} ${p.area} ${p.approvalLabel} ${p.search}`.toLowerCase()}>
               <button type="button" class="mapCardMain" data-map-select={p.id}
-                aria-label={p.lat != null ? `Show ${p.name} on the map` : `${p.name} — location on enquiry, no public pin`}>
+                aria-label={p.lat != null
+                  ? fill(section.cardAriaShowTemplate, { projectName: p.name })
+                  : fill(section.cardAriaNoPinTemplate, { projectName: p.name })}>
                 <span class="mapCardTop">
                   <span class="mapCardName">{p.name}</span>
-                  <span class="mapPinBadge" data-pin={p.pin}>{pinBadge(p)}</span>
+                  <span class="mapPinBadge" data-pin={p.pin}>{section.pinBadges[p.pin]}</span>
                 </span>
                 <span class="mapCardArea">{p.area}</span>
                 <span class="mapCardMeta">{p.approvalLabel} · {p.statusLabel}</span>
@@ -74,24 +101,25 @@ const pinBadge = (p) => p.pin === 'exact' ? 'Exact pin' : p.pin === 'approx' ? '
                 <span class="mapCardPinNote">{p.pinNote}</span>
               </button>
               <div class="mapCardActions">
-                <a href={whatsappLink(p)} target="_blank" rel="noopener">WhatsApp enquiry</a>
-                {directionsLink(p) && <a href={directionsLink(p)} target="_blank" rel="noopener">Directions</a>}
-                {p.brochure && <a href={p.brochure} target="_blank" rel="noopener" download>Brochure ↓</a>}
-                <button type="button" data-map-share={p.id}>Share</button>
+                <a href={whatsappLink(p)} target="_blank" rel="noopener">{section.actions.whatsapp}</a>
+                {directionsLink(p) && <a href={directionsLink(p)} target="_blank" rel="noopener">{section.actions.directions}</a>}
+                {p.brochure && <a href={p.brochure} target="_blank" rel="noopener" download>{section.actions.brochure}</a>}
+                <button type="button" data-map-share={p.id}>{section.actions.share}</button>
               </div>
             </article>
           </li>
         ))}
       </ul>
     </div>
-    <p class="mapEmpty" id="mapEmpty" hidden>No project matches that search/filter. <button type="button" id="mapResetBtn">Show all projects</button></p>
+    <p class="mapEmpty" id="mapEmpty" hidden>{section.emptyText} <button type="button" id="mapResetBtn">{section.resetLabel}</button></p>
 
     <details class="mapLandmarkList">
-      <summary>Nearby landmarks shown on the map</summary>
+      <summary>{section.landmarksHeading}</summary>
       <ul>
-        {MAP_LANDMARKS.map((l) => <li><strong>{l.name}</strong> — {l.note}</li>)}
+        {landmarks.filter((l) => l.published).map((l) => <li><strong>{l.name}</strong> — {l.note}</li>)}
       </ul>
     </details>
-    <p class="note">Map data © OpenStreetMap contributors; satellite imagery © Esri. Distances are the published project distances (approx. drive). Exact layout pins, approvals, current pricing and availability are confirmed on enquiry and verified during your site visit. WhatsApp: <a href="https://wa.me/919019174520" target="_blank" rel="noopener" style="color:var(--gold2)">9019174520</a>.</p>
+    <p class="note"><Fragment set:html={section.noteHtml} /><a href={waHref()} target="_blank" rel="noopener" style="color:var(--gold2)">{site.contact.phoneNational}</a>.</p>
   </div>
+  <script type="application/json" id="mapData" set:html={JSON.stringify(clientData)}></script>
 </section>

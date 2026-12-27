@@ -5,7 +5,9 @@ import '../styles/project-share.css';
 import '../styles/responsive-ux-2026-12-27.css';
 import '../styles/home-ux-fix.css';
 import '../styles/project-map.css';
-import schema from '../data/home-schema.json';
+import site from '../data/site.json';
+import seo from '../data/seo.json';
+const { home } = seo;
 ---
 <!doctype html>
 <html lang="en">
@@ -13,35 +15,35 @@ import schema from '../data/home-schema.json';
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Plots, Sites &amp; Land for Sale in Mysore | Chiranthan Realty</title>
-<meta name="description" content="Plots, sites, land &amp; properties for sale in Mysore near Bannur Road. MyScape MUDA plots in Vardhaman Nagar, Hanchya at ₹4,100/sq ft (slightly negotiable), plus MyDhāma &amp; MyVista by SLV Developers. Guided site visits.">
-<meta name="keywords" content="plots for sale in Mysore, sites in Mysore, land for sale in Mysore, properties in Mysore, plots near Bannur Road Mysore, sites in Hanchya, plots in Vardhaman Nagar, Galigarahundi Road plots, MUDA plots Mysore, MyScape Mysore, MyDhama, MyVista, MySthala Varakodu Mellahalli DTCP plots, SLV Developers Mysore, Chiranthan Realty">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="author" content="Chiranthan Realty">
-<meta name="theme-color" content="#0c0c0c">
-<meta name="geo.region" content="IN-KA">
-<meta name="geo.placename" content="Mysuru">
-<link rel="canonical" href="https://chiranthanrealty.venthancs.com/">
-<link rel="alternate" hreflang="en-in" href="https://chiranthanrealty.venthancs.com/">
-<link rel="alternate" hreflang="x-default" href="https://chiranthanrealty.venthancs.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Chiranthan Realty">
-<meta property="og:locale" content="en_IN">
-<meta property="og:url" content="https://chiranthanrealty.venthancs.com/">
-<meta property="og:title" content="Plots, Sites &amp; Land for Sale in Mysore | Chiranthan Realty">
-<meta property="og:description" content="MUDA plots near Bannur Road, Mysore — MyScape at ₹4,100/sq ft (slightly negotiable), MyDhāma and MyVista by SLV Developers. Locations, reels, documents and guided site visits.">
-<meta property="og:image" content="https://chiranthanrealty.venthancs.com/story/myscape-story.svg">
-<meta property="og:image:alt" content="Residential plots and sites in a Mysore layout near Bannur Road">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Plots, Sites &amp; Land for Sale in Mysore | Chiranthan Realty">
-<meta name="twitter:description" content="MyScape, MyDhāma and MyVista — SLV Developers plots near Bannur Road, Hanchya, Mysore. MyScape ₹4,100/sq ft, slightly negotiable.">
-<meta name="twitter:image" content="https://chiranthanrealty.venthancs.com/story/myscape-story.svg">
-<meta name="twitter:image:alt" content="Residential plots and sites in a Mysore layout near Bannur Road">
-<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRhIIAABXRUJQVlA4IAYIAACQIQCdASpgAGAAPlEgjUQjoiEYeo2kOAUEsQCDAM4nrt5+e2aHhF4Tdt88eQ/1FbZzzAebz6SP8t6gH9L/1XWcegB5dHs5VnTw58rPp32V0Cf499evz/C/wAvX3+b/KDhVAAfm39H/w3dSeh2ll0AP0H57n+/93ftr+ev+3/lfgI/mf9h/6Hrj+y70Yv3DURxaGGamfXIgnNqJG5hitO/fyc9CXr9xVW1Q/Dq3e5Vps2afi0ZN6VjPQSfMu4d6fkz0G8Nje8s40rH1lk+BauYTC/Qi6aL4rN5c0DrmiLjSTFJjTnCMdX6rX0Kgy/k8OCkKOv2/GkQ10Iw4hnr6/McC/MoHzVh4GWNlm7VZxLy0TlLPVdtwAP793NWz3bdz9VNZ54HYvau3UX6r536j5gjv/JDxIUEFKW03iFnJfaqOeNBaQ+923c9qV6wB4yswn8C3NiPZztVn6jB4JRWi9YmVO6rCH+dRumZWy4Fd2h4Brsd+OvVtuF4TzmKl55qh5qfm+TLy1J4vlb2fvdpZfP9m2EbWzAPr4QCeZ4icnEuRwFTdvVa/0sfexmmIDYInpGzvn5N0LLxx25HLOO2FH4sJPsP/xCAjx/R4BvjKtR9s5sCd45IJtnuZnmgmkpEgJZx6R7aezndP67hkQiaZ3rOdFqLWWl8k4wz103WNwwcCXNFVKSgSG8cMg/1ff924p4JLQDcGIFAktLlWCoJTZS4I2FrfCb+va3QekGgP11b0QXlDYvkmxULHj1qwhp5SkHTkzsO3CXDwalc1oeee/4Z4UP23Nlu//4ooFvM/+j/tes/f/5mRfVx2Muiy3BVt78Mmm5XZ2TfPzyaU2kkmFLOEB0TZh/qltUfh6U3WHTT3RBOvj5TELlHteq1s74SKIaQc5lWUra7oVqRw9KgsqTVuP/+5vNRGsxAGcPNj/OfDJ/QRIFbdYcpyS1DRCZBWUjBFF+HZI92/tUieuX16fmril/vx9HfjIPfJqJD5wJXVML8eV7kFWb8jTNaMRn+6TLAZLKq5JvCA6vujNe8chaDxcksVfzE9L3kZzeep02UJxiBwijvZv+xsBcljpn7oaplcqBlpCVRWNf92mjXsBbcf5JF9UVcdgAHfzN1quXev4SUtT7P4IVvKcdGVe5E0YDh+ua6jYrWVC6wvvF8EfyzUcRr/p/yY2Z90QV1/dc8X/mkFk0EZl/9ieSO4yezP3y1oVH7mv83loUJB+7/3ANg3aDKB6DxKLsPtwKmkK+xDjnMu98A+4sqNHBRq4C8b1BIDc3Xv+0MqnGyRhnb/0YgwPHlgH0Q+56EgjYMn140XugiQBlif+LCaz4ZjvFwlrFk+/t/P/A4wAo+yOlNnRpTHfoFNhCx8xv8GCGpPb8DeUD0p8BJWIvv6sa6bxkgP5Mr8NI0nHYGBJgBsnek/vwlWO4kh/YwpwB7wpwwJrjLJWQikn/OzPWAvDLUkybMsajLBtvblsJ+c1AbgkdeQn7z9VHgFD80At8lLFHYYrX4wgNQc8dmRrh5ViuvhBuZFTkq1ID4s+wMz4Muigli42jUP12Ia785o2fNEd+rBfPNZvPwuoTvcc23oNJGCCIbFutca2f/MbQsdSWWPZE7AooqniG7ov2dy76nnjXZvKbyKpz/4z/ih4yaOvWCGKlJb3JUq1VLMvhpPegz8qHymuao0DHVdCh6NUU+or+vz8y94pQNxewxI3xpN778XmpDjj8Yao3t/X+qhp3cAeN3nQVH3KYnoXg/k7vTLCAt2oxeTgs6aen747Q7+gy9MlcG2sxy58JurS3dGn2M2yWYj3utPh7DeyT6YMJeGJXiEHmEvXmnXT54R+W6Qpcanuv/fXex0zo8r76EgNYzzdxULrqxbPQCBVD/3LzKszAE45tZgJfkFZfj9YrI8jvKxwozCusKP83ilP+9gK3P9/+S7m5J6BYn22BbxrX77RruWK0iPHpSX85Ef4JMiLZdZNruakcsJOF7zwmo/begOl2zfspcJNRl+xHndEQZV/PMwFRDN3vtDtdt/kmrUBHk3LRWiduwNa5G7uV3JT8UreWLfE3yAyH8LX31cJPfsOS1yYj30m/y26OS5zKh4Q1M09wZ1SdYVqGDe5ff6QYMm5zf3zpb5cs4Vdf8/sQQZKN90LTqWqGMy40EZ537jI4UsJBKEB/x8R83c8lIFQksGsS/Y/igm9NHUdRIWfaLmjERdSsvHNby8WQUhKMotUj20/LNh2b2qkq0HMUeWR8KXSk+VLh+a16GHqgRthdU5Mt5dHPplWE0P4f6XfJcWfDwDCIrKtwgP1A21KfiAQXQKEH+IAeuKGGU/Lfb+s6+03yliUyyUSWWTFoc+WcTWd4wEF77tBy/XVM/vaEQel6uPtuwg+NOMgM1/8ihch0KcvVyl827uQP3qfSFE34k/XOyP7t1bEnawfJK3CX0a6Jfw+GB0MZtaEruiN9wGvQahuE+DsZljlTWUw9g9FbqUiGn1kfyZm8QNvf73FGvm5UONUfn+vhX5naqqqL+yVouvjrf1/f6AtrSduu26WevpbsnqyCbQ156LjqLuzXOLDYEk0bfIAqBoCD1QQVy5yrLlrfK2xQeAh2KLsAjyI6agXRSLJM3mFf70mnTaMA62IYXospwRRvwBLvgZz5bC4MuxwWjJv+bPZrmpGyqA4qYEqQfBZRVRlPYcFjYuYIWfxY59Und34YjXev3KLgHETj5RM1J4PEriPWCwGAAAAA==">
+<title>{home.title}</title>
+<meta name="description" content={home.description}>
+<meta name="keywords" content={home.keywords}>
+<meta name="robots" content={home.robots}>
+<meta name="author" content={home.author}>
+<meta name="theme-color" content={home.themeColor}>
+<meta name="geo.region" content={home.geoRegion}>
+<meta name="geo.placename" content={home.geoPlacename}>
+<link rel="canonical" href={home.canonical}>
+<link rel="alternate" hreflang="en-in" href={home.canonical}>
+<link rel="alternate" hreflang="x-default" href={home.canonical}>
+<meta property="og:type" content={home.og.type}>
+<meta property="og:site_name" content={home.og.siteName}>
+<meta property="og:locale" content={home.og.locale}>
+<meta property="og:url" content={home.og.url}>
+<meta property="og:title" content={home.og.title}>
+<meta property="og:description" content={home.og.description}>
+<meta property="og:image" content={home.og.image}>
+<meta property="og:image:alt" content={home.og.imageAlt}>
+<meta name="twitter:card" content={home.twitter.card}>
+<meta name="twitter:title" content={home.twitter.title}>
+<meta name="twitter:description" content={home.twitter.description}>
+<meta name="twitter:image" content={home.twitter.image}>
+<meta name="twitter:image:alt" content={home.twitter.imageAlt}>
+<link rel="icon" type="image/webp" href={site.brand.favicon}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+<link href={home.fontsHref} rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify(home.schema)}></script>
 </head>
 <body>
 <slot />

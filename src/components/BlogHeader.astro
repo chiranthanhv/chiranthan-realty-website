@@ -1,9 +1,7 @@
 ---
-import { brandLogo } from '../data/brand-logo.js';
-const links = [
-  ['Home', '/'], ['Projects', '/#projects'], ['Documents', '/#documents'],
-  ['FAQ', '/#faq'], ['Contact', '/#enquire'],
-];
-const wa = 'https://wa.me/919019174520?text=' + encodeURIComponent('Hi, I want plot details in Mysuru').replace(/%2F/g, '/');
+import site from '../data/site.json';
+import { waHref } from '../data/helpers.js';
+const chrome = site.blogChrome;
+const wa = waHref(site.contact.messages.blog);
 ---
-<header><div class="nav"><a class="brand" href="/"><img src={brandLogo} alt="Chiranthan Realty logo" width="72" height="48" decoding="async" /><span><b>CHIRANTHAN REALTY</b><small>Mysuru</small></span></a><button class="burger" type="button" aria-expanded="false" aria-controls="blog-menu" aria-label="Open menu"><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button><nav class="links" id="blog-menu" aria-label="Main">{links.map(([t, u]) => <a href={u}>{t}</a>)}<a href="/blog/" class="active">Blog</a><a class="cta" href={wa} target="_blank" rel="noopener">WhatsApp</a></nav></div></header>
+<header><div class="nav"><a class="brand" href="/"><img src={site.brand.logo} alt={chrome.logoAlt} width="72" height="48" decoding="async" /><span><b>{chrome.brandName}</b><small>{chrome.brandSub}</small></span></a><button class="burger" type="button" aria-expanded="false" aria-controls="blog-menu" aria-label={chrome.menuOpenLabel} data-open-label={chrome.menuOpenLabel} data-close-label={chrome.menuCloseLabel}><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button><nav class="links" id="blog-menu" aria-label="Main">{chrome.links.map((l) => <a href={l.href}>{l.label}</a>)}<a href={chrome.blogHref} class="active">{chrome.blogLabel}</a><a class="cta" href={wa} target="_blank" rel="noopener">{chrome.whatsappLabel}</a></nav></div></header>

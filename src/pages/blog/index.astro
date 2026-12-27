@@ -2,19 +2,20 @@
 import BlogLayout from '../../layouts/BlogLayout.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import { dateLabel } from '../../data/blog.js';
+import seo from '../../data/seo.json';
 // Single source of truth: blog/posts.json (add one entry there, then build).
 import data from '../../../blog/posts.json';
 const posts = data.posts;
 const counts = {};
 for (const p of posts) counts[p.category] = (counts[p.category] || 0) + 1;
 const cats = Object.keys(counts).sort();
-const schema = {"@context":"https://schema.org","@type":"Blog","name":"Chiranthan Realty Blog","url":"https://chiranthanrealty.venthancs.com/blog/"};
+const idx = seo.blogIndex;
 ---
-<BlogLayout title="Blog | Chiranthan Realty — Mysuru Property Guides" description="Plots, property documents, finance and investment — explained simply." canonical="https://chiranthanrealty.venthancs.com/blog/" schema={schema}>
-<section class="hero"><div class="wrap"><div class="eyebrow">Chiranthan Realty Blog</div>
-<h1>Property, finance and investment guides for Mysuru buyers</h1><p>Plots, property documents, finance and investment — explained simply.</p></div></section>
-<main class="wrap"><div class="tools"><input id="q" type="search" placeholder="Search articles — EC, RTC, MUDA, loan, stamp duty…" aria-label="Search articles" /><button class="chip active" type="button" data-cat="All" aria-pressed="true">All ({posts.length})</button>{cats.map((c) => <button class="chip" type="button" data-cat={c} aria-pressed="false">{c} ({counts[c]})</button>)}</div>
-<p class="meta" id="count" style="margin-top:18px" aria-live="polite"></p><div class="grid" id="grid">{posts.map((post) => <BlogCard post={post} dateLabel={dateLabel(post.date)} />)}</div><p class="empty" id="empty">No articles match. Try another search or category.</p><div style="text-align:center;padding:0 0 48px"><button class="chip" id="more" type="button">Load more articles</button></div>
-<p class="disc">General information only, not legal, tax or financial advice. Rules and rates change — verify current position and documents before buying. Article content is maintained in <a href="/blog/posts.json">posts.json</a>.</p></main>
+<BlogLayout title={idx.title} description={idx.description} canonical={idx.canonical} schema={idx.schema}>
+<section class="hero"><div class="wrap"><div class="eyebrow">{idx.eyebrow}</div>
+<h1>{idx.heading}</h1><p>{idx.intro}</p></div></section>
+<main class="wrap"><div class="tools"><input id="q" type="search" placeholder={idx.searchPlaceholder} aria-label={idx.searchAriaLabel} /><button class="chip active" type="button" data-cat={idx.allCategory} aria-pressed="true">{idx.allLabel} ({posts.length})</button>{cats.map((c) => <button class="chip" type="button" data-cat={c} aria-pressed="false">{c} ({counts[c]})</button>)}</div>
+<p class="meta" id="count" style="margin-top:18px" aria-live="polite" data-all-category={idx.allCategory} data-page-size={idx.pageSize} data-count-singular={idx.countSingular} data-count-plural={idx.countPlural}></p><div class="grid" id="grid">{posts.map((post) => <BlogCard post={post} dateLabel={dateLabel(post.date)} />)}</div><p class="empty" id="empty">{idx.emptyText}</p><div style="text-align:center;padding:0 0 48px"><button class="chip" id="more" type="button">{idx.loadMoreLabel}</button></div>
+<p class="disc" set:html={idx.disclaimerHtml}></p></main>
 <script>import '../../scripts/blog-index.js';</script>
 </BlogLayout>

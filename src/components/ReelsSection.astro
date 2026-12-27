@@ -1,22 +1,22 @@
 ---
-// Reels section, copied exactly from the previous index.html.
+import showcase from '../data/showcase.json';
+import projectsData from '../data/projects.json';
+import Icon from './Icon.astro';
+const { reels } = showcase;
+const byId = new Map(projectsData.projects.map((p) => [p.id, p]));
+const reelLink = (p) => p.cardLinks.find((l) => l.icon === 'play')?.href;
 ---
-<section class="sec" id="reels">
+<section class="sec" id={reels.id}>
   <div class="wrap">
-    <p class="eyebrow">On Instagram</p>
-    <h2>Mysore plot projects, seen in motion.</h2>
-    <p class="lede">Project reels from <a href="https://www.instagram.com/chiranthan.realty/" target="_blank" rel="noopener" style="color:var(--gold2)">@chiranthan.realty</a> and <a href="https://www.instagram.com/slv.developers.mysore/" target="_blank" rel="noopener" style="color:var(--gold2)">@slv.developers.mysore</a> — the layouts, the roads around them, and the document guidance buyers ask us for.</p>
+    <p class="eyebrow">{reels.eyebrow}</p>
+    <h2>{reels.heading}</h2>
+    <p class="lede" set:html={reels.ledeHtml}></p>
     <div class="reelGrid">
-      <a class="reelCard" href="https://www.instagram.com/reel/DTdGgCQkiBu/" target="_blank" rel="noopener">
-        <span class="play" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg></span><h3>MyScape</h3>
-        <p>Vardhaman Nagar, Hanchya — near VTU College, Ring Road and Bannur Main Road.</p><span>Watch reel →</span></a>
-      <a class="reelCard" href="https://www.instagram.com/reel/DVTUERUkomP/" target="_blank" rel="noopener">
-        <span class="play" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg></span><h3>MyDhāma</h3>
-        <p>Galigarahundi Road near Vidya Vikas — 1 km from Bannur Road, 2 km from Ring Road.</p><span>Watch reel →</span></a>
-      <a class="reelCard" href="https://www.instagram.com/reel/DXW0KhVErG6/" target="_blank" rel="noopener">
-        <span class="play" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg></span><h3>MyVista</h3>
-        <p>Premium commercial and residential plots, 0.5 km from Bannur Road.</p><span>Watch reel →</span></a>
+      {reels.cards.filter((c) => c.published).map((c) => { const p = byId.get(c.projectId); return (
+      <a class="reelCard" href={reelLink(p)} target="_blank" rel="noopener">
+        <span class="play" aria-hidden="true"><Icon name="play" /></span><h3>{p.name}</h3>
+        <p>{c.text}</p><span>{reels.watchLabel}</span></a>
+      ); })}
     </div>
   </div>
 </section>
-

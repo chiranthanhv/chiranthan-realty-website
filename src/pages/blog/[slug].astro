@@ -1,6 +1,8 @@
 ---
 import BlogLayout from '../../layouts/BlogLayout.astro';
 import { dateLabel, pyQuote, WA } from '../../data/blog.js';
+import seo from '../../data/seo.json';
+import { fill } from '../../data/helpers.js';
 // Single source of truth: blog/posts.json (add one entry there, then build).
 import data from '../../../blog/posts.json';
 
@@ -9,33 +11,33 @@ export function getStaticPaths() {
 }
 const { post } = Astro.props;
 const posts = data.posts;
-const url = `https://chiranthanrealty.venthancs.com/blog/${post.slug}/`;
+const art = seo.blogArticle;
+const url = fill(art.urlTemplate, { slug: post.slug });
 const related = [
   ...posts.filter((q) => q.slug !== post.slug && q.category === post.category),
   ...posts.filter((q) => q.slug !== post.slug && q.category !== post.category),
-].slice(0, 3);
+].slice(0, art.relatedCount);
 const schema = [
   {"@context":"https://schema.org","@type":"Article","headline":post.title,"description":post.meta,
-   "datePublished":post.date,"author":{"@type":"Organization","name":"Chiranthan Realty"},
-   "publisher":{"@type":"Organization","name":"Chiranthan Realty"},"mainEntityOfPage":url,"keywords":post.keywords.join(", ")},
+   "datePublished":post.date,"author":{"@type":"Organization","name":art.authorName},
+   "publisher":{"@type":"Organization","name":art.authorName},"mainEntityOfPage":url,"keywords":post.keywords.join(", ")},
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":post.faq.map((f) => ({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))},
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://chiranthanrealty.venthancs.com/"},
-    {"@type":"ListItem","position":2,"name":"Blog","item":"https://chiranthanrealty.venthancs.com/blog/"},
-    {"@type":"ListItem","position":3,"name":post.title,"item":url}]},
+    ...art.breadcrumb.map((b, i) => ({"@type":"ListItem","position":i + 1,"name":b.name,"item":b.item})),
+    {"@type":"ListItem","position":art.breadcrumb.length + 1,"name":post.title,"item":url}]},
 ];
 ---
-<BlogLayout title={`${post.title} | Chiranthan Realty`} description={post.meta} canonical={url} schema={schema}>
-<section class="hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {post.category}</div>
-<h1>{post.title}</h1><p>{post.excerpt}</p><p style="margin-top:14px" class="meta">{dateLabel(post.date)} · {post.readingTime} · Chiranthan Realty</p></div></section>
-<main class="article"><div class="toc"><b>In this article</b><ol>{post.sections.map((s, j) => <li><a href={`#s${j}`}>{s.heading}</a></li>)}</ol></div>{post.sections.map((s, j) => <Fragment><h2 id={`s${j}`}>{s.heading}</h2><Fragment set:html={s.html} /></Fragment>)}
-<h2>Frequently asked questions</h2><div class="faq">{post.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div><div class="share"><a href={`https://wa.me/?text=${pyQuote(post.title + ' ' + url)}`} target="_blank" rel="noopener">Share on WhatsApp</a>
-<a href={`https://t.me/share/url?url=${pyQuote(url)}&text=${pyQuote(post.title)}`} target="_blank" rel="noopener">Telegram</a>
-<a href={`https://twitter.com/intent/tweet?text=${pyQuote(post.title)}&url=${pyQuote(url)}`} target="_blank" rel="noopener">X</a>
-<a href={`https://www.facebook.com/sharer/sharer.php?u=${pyQuote(url)}`} target="_blank" rel="noopener">Facebook</a></div>
-<div class="ctabox"><h2>Planning a plot in Mysuru?</h2><p>Talk to us for current project availability, documents and a site visit. No pressure, clear answers.</p>
+<BlogLayout title={fill(art.titleTemplate, { postTitle: post.title })} description={post.meta} canonical={url} schema={schema}>
+<section class="hero"><div class="wrap"><div class="crumb"><a href={art.homeHref}>{art.homeLabel}</a> / <a href={art.blogHref}>{art.blogLabel}</a> / {post.category}</div>
+<h1>{post.title}</h1><p>{post.excerpt}</p><p style="margin-top:14px" class="meta">{dateLabel(post.date)} · {post.readingTime} · {art.authorName}</p></div></section>
+<main class="article"><div class="toc"><b>{art.tocHeading}</b><ol>{post.sections.map((s, j) => <li><a href={`#s${j}`}>{s.heading}</a></li>)}</ol></div>{post.sections.map((s, j) => <Fragment><h2 id={`s${j}`}>{s.heading}</h2><Fragment set:html={s.html} /></Fragment>)}
+<h2>{art.faqHeading}</h2><div class="faq">{post.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div><div class="share"><a href={`https://wa.me/?text=${pyQuote(post.title + ' ' + url)}`} target="_blank" rel="noopener">{art.shareLabels.whatsapp}</a>
+<a href={`https://t.me/share/url?url=${pyQuote(url)}&text=${pyQuote(post.title)}`} target="_blank" rel="noopener">{art.shareLabels.telegram}</a>
+<a href={`https://twitter.com/intent/tweet?text=${pyQuote(post.title)}&url=${pyQuote(url)}`} target="_blank" rel="noopener">{art.shareLabels.x}</a>
+<a href={`https://www.facebook.com/sharer/sharer.php?u=${pyQuote(url)}`} target="_blank" rel="noopener">{art.shareLabels.facebook}</a></div>
+<div class="ctabox"><h2>{art.ctaHeading}</h2><p>{art.ctaText}</p>
 <a class="btn" href={WA + pyQuote(post.cta.text)} target="_blank" rel="noopener">{post.cta.label}</a>
-<a class="btn ghost" href="/#projects">View projects</a></div>
-<h2>Read next</h2><ul class="related">{related.map((q) => <li><a href={`/blog/${q.slug}/`}>{q.title}</a></li>)}</ul>
-<p class="disc">General information only, not legal, tax or financial advice. Rules, rates and project availability change — verify current position and documents before buying. Keywords: {post.keywords.join(', ')}.</p></main>
+<a class="btn ghost" href={art.ctaSecondaryHref}>{art.ctaSecondaryLabel}</a></div>
+<h2>{art.relatedHeading}</h2><ul class="related">{related.map((q) => <li><a href={`/blog/${q.slug}/`}>{q.title}</a></li>)}</ul>
+<p class="disc">{fill(art.disclaimerTemplate, { keywords: post.keywords.join(', ') })}</p></main>
 </BlogLayout>

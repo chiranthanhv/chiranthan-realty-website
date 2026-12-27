@@ -27,7 +27,7 @@ cpSync(join(root, 'blog', 'posts.json'), join(pub, 'blog', 'posts.json'));
 cpSync(join(root, 'robots.txt'), join(pub, 'robots.txt'));
 
 const data = JSON.parse(readFileSync(join(root, 'blog', 'posts.json'), 'utf8'));
-const domain = 'https://chiranthanrealty.venthancs.com';
+const domain = JSON.parse(readFileSync(join(root, 'src/data/site.json'), 'utf8')).brand.baseUrl;
 const urls = [domain + '/', domain + '/blog/',
   ...data.posts.map((p) => `${domain}/blog/${p.slug}/`)];
 const lastmod = data.updated || '2026-12-27';

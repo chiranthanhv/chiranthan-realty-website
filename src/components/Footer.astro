@@ -1,42 +1,48 @@
 ---
-// Homepage footer, back-to-top and floating/sticky CTAs. Markup copied exactly.
+import site from '../data/site.json';
+import projectsData from '../data/projects.json';
+import Icon from './Icon.astro';
+import { telHref, waHref } from '../data/helpers.js';
+const { brand, contact, social, footer } = site;
+const byId = new Map(projectsData.projects.map((p) => [p.id, p]));
+const footerProjects = footer.projectOrder.map((id) => byId.get(id));
+const floatWa = waHref(contact.messages.floating);
 ---
 <footer>
   <div class="wrap">
     <div class="footGrid">
       <div>
-        <div class="footBrand"><img class="logo" data-clone-src=".nav .brand img" alt="Chiranthan Realty gold CR monogram" width="192" height="162" loading="lazy" decoding="async"><span style="letter-spacing:0"><b>CHIRANTHAN</b><span>REALTY</span></span></div>
-        <p style="color:var(--muted);max-width:38ch;margin:18px 0 0">Marketing &amp; digital presence for SLV Developers, Mysore. Plots, homes and property guidance in Mysuru.</p>
-        <div class="footCta"><a class="btn wa cta-pill" href="https://wa.me/919019174520" target="_blank" rel="noopener"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="cta-label">WhatsApp</span></a><a class="btn cta-pill" href="tel:+919019174520"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cta-label">+91 90191 74520</span></a></div>
+        <div class="footBrand"><img class="logo" data-clone-src=".nav .brand img" alt={brand.logoAlt} width="192" height="162" loading="lazy" decoding="async"><span style="letter-spacing:0"><b>{brand.wordmarkTop}</b><span>{brand.wordmarkBottom}</span></span></div>
+        <p style="color:var(--muted);max-width:38ch;margin:18px 0 0">{footer.blurb}</p>
+        <div class="footCta"><a class="btn wa cta-pill" href={waHref()} target="_blank" rel="noopener"><Icon name="whatsapp" class="cta-ic" /><span class="cta-label">{contact.whatsappLabel}</span></a><a class="btn cta-pill" href={telHref}><Icon name="phone" class="cta-ic" /><span class="cta-label">{contact.phoneDisplay}</span></a></div>
       </div>
       <div class="footLinks">
-        <div><h4>Explore</h4>
-          <a href="#about">About</a><a href="#projects">SLV Projects</a><a href="#map">Project Map</a><a href="#reels">Project Reels</a><a href="#plots">Plots &amp; Homes</a><a href="#documents">Documents</a><a href="#faq">Mysore Plot FAQs</a><a href="/blog/">Blog — Property Guides</a></div>
-        <div><h4>Projects</h4>
-          <a href="#myscape">MyScape Plots, Hanchya</a><a href="#mydhama">MyDhāma Plots, Galigarahundi</a><a href="#myvista">MyVista Plots, Bannur Road</a><a href="#mysthala">MySthala Plots, Varakodu</a><a href="#slv-enclave">SLV Enclave</a></div>
-        <div><h4>Connect</h4>
-          <a class="cta-inline" href="tel:+919019174520"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cta-label">+91 90191 74520</span></a>
-          <a class="cta-inline" href="https://wa.me/919019174520" target="_blank" rel="noopener"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="cta-label">WhatsApp</span></a>
-          <a href="https://www.instagram.com/chiranthan.realty/" target="_blank" rel="noopener">@chiranthan.realty</a>
-          <a href="https://www.instagram.com/slv.developers.mysore/" target="_blank" rel="noopener">@slv.developers.mysore</a>
-          <a href="https://slv.venthancs.com" target="_blank" rel="noopener">SLV Developers Website</a></div>
+        <div><h4>{footer.exploreHeading}</h4>
+          {footer.exploreLinks.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+        <div><h4>{footer.projectsHeading}</h4>
+          {footerProjects.map((p) => <a href={`#${p.id}`}>{p.footerLabel}</a>)}</div>
+        <div><h4>{footer.connectHeading}</h4>
+          <a class="cta-inline" href={telHref}><Icon name="phone" class="cta-ic" /><span class="cta-label">{contact.phoneDisplay}</span></a>
+          <a class="cta-inline" href={waHref()} target="_blank" rel="noopener"><Icon name="whatsapp" class="cta-ic" /><span class="cta-label">{contact.whatsappLabel}</span></a>
+          <a href={social.instagram.url} target="_blank" rel="noopener">{social.instagram.handle}</a>
+          <a href={social.developerInstagram.url} target="_blank" rel="noopener">{social.developerInstagram.handle}</a>
+          <a href={social.developerWebsite.url} target="_blank" rel="noopener">{social.developerWebsite.footerLabel}</a></div>
       </div>
     </div>
     <div class="legal">
-      <span>© 2026 Chiranthan Realty · Mysuru, Karnataka</span>
-      <span>Projects showcased belong to SLV Developers. Verify all documents independently before purchase.</span>
-      <a href="#top" style="color:var(--gold2)">Back to top ↑</a>
+      <span>{footer.copyright}</span>
+      <span>{footer.legalNote}</span>
+      <a href={brand.homeHref} style="color:var(--gold2)">{footer.backToTopLabel}</a>
     </div>
   </div>
 </footer>
 
-<button class="backTop" id="backTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<button class="backTop" id="backTop" type="button" aria-label={footer.backToTopAriaLabel}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="floatCta" id="floatCta">
-  <a class="cta-pill" href="tel:+919019174520" aria-label="Call Chiranthan Realty"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cta-label">Call</span></a>
-  <a class="cta-pill" href="https://wa.me/919019174520?text=Hello%20Chiranthan%20Realty%2C%20I%20want%20details%20about%20SLV%20projects%20in%20Mysuru." target="_blank" rel="noopener" aria-label="WhatsApp Chiranthan Realty"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="cta-label">WhatsApp</span></a>
+  <a class="cta-pill" href={telHref} aria-label={contact.ariaLabels.call}><Icon name="phone" class="cta-ic" /><span class="cta-label">{contact.callLabel}</span></a>
+  <a class="cta-pill" href={floatWa} target="_blank" rel="noopener" aria-label={contact.ariaLabels.whatsapp}><Icon name="whatsapp" class="cta-ic" /><span class="cta-label">{contact.whatsappLabel}</span></a>
 </div>
 <div class="stickyCta">
-  <a class="cta-pill" href="tel:+919019174520"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cta-label">Call Now</span></a>
-  <a class="cta-pill" href="https://wa.me/919019174520?text=Hello%20Chiranthan%20Realty%2C%20I%20want%20details%20about%20SLV%20projects%20in%20Mysuru." target="_blank" rel="noopener"><svg class="cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="cta-label">WhatsApp</span></a>
+  <a class="cta-pill" href={telHref}><Icon name="phone" class="cta-ic" /><span class="cta-label">{contact.callNowLabel}</span></a>
+  <a class="cta-pill" href={floatWa} target="_blank" rel="noopener"><Icon name="whatsapp" class="cta-ic" /><span class="cta-label">{contact.whatsappLabel}</span></a>
 </div>
-

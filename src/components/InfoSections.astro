@@ -1,106 +1,105 @@
 ---
-// Documents / why / FAQ / enquire sections, copied exactly from the previous index.html.
+import documents from '../data/documents.json';
+import faq from '../data/faq.json';
+import enquiry from '../data/enquiry.json';
+import aboutData from '../data/about.json';
+import projectsData from '../data/projects.json';
+import site from '../data/site.json';
+import { telHref, waHref } from '../data/helpers.js';
+const doc = documents.section;
+const why = aboutData.why;
+const faqSection = faq.section;
+const enq = enquiry.section;
+const form = enquiry.form;
+const byId = new Map(projectsData.projects.map((p) => [p.id, p]));
+const projectOptions = [
+  ...form.projectOptionOrder.map((id) => byId.get(id).enquiryLabel),
+  ...form.extraProjectOptions,
+];
+const contactValues = {
+  call: { href: telHref, value: site.contact.phoneDisplay, external: false },
+  whatsapp: { href: waHref(), value: site.contact.whatsappChatLabel, external: true },
+  instagram: { href: site.social.instagram.url, value: site.social.instagram.handle, external: true },
+  developer: { href: site.social.developerInstagram.url, value: site.social.developerInstagram.handle, external: true },
+  'developer-website': { href: site.social.developerWebsite.url, value: site.social.developerWebsite.label, external: true },
+};
+const formClientData = { messages: form.messages, whatsappNumber: site.contact.phoneInternational };
 ---
-<section class="sec" id="documents">
+<section class="sec" id={doc.id}>
   <div class="wrap docGrid">
-    <div class="photo"><img data-clone-src=".aboutGrid .photo img" alt="Illustrative view of EC, Mother Deed and Khata documents checked before buying a site in Mysore" loading="lazy" width="880" height="660" decoding="async"></div>
+    <div class="photo"><img data-clone-src=".aboutGrid .photo img" alt={doc.imageAlt} loading="lazy" width={doc.imageWidth} height={doc.imageHeight} decoding="async"></div>
     <div>
-      <p class="eyebrow">Know before you buy</p>
-      <h2>Documents to check before buying a site in Mysore.</h2>
-      <p class="lede" style="margin-bottom:36px">Our reels on @chiranthan.realty break down the paperwork most buyers are never taught. Start with these four — and always verify originals with a qualified advocate before registration.</p>
-      <details open>
-        <summary>Encumbrance Certificate (EC) <span class="plus">+</span></summary>
-        <div class="ans">The EC shows whether a property has any registered loans, mortgages or legal claims against it for a given period. <b>Never skip it:</b> a clean EC for a long period is one of the first checks before paying an advance.</div>
+      <p class="eyebrow">{doc.eyebrow}</p>
+      <h2>{doc.heading}</h2>
+      <p class="lede" style="margin-bottom:36px">{doc.lede}</p>
+      {documents.items.filter((d) => d.published).map((d) => (
+      <details open={d.open || undefined}>
+        <summary>{d.title} <span class="plus">{doc.plusLabel}</span></summary>
+        <div class="ans" set:html={d.bodyHtml}></div>
       </details>
-      <details>
-        <summary>Mother Deed <span class="plus">+</span></summary>
-        <div class="ans">The Mother Deed traces the chain of ownership — how the property passed from owner to owner over the years. Gaps or breaks in this chain are a red flag that must be explained with supporting records.</div>
-      </details>
-      <details>
-        <summary>Khata <span class="plus">+</span></summary>
-        <div class="ans">Khata is the municipal record of who pays property tax for a property. It supports ownership records for loans, licences and transfers — but <b>Khata alone is not a title deed</b>. Check it alongside the sale deed and EC.</div>
-      </details>
-      <details>
-        <summary>The MUDA Approval Myth <span class="plus">+</span></summary>
-        <div class="ans">"MUDA approved" is a phrase used loosely in marketing. Always ask <b>which approval, for which survey numbers, and see the order copy</b> — layout approval, conversion and release orders are different documents. We help you ask the right questions on every visit.</div>
-      </details>
+      ))}
     </div>
   </div>
 </section>
 
-<section class="sec" id="why">
+<section class="sec" id={why.id}>
   <div class="wrap">
-    <p class="eyebrow">Why Chiranthan Realty</p>
-    <h2>Why Mysore buyers choose Chiranthan Realty.</h2>
+    <p class="eyebrow">{why.eyebrow}</p>
+    <h2>{why.heading}</h2>
     <div class="whyGrid">
-      <div><span class="num">01</span><h3>Honest roles</h3><p>Projects are SLV's; marketing and guidance are ours. We say so upfront, always.</p></div>
-      <div><span class="num">02</span><h3>Document-first</h3><p>EC, Mother Deed, Khata, approvals — explained in plain language before you decide.</p></div>
-      <div><span class="num">03</span><h3>Guided site visits</h3><p>We coordinate your visit, walk the layout with you and answer on the ground.</p></div>
-      <div><span class="num">04</span><h3>Local &amp; reachable</h3><p>Mysuru-based, on WhatsApp and Instagram daily — one message away.</p></div>
+      {why.items.map((item) => <div><span class="num">{item.number}</span><h3>{item.heading}</h3><p>{item.text}</p></div>)}
     </div>
   </div>
 </section>
 
-<section class="sec" id="faq">
+<section class="sec" id={faqSection.id}>
   <div class="wrap">
-    <p class="eyebrow">Mysore Plot FAQs</p>
-    <h2>Questions buyers ask us first.</h2>
-    <p class="lede">Prices, locations, MUDA approvals and documents — the essentials before you visit a site in Mysore.</p>
+    <p class="eyebrow">{faqSection.eyebrow}</p>
+    <h2>{faqSection.heading}</h2>
+    <p class="lede">{faqSection.lede}</p>
     <div class="faqGrid">
-      <details open><summary>What is the price of plots in MyScape, Mysore? <span class="plus">+</span></summary><div class="ans">MyScape plots in Vardhaman Nagar, Hanchya are <b>₹4,100 per sq ft and slightly negotiable</b>. Current plot availability is confirmed on enquiry — <a href="#myscape" style="color:var(--gold2)">see MyScape details</a>.</div></details>
-      <details><summary>Where are plots near Bannur Road, Mysore? <span class="plus">+</span></summary><div class="ans">We showcase SLV Developers projects around Bannur Road: <a href="#myscape" style="color:var(--gold2)">MyScape</a> in Vardhaman Nagar, Hanchya, and <a href="#mydhama" style="color:var(--gold2)">MyDhāma</a> and <a href="#myvista" style="color:var(--gold2)">MyVista</a> around Galigarahundi Road near Vidya Vikas College.</div></details>
-      <details><summary>Are these MUDA projects? <span class="plus">+</span></summary><div class="ans">MyScape, MyDhāma and MyVista are presented as MUDA projects by SLV Developers. Before booking, verify the <b>approval order, survey numbers, conversion and release documents</b> for your specific plot.</div></details>
-      <details><summary>Which documents should I check before buying a site? <span class="plus">+</span></summary><div class="ans">Check the <b>Encumbrance Certificate (EC), Mother Deed</b> and ownership chain, <b>Khata</b>, layout approval, conversion order and release order — and verify originals with a qualified advocate. Our <a href="#documents" style="color:var(--gold2)">document guide</a> explains each one.</div></details>
-      <details><summary>How do I book a site visit in Mysore? <span class="plus">+</span></summary><div class="ans">Call or WhatsApp <a href="tel:+919019174520" style="color:var(--gold2)">+91 90191 74520</a>, or use the <a href="#enquire" style="color:var(--gold2)">enquiry form</a> to choose a project, date and preferred time. We coordinate the visit and walk the layout with you.</div></details>
-      <details><summary>Do you help with land and homes too? <span class="plus">+</span></summary><div class="ans">Yes — beyond SLV layouts, we present <a href="#plots" style="color:var(--gold2)">plots, land and homes around Mysuru</a>. Tell us your budget and preferred area and we will match options.</div></details>
+      {faq.items.filter((f) => f.published).map((f) => (
+      <details open={f.open || undefined}><summary>{f.question} <span class="plus">{faqSection.plusLabel}</span></summary><div class="ans" set:html={f.answerHtml}></div></details>
+      ))}
     </div>
   </div>
 </section>
 
-<section class="sec" id="enquire">
+<section class="sec" id={enq.id}>
   <img class="bgimg" data-clone-src=".hero .bg" alt="" aria-hidden="true" loading="lazy" width="1080" height="463" decoding="async">
   <div class="wrap enqGrid">
     <div>
-      <p class="eyebrow">Enquire · Site Visit</p>
-      <h2>Book a site visit for plots in Mysore.</h2>
-      <p class="lede">Tell us which project interests you, or simply ask what is available. Fill the form and it opens WhatsApp with your message ready — or reach us directly below.</p>
+      <p class="eyebrow">{enq.eyebrow}</p>
+      <h2>{enq.heading}</h2>
+      <p class="lede">{enq.lede}</p>
       <ol class="steps">
-        <li><b>1 · Tell us</b><span>Pick a project and share your number.</span></li>
-        <li><b>2 · We confirm</b><span>Price, availability and documents — clearly.</span></li>
-        <li><b>3 · Visit together</b><span>Walk the layout with our team.</span></li>
+        {enq.steps.map((s) => <li><b>{s.title}</b><span>{s.text}</span></li>)}
       </ol>
       <div class="contactList">
-        <a href="tel:+919019174520"><span>Call</span><b>+91 90191 74520</b></a>
-        <a href="https://wa.me/919019174520" target="_blank" rel="noopener"><span>WhatsApp</span><b>Chat now →</b></a>
-        <a href="https://www.instagram.com/chiranthan.realty/" target="_blank" rel="noopener"><span>Instagram</span><b>@chiranthan.realty</b></a>
-        <a href="https://www.instagram.com/slv.developers.mysore/" target="_blank" rel="noopener"><span>Developer</span><b>@slv.developers.mysore</b></a>
-        <a href="https://slv.venthancs.com" target="_blank" rel="noopener"><span>SLV Website</span><b>slv.venthancs.com</b></a>
+        {enq.contactList.map((c) => { const v = contactValues[c.id]; return (
+        <a href={v.href} target={v.external ? '_blank' : undefined} rel={v.external ? 'noopener' : undefined}><span>{c.label}</span><b>{v.value}</b></a>
+        ); })}
       </div>
     </div>
-    <form id="enquiryForm" novalidate>
+    <form id="enquiryForm" novalidate data-form-data={JSON.stringify(formClientData)}>
       <p class="selectedProject" id="selectedProject" aria-live="polite"></p>
       <p class="formError" id="formError" role="alert"></p>
       <div class="row">
-        <div class="field"><label for="fName">Your name</label><input id="fName" required autocomplete="name" placeholder="Full name"></div>
-        <div class="field"><label for="fPhone">Phone</label><input id="fPhone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" aria-describedby="phoneHint"><p class="hint" id="phoneHint">We reply on WhatsApp to this number.</p></div>
+        <div class="field"><label for="fName">{form.fields.name.label}</label><input id="fName" required autocomplete="name" placeholder={form.fields.name.placeholder}></div>
+        <div class="field"><label for="fPhone">{form.fields.phone.label}</label><input id="fPhone" type="tel" required autocomplete="tel" inputmode="tel" placeholder={form.fields.phone.placeholder} aria-describedby="phoneHint"><p class="hint" id="phoneHint">{form.fields.phone.hint}</p></div>
       </div>
-      <div class="field"><label for="fProject">I am interested in</label>
+      <div class="field"><label for="fProject">{form.fields.project.label}</label>
         <select id="fProject">
-          <option>MyScape</option><option>MyDhāma</option><option>MyVista</option>
-          <option>MySthala — Varakodu (Booking Open)</option>
-          <option>SLV Enclave</option>
-          <option>Plots &amp; Layouts</option><option>Houses &amp; Homes</option>
-          <option>Not sure — guide me</option>
+          {projectOptions.map((o) => <option>{o}</option>)}
         </select></div>
       <div class="row">
-        <div class="field"><label for="fVisit">Site visit date <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="fVisit" type="date"></div>
-        <div class="field"><label for="fTime">Preferred time</label>
-          <select id="fTime"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+        <div class="field"><label for="fVisit">{form.fields.visitDate.label} <span style="text-transform:none;letter-spacing:0">{form.fields.visitDate.optionalLabel}</span></label><input id="fVisit" type="date"></div>
+        <div class="field"><label for="fTime">{form.fields.visitTime.label}</label>
+          <select id="fTime">{form.fields.visitTime.options.map((o) => <option>{o}</option>)}</select></div>
       </div>
-      <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" placeholder="Budget, preferred area, questions about documents…"></textarea></div>
-      <button class="btn wa" type="submit">Send Enquiry on WhatsApp</button>
-      <p class="formNote">Opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+      <div class="field"><label for="fMsg">{form.fields.message.label}</label><textarea id="fMsg" placeholder={form.fields.message.placeholder}></textarea></div>
+      <button class="btn wa" type="submit">{form.submitLabel}</button>
+      <p class="formNote">{form.note}</p>
     </form>
   </div>
 </section>
-

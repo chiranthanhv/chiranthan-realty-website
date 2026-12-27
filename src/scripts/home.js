@@ -3,16 +3,17 @@ document.querySelectorAll('img[data-clone-src]').forEach(function(im){
   if(src&&src.getAttribute('src'))im.src=src.getAttribute('src');
 });
 var menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+function fill(t,v){return t.replace(/\{(\w+)\}/g,function(_,k){return String(v[k]??'');});}
 function closeMenu(){
   nav.classList.remove('open');
   menuBtn.setAttribute('aria-expanded','false');
-  menuBtn.setAttribute('aria-label','Open menu');
+  menuBtn.setAttribute('aria-label',menuBtn.dataset.openLabel);
   menuBtn.innerHTML="<svg class='ic' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M4 6h16M4 12h16M4 18h16'/></svg>";
 }
 menuBtn.addEventListener('click',function(){
   var open=nav.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded',open);
-  menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  menuBtn.setAttribute('aria-label',open?menuBtn.dataset.closeLabel:menuBtn.dataset.openLabel);
   menuBtn.innerHTML=open?"<svg class='ic' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M18 6 6 18M6 6l12 12'/></svg>":"<svg class='ic' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M4 6h16M4 12h16M4 18h16'/></svg>";
 });
 nav.addEventListener('click',function(e){if(e.target.tagName==='A')closeMenu();});
@@ -31,15 +32,17 @@ chips.forEach(function(chip){chip.addEventListener('click',function(){
     var show=(f==='all'||card.getAttribute('data-cat')===f);
     card.style.display=show?'':'none'; if(show)shown++;
   });
-  document.getElementById('filterCount').textContent=
-    f==='all'?'Showing all '+shown+' SLV projects near Bannur Road.':
-    'Showing '+shown+' '+(f==='signature'?'signature':'enclave')+' project'+(shown===1?'':'s')+' — tap All to see everything.';
+  var fc=document.getElementById('filterCount');
+  fc.textContent=f==='all'?fill(fc.dataset.allTemplate,{count:shown}):
+    fill(fc.dataset.template,{count:shown,categoryLabel:JSON.parse(fc.dataset.categoryLabels)[f]||f,plural:shown===1?'':'s'});
 });});
 
 var projectSelect=document.getElementById('fProject');
+var formData=JSON.parse(document.getElementById('enquiryForm').dataset.formData);
+var formMessages=formData.messages;
 function showSelected(p){
   var el=document.getElementById('selectedProject');
-  el.textContent='You are enquiring about: '+p+' — just add your name and number.';
+  el.textContent=fill(formMessages.selectedTemplate,{project:p});
   el.classList.add('show');
 }
 projectSelect.addEventListener('change',function(){showSelected(projectSelect.value);});
@@ -61,10 +64,10 @@ document.getElementById('enquiryForm').addEventListener('submit',function(e){
   var phone=document.getElementById('fPhone').value.trim();
   var err=document.getElementById('formError');
   function fail(msg,id){err.textContent=msg;err.classList.add('show');var f=document.getElementById(id);f.setAttribute('aria-invalid','true');f.focus();}
-  if(!name)return fail('Please add your name so we know how to address you.','fName');
+  if(!name)return fail(formMessages.nameRequired,'fName');
   var digits=phone.replace(/\D/g,'');if(digits.length===12&&digits.indexOf('91')===0)digits=digits.slice(2);if(digits.length===11&&digits.charAt(0)==='0')digits=digits.slice(1);
   if(digits.length!==10)
-    return fail('Please enter a valid 10-digit mobile number — we reply on WhatsApp.','fPhone');
+    return fail(formMessages.phoneInvalid,'fPhone');
   err.classList.remove('show');
   document.getElementById('fName').removeAttribute('aria-invalid');
   document.getElementById('fPhone').removeAttribute('aria-invalid');
@@ -72,12 +75,12 @@ document.getElementById('enquiryForm').addEventListener('submit',function(e){
   var date=document.getElementById('fVisit').value;
   var time=document.getElementById('fTime').value;
   var msg=document.getElementById('fMsg').value.trim();
-  var lines=['Hello Chiranthan Realty, I am '+name+'.',
-    'I am interested in: '+project+' (SLV Developers).'];
-  if(date)lines.push('Preferred site visit: '+date+' ('+time+')');
+  var lines=[fill(formMessages.whatsappGreetingTemplate,{name:name}),
+    fill(formMessages.whatsappInterestTemplate,{project:project})];
+  if(date)lines.push(fill(formMessages.whatsappVisitTemplate,{date:date,time:time}));
   if(msg)lines.push(msg);
-  lines.push('My number: '+phone);
-  window.open('https://wa.me/919019174520?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  lines.push(fill(formMessages.whatsappPhoneTemplate,{phone:phone}));
+  window.open('https://wa.me/'+formData.whatsappNumber+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
 var floatCta=document.getElementById('floatCta'),ctaBlocked=false;
 function updateFloat(){floatCta.classList.toggle('show',window.scrollY>650&&!ctaBlocked);}
@@ -108,7 +111,7 @@ if('IntersectionObserver' in window){
       if(a){a.classList.add('active');a.setAttribute('aria-current','true');}
     });
   },{rootMargin:'-40% 0px -55% 0px'});
-  ['about','projects','map','reels','plots','documents','faq','enquire'].forEach(function(id){
+  JSON.parse(menuBtn.dataset.spySections).forEach(function(id){
     var el=document.getElementById(id);if(el)spy.observe(el);
   });
 }

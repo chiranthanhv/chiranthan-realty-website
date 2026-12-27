@@ -1,0 +1,269 @@
+{
+ "schemaVersion": 1,
+ "section": {
+  "id": "enquire",
+  "eyebrow": "Enquire · Site Visit",
+  "heading": "Book a site visit for plots in Mysore.",
+  "lede": "Tell us which project interests you, or simply ask what is available. Fill the form and it opens WhatsApp with your message ready — or reach us directly below.",
+  "steps": [
+   {
+    "id": "tell-us",
+    "title": "1 · Tell us",
+    "text": "Pick a project and share your number."
+   },
+   {
+    "id": "we-confirm",
+    "title": "2 · We confirm",
+    "text": "Price, availability and documents — clearly."
+   },
+   {
+    "id": "visit-together",
+    "title": "3 · Visit together",
+    "text": "Walk the layout with our team."
+   }
+  ],
+  "contactList": [
+   {
+    "id": "call",
+    "label": "Call",
+    "valueSource": "phoneDisplay"
+   },
+   {
+    "id": "whatsapp",
+    "label": "WhatsApp",
+    "valueSource": "whatsappChatLabel"
+   },
+   {
+    "id": "instagram",
+    "label": "Instagram",
+    "valueSource": "instagramHandle"
+   },
+   {
+    "id": "developer",
+    "label": "Developer",
+    "valueSource": "developerInstagramHandle"
+   },
+   {
+    "id": "developer-website",
+    "label": "SLV Website",
+    "valueSource": "developerWebsiteLabel"
+   }
+  ]
+ },
+ "form": {
+  "fields": {
+   "name": {
+    "label": "Your name",
+    "placeholder": "Full name"
+   },
+   "phone": {
+    "label": "Phone",
+    "placeholder": "10-digit mobile number",
+    "hint": "We reply on WhatsApp to this number."
+   },
+   "project": {
+    "label": "I am interested in"
+   },
+   "visitDate": {
+    "label": "Site visit date",
+    "optionalLabel": "(optional)"
+   },
+   "visitTime": {
+    "label": "Preferred time",
+    "options": [
+     "Morning",
+     "Afternoon",
+     "Evening"
+    ]
+   },
+   "message": {
+    "label": "Message",
+    "placeholder": "Budget, preferred area, questions about documents…"
+   }
+  },
+  "projectOptionOrder": [
+   "myscape",
+   "mydhama",
+   "myvista",
+   "mysthala",
+   "slv-enclave"
+  ],
+  "extraProjectOptions": [
+   "Plots & Layouts",
+   "Houses & Homes",
+   "Not sure — guide me"
+  ],
+  "submitLabel": "Send Enquiry on WhatsApp",
+  "note": "Opens WhatsApp with your details filled in. Nothing is stored on this website.",
+  "messages": {
+   "selectedTemplate": "You are enquiring about: {project} — just add your name and number.",
+   "nameRequired": "Please add your name so we know how to address you.",
+   "phoneInvalid": "Please enter a valid 10-digit mobile number — we reply on WhatsApp.",
+   "whatsappGreetingTemplate": "Hello Chiranthan Realty, I am {name}.",
+   "whatsappInterestTemplate": "I am interested in: {project} (SLV Developers).",
+   "whatsappVisitTemplate": "Preferred site visit: {date} ({time})",
+   "whatsappPhoneTemplate": "My number: {phone}"
+  }
+ },
+ "leadSchema": {
+  "description": "CRM-ready lead fields. The website form collects name/phone/project/visitDate/visitTime/message and sends them via WhatsApp; a future CRM/API should store leads with these field names.",
+  "fields": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "phone",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "projectId",
+    "type": "string",
+    "required": false,
+    "references": "projects.json projects[].id"
+   },
+   {
+    "name": "budget",
+    "type": "number",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "size",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "visitDate",
+    "type": "date",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "visitTime",
+    "type": "string",
+    "required": false,
+    "options": [
+     "Morning",
+     "Afternoon",
+     "Evening"
+    ]
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "required": true,
+    "options": [
+     "website",
+     "whatsapp",
+     "instagram",
+     "walk-in",
+     "referral",
+     "other"
+    ]
+   },
+   {
+    "name": "status",
+    "type": "string",
+    "required": true,
+    "default": "new",
+    "options": [
+     "new",
+     "contacted",
+     "visit",
+     "booked",
+     "lost"
+    ]
+   },
+   {
+    "name": "createdAt",
+    "type": "datetime",
+    "required": true
+   },
+   {
+    "name": "updatedAt",
+    "type": "datetime",
+    "required": true
+   }
+  ]
+ },
+ "siteVisitSchema": {
+  "description": "CRM-ready site-visit fields; slots are the preferred-time options above until real slot inventory exists.",
+  "fields": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "leadId",
+    "type": "string",
+    "required": true,
+    "references": "leads.id"
+   },
+   {
+    "name": "projectId",
+    "type": "string",
+    "required": true,
+    "references": "projects.json projects[].id"
+   },
+   {
+    "name": "visitDate",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "slot",
+    "type": "string",
+    "required": true,
+    "options": [
+     "Morning",
+     "Afternoon",
+     "Evening"
+    ]
+   },
+   {
+    "name": "status",
+    "type": "string",
+    "required": true,
+    "default": "requested",
+    "options": [
+     "requested",
+     "confirmed",
+     "completed",
+     "cancelled",
+     "no-show"
+    ]
+   },
+   {
+    "name": "notes",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "createdAt",
+    "type": "datetime",
+    "required": true
+   },
+   {
+    "name": "updatedAt",
+    "type": "datetime",
+    "required": true
+   }
+  ]
+ },
+ "updatedAt": "2026-12-27"
+}

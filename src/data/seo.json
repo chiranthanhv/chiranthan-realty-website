@@ -1,0 +1,349 @@
+{
+ "schemaVersion": 1,
+ "home": {
+  "title": "Plots, Sites & Land for Sale in Mysore | Chiranthan Realty",
+  "description": "Plots, sites, land & properties for sale in Mysore near Bannur Road. MyScape MUDA plots in Vardhaman Nagar, Hanchya at ₹4,100/sq ft (slightly negotiable), plus MyDhāma & MyVista by SLV Developers. Guided site visits.",
+  "keywords": "plots for sale in Mysore, sites in Mysore, land for sale in Mysore, properties in Mysore, plots near Bannur Road Mysore, sites in Hanchya, plots in Vardhaman Nagar, Galigarahundi Road plots, MUDA plots Mysore, MyScape Mysore, MyDhama, MyVista, MySthala Varakodu Mellahalli DTCP plots, SLV Developers Mysore, Chiranthan Realty",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "author": "Chiranthan Realty",
+  "themeColor": "#0c0c0c",
+  "geoRegion": "IN-KA",
+  "geoPlacename": "Mysuru",
+  "canonical": "https://chiranthanrealty.venthancs.com/",
+  "og": {
+   "type": "website",
+   "siteName": "Chiranthan Realty",
+   "locale": "en_IN",
+   "url": "https://chiranthanrealty.venthancs.com/",
+   "title": "Plots, Sites & Land for Sale in Mysore | Chiranthan Realty",
+   "description": "MUDA plots near Bannur Road, Mysore — MyScape at ₹4,100/sq ft (slightly negotiable), MyDhāma and MyVista by SLV Developers. Locations, reels, documents and guided site visits.",
+   "image": "https://chiranthanrealty.venthancs.com/story/myscape-story.svg",
+   "imageAlt": "Residential plots and sites in a Mysore layout near Bannur Road"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Plots, Sites & Land for Sale in Mysore | Chiranthan Realty",
+   "description": "MyScape, MyDhāma and MyVista — SLV Developers plots near Bannur Road, Hanchya, Mysore. MyScape ₹4,100/sq ft, slightly negotiable.",
+   "image": "https://chiranthanrealty.venthancs.com/story/myscape-story.svg",
+   "imageAlt": "Residential plots and sites in a Mysore layout near Bannur Road"
+  },
+  "fontsHref": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap",
+  "schema": {
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "WebSite",
+     "@id": "https://chiranthanrealty.venthancs.com/#website",
+     "url": "https://chiranthanrealty.venthancs.com/",
+     "name": "Chiranthan Realty",
+     "alternateName": "Chiranthan Realty Mysore",
+     "inLanguage": "en-IN",
+     "publisher": {
+      "@id": "https://chiranthanrealty.venthancs.com/#business"
+     }
+    },
+    {
+     "@type": "WebPage",
+     "@id": "https://chiranthanrealty.venthancs.com/#webpage",
+     "url": "https://chiranthanrealty.venthancs.com/",
+     "name": "Plots, Sites & Land for Sale in Mysore | Chiranthan Realty",
+     "description": "Plots, sites, land and properties for sale in Mysore near Bannur Road, including MyScape, MyDhāma and MyVista by SLV Developers.",
+     "inLanguage": "en-IN",
+     "isPartOf": {
+      "@id": "https://chiranthanrealty.venthancs.com/#website"
+     },
+     "about": {
+      "@id": "https://chiranthanrealty.venthancs.com/#business"
+     },
+     "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "url": "https://chiranthanrealty.venthancs.com/story/myscape-story.svg"
+     }
+    },
+    {
+     "@type": "RealEstateAgent",
+     "@id": "https://chiranthanrealty.venthancs.com/#business",
+     "name": "Chiranthan Realty",
+     "slogan": "Spaces That Grow",
+     "description": "Mysuru-based marketing partner for SLV Developers projects, helping buyers explore plots, sites, land and homes near Bannur Road with guided site visits and property-document awareness.",
+     "url": "https://chiranthanrealty.venthancs.com/",
+     "image": "https://chiranthanrealty.venthancs.com/story/myscape-story.svg",
+     "telephone": "+91-9019174520",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mysuru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 12.2958,
+      "longitude": 76.6394
+     },
+     "areaServed": [
+      {
+       "@type": "City",
+       "name": "Mysuru"
+      },
+      {
+       "@type": "City",
+       "name": "Mysore"
+      },
+      {
+       "@type": "Place",
+       "name": "Bannur Road, Mysore"
+      },
+      {
+       "@type": "Place",
+       "name": "Hanchya, Mysore"
+      },
+      {
+       "@type": "Place",
+       "name": "Vardhaman Nagar, Mysore"
+      },
+      {
+       "@type": "Place",
+       "name": "Galigarahundi Road, Mysore"
+      }
+     ],
+     "knowsAbout": [
+      "Plots for sale in Mysore",
+      "Sites in Mysore",
+      "Land for sale in Mysore",
+      "MUDA layouts",
+      "Property documents",
+      "Encumbrance Certificate",
+      "Mother Deed",
+      "Khata"
+     ],
+     "sameAs": [
+      "https://www.instagram.com/chiranthan.realty/",
+      "https://www.instagram.com/slv.developers.mysore/",
+      "https://slv.venthancs.com"
+     ]
+    },
+    {
+     "@type": "ItemList",
+     "name": "SLV Developers plot projects near Bannur Road, Mysore",
+     "itemListOrder": "https://schema.org/ItemListOrderAscending",
+     "numberOfItems": 4,
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "item": {
+        "@type": "RealEstateListing",
+        "name": "MyScape plots in Vardhaman Nagar, Hanchya, Mysore",
+        "description": "MUDA plots by SLV Developers in Vardhaman Nagar, Hanchya, near VTU College, Ring Road and Bannur Main Road, Mysore. Plot sizes include 20x30, 30x40 and 20x40.",
+        "url": "https://chiranthanrealty.venthancs.com/#myscape",
+        "address": {
+         "@type": "PostalAddress",
+         "streetAddress": "Vardhaman Nagar, Hanchya",
+         "addressLocality": "Mysuru",
+         "addressRegion": "Karnataka",
+         "addressCountry": "IN"
+        },
+        "offers": {
+         "@type": "Offer",
+         "priceCurrency": "INR",
+         "price": 4100,
+         "description": "₹4,100 per sq ft, slightly negotiable. Current availability confirmed on enquiry.",
+         "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 4100,
+          "priceCurrency": "INR",
+          "unitText": "sq ft"
+         },
+         "availability": "https://schema.org/InStock",
+         "seller": {
+          "@id": "https://chiranthanrealty.venthancs.com/#business"
+         }
+        }
+       }
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "item": {
+        "@type": "RealEstateListing",
+        "name": "MyDhāma plots on Galigarahundi Road, Mysore",
+        "description": "MUDA plots by SLV Developers on Galigarahundi Road near Bannur Road and Vidya Vikas College, Hanchya, Mysore.",
+        "url": "https://chiranthanrealty.venthancs.com/#mydhama",
+        "address": {
+         "@type": "PostalAddress",
+         "streetAddress": "Galigarahundi Road, Hanchya",
+         "addressLocality": "Mysuru",
+         "addressRegion": "Karnataka",
+         "postalCode": "570019",
+         "addressCountry": "IN"
+        },
+        "geo": {
+         "@type": "GeoCoordinates",
+         "latitude": 12.313729,
+         "longitude": 76.714612
+        }
+       }
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "item": {
+        "@type": "RealEstateListing",
+        "name": "MyVista commercial and residential plots near Bannur Road, Mysore",
+        "description": "Premium commercial and residential MUDA plots by SLV Developers on Galigara Hundi Road near Vidya Vikas College and Bannur Road, Mysore.",
+        "url": "https://chiranthanrealty.venthancs.com/#myvista",
+        "address": {
+         "@type": "PostalAddress",
+         "streetAddress": "Galigara Hundi Road, near Vidya Vikas College and Bannur Road",
+         "addressLocality": "Mysuru",
+         "addressRegion": "Karnataka",
+         "addressCountry": "IN"
+        }
+       }
+      },
+      {
+       "@type": "ListItem",
+       "position": 4,
+       "item": {
+        "@type": "RealEstateListing",
+        "name": "SLV Enclave, Mysore",
+        "description": "An SLV Developers enclave project showcased by Chiranthan Realty. Enquire for current availability, document status and site-visit slots.",
+        "url": "https://chiranthanrealty.venthancs.com/#slv-enclave",
+        "address": {
+         "@type": "PostalAddress",
+         "addressLocality": "Mysuru",
+         "addressRegion": "Karnataka",
+         "addressCountry": "IN"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "@type": "FAQPage",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "What is the price of plots in MyScape, Mysore?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MyScape plots in Vardhaman Nagar, Hanchya are ₹4,100 per sq ft and slightly negotiable. Current plot availability is confirmed on enquiry."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Where can I find plots and sites near Bannur Road in Mysore?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chiranthan Realty showcases SLV Developers projects near Bannur Road: MyScape in Vardhaman Nagar, Hanchya, and MyDhāma and MyVista around Galigarahundi Road near Vidya Vikas College."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Are MyScape, MyDhāma and MyVista MUDA projects?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These SLV Developers projects are presented as MUDA projects. Before booking, buyers should verify the approval order, survey numbers, conversion and release documents for the specific plot."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Which documents should I check before buying a site in Mysore?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the Encumbrance Certificate (EC), Mother Deed and ownership chain, Khata, layout approval, conversion order and release order, and verify originals with a qualified advocate before registration."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How do I book a site visit for plots in Mysore?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call or WhatsApp Chiranthan Realty on +91 90191 74520, or use the enquiry form on this page to choose a project, date and preferred time."
+       }
+      }
+     ]
+    },
+    {
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://chiranthanrealty.venthancs.com/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Plots near Bannur Road, Mysore",
+       "item": "https://chiranthanrealty.venthancs.com/#projects"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "blogIndex": {
+  "title": "Blog | Chiranthan Realty — Mysuru Property Guides",
+  "description": "Plots, property documents, finance and investment — explained simply.",
+  "canonical": "https://chiranthanrealty.venthancs.com/blog/",
+  "schema": {
+   "@context": "https://schema.org",
+   "@type": "Blog",
+   "name": "Chiranthan Realty Blog",
+   "url": "https://chiranthanrealty.venthancs.com/blog/"
+  },
+  "eyebrow": "Chiranthan Realty Blog",
+  "heading": "Property, finance and investment guides for Mysuru buyers",
+  "intro": "Plots, property documents, finance and investment — explained simply.",
+  "searchPlaceholder": "Search articles — EC, RTC, MUDA, loan, stamp duty…",
+  "searchAriaLabel": "Search articles",
+  "allLabel": "All",
+  "allCategory": "All",
+  "emptyText": "No articles match. Try another search or category.",
+  "loadMoreLabel": "Load more articles",
+  "pageSize": 12,
+  "countSingular": "article",
+  "countPlural": "articles",
+  "disclaimerHtml": "General information only, not legal, tax or financial advice. Rules and rates change — verify current position and documents before buying. Article content is maintained in <a href=\"/blog/posts.json\">posts.json</a>."
+ },
+ "blogCard": {
+  "readLabel": "Read article →"
+ },
+ "blogArticle": {
+  "titleTemplate": "{postTitle} | Chiranthan Realty",
+  "urlTemplate": "https://chiranthanrealty.venthancs.com/blog/{slug}/",
+  "homeLabel": "Home",
+  "homeHref": "/",
+  "blogLabel": "Blog",
+  "blogHref": "/blog/",
+  "authorName": "Chiranthan Realty",
+  "tocHeading": "In this article",
+  "faqHeading": "Frequently asked questions",
+  "shareLabels": {
+   "whatsapp": "Share on WhatsApp",
+   "telegram": "Telegram",
+   "x": "X",
+   "facebook": "Facebook"
+  },
+  "ctaHeading": "Planning a plot in Mysuru?",
+  "ctaText": "Talk to us for current project availability, documents and a site visit. No pressure, clear answers.",
+  "ctaSecondaryLabel": "View projects",
+  "ctaSecondaryHref": "/#projects",
+  "relatedHeading": "Read next",
+  "relatedCount": 3,
+  "disclaimerTemplate": "General information only, not legal, tax or financial advice. Rules, rates and project availability change — verify current position and documents before buying. Keywords: {keywords}.",
+  "breadcrumb": [
+   {
+    "name": "Home",
+    "item": "https://chiranthanrealty.venthancs.com/"
+   },
+   {
+    "name": "Blog",
+    "item": "https://chiranthanrealty.venthancs.com/blog/"
+   }
+  ]
+ },
+ "updatedAt": "2026-12-27"
+}

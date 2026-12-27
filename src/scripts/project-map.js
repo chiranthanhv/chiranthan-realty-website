@@ -2,7 +2,17 @@
 // CSS included) only when the section nears the viewport, so it never blocks
 // first paint. If JS/Leaflet/tiles fail, the server-rendered card list with
 // WhatsApp/directions/brochure links remains fully usable.
-import { MAP_PROJECTS, MAP_LANDMARKS, whatsappLink, directionsLink } from '../data/map-projects.js';
+// Data is embedded at build time by MapSection.astro from src/data/projects.json
+// + src/data/map.json + src/data/site.json — no project/price/contact content
+// is hardcoded in this script.
+const mapCfg = JSON.parse(document.getElementById('mapData').textContent);
+const MAP_PROJECTS = mapCfg.projects;
+const MAP_LANDMARKS = mapCfg.landmarks.filter((l) => l.published);
+const LABELS = mapCfg.labels;
+const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+const whatsappLink = (project) => `https://wa.me/${mapCfg.contact.whatsappNumber}?text=${encodeURIComponent(fill(mapCfg.whatsappMessageTemplate, { projectName: project.name }))}`;
+const directionsLink = (project) => (project.lat == null || project.lng == null)
+  ? null : fill(mapCfg.directionsUrlTemplate, { lat: project.lat, lng: project.lng });
 // ?url keeps Leaflet CSS out of the page <head> (Astro hoists plain CSS
 // imports); the stylesheet is injected only when the map actually loads.
 import leafletCssUrl from 'leaflet/dist/leaflet.css?url';
@@ -70,8 +80,8 @@ function initProjectMap() {
     }
     emptyEl.hidden = shown !== 0;
     countEl.textContent = shown === MAP_PROJECTS.length
-      ? `Showing all ${shown} SLV projects.`
-      : `Showing ${shown} of ${MAP_PROJECTS.length} SLV projects.`;
+      ? fill(LABELS.countAllTemplate, { count: shown })
+      : fill(LABELS.countTemplate, { shown, count: MAP_PROJECTS.length });
     if (map && visible.length) fitTo(visible);
   }
 
@@ -119,7 +129,7 @@ function initProjectMap() {
       if (card) card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
     }
     if (!p || p.lat == null) {
-      setStatus(`${p.name}: location on enquiry — WhatsApp 9019174520 for the exact pin and a site visit.`);
+      setStatus(fill(LABELS.messages.noPinTemplate, { projectName: p.name, phoneNational: mapCfg.contact.phoneNational }));
       return;
     }
     if (map && pan) {
@@ -139,16 +149,16 @@ function initProjectMap() {
   // ---------- share (navigator.share, copy-link fallback) ----------
   async function shareProject(p) {
     const url = `${location.origin}${location.pathname}#map`;
-    const text = `${p.name} by SLV Developers — ${p.area}. ${p.approvalLabel}. ${p.priceLabel}. Marketed by Chiranthan Realty.`;
+    const text = fill(LABELS.shareTextTemplate, { projectName: p.name, area: p.area, approvalLabel: p.approvalLabel, priceLabel: p.priceLabel });
     if (navigator.share) {
       try { await navigator.share({ title: p.name, text, url }); return; }
       catch (err) { if (err && err.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(`${text} ${url}`);
-      setStatus(`Link for ${p.name} copied — paste it anywhere to share.`);
+      setStatus(fill(LABELS.messages.linkCopiedTemplate, { projectName: p.name }));
     } catch {
-      setStatus(`Copy this link to share ${p.name}: ${url}`);
+      setStatus(fill(LABELS.messages.copyLinkTemplate, { projectName: p.name, url }));
     }
   }
   section.querySelectorAll('[data-map-share]').forEach((btn) => {
@@ -160,19 +170,19 @@ function initProjectMap() {
     const dist = p.distances.length
       ? `<div class="popDist">${p.distances.map((d) => `<span class="mapDistChip">${d}</span>`).join('')}</div>` : '';
     const brochure = p.brochure
-      ? `<a href="${p.brochure}" target="_blank" rel="noopener" download>Brochure ↓</a>` : '';
+      ? `<a href="${p.brochure}" target="_blank" rel="noopener" download>${LABELS.actions.brochure}</a>` : '';
     return `<div class="mapPopup">
       <h3>${p.name}</h3>
       <p class="popArea">${p.area}</p>
       <p class="popMeta">${p.approvalLabel} · ${p.statusLabel}<br>${p.sizes}</p>
       ${dist}
       <p class="popPrice"><strong>${p.priceLabel}</strong><small>${p.priceNote}</small></p>
-      <p class="popPin">${p.pinNote} · SLV Developers project, marketed by Chiranthan Realty.</p>
+      <p class="popPin">${fill(LABELS.popupPinTemplate, { pinNote: p.pinNote })}</p>
       <div class="popActions">
-        <a class="popWa" href="${whatsappLink(p)}" target="_blank" rel="noopener">WhatsApp enquiry</a>
-        <a href="${directionsLink(p)}" target="_blank" rel="noopener">Directions</a>
+        <a class="popWa" href="${whatsappLink(p)}" target="_blank" rel="noopener">${LABELS.actions.whatsapp}</a>
+        <a href="${directionsLink(p)}" target="_blank" rel="noopener">${LABELS.actions.directions}</a>
         ${brochure}
-        <button type="button" data-popup-share="${p.id}">Share</button>
+        <button type="button" data-popup-share="${p.id}">${LABELS.actions.share}</button>
       </div>
     </div>`;
   }
@@ -206,21 +216,18 @@ function initProjectMap() {
       map.attributionControl.setPrefix(false);
       map.zoomControl.setPosition('bottomright');
 
-      streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+      streetLayer = L.tileLayer(LABELS.tiles.street.url, {
+        maxZoom: LABELS.tiles.street.maxZoom,
+        attribution: LABELS.tiles.street.attribution,
       });
-      satelliteLayer = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        {
-          maxZoom: 19,
-          attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community',
-        },
-      );
+      satelliteLayer = L.tileLayer(LABELS.tiles.satellite.url, {
+        maxZoom: LABELS.tiles.satellite.maxZoom,
+        attribution: LABELS.tiles.satellite.attribution,
+      });
       [streetLayer, satelliteLayer].forEach((layer) => layer.on('tileerror', () => {
         tileFailures += 1;
         if (tileFailures === 6) {
-          setStatus('Map tiles are not loading — project cards below still have directions, brochures and WhatsApp enquiry.');
+          setStatus(LABELS.messages.tilesFailed);
         }
       }));
       streetLayer.addTo(map);
@@ -232,19 +239,19 @@ function initProjectMap() {
       canvas.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
 
       for (const p of MAP_PROJECTS) {
-        if (p.lat == null) continue; // SLV Enclave: enquiry-only, no marker
+        if (p.lat == null) continue; // enquiry-only projects have no marker
         const icon = L.divIcon({
           className: `crMarker${p.pin === 'approx' ? ' isApprox' : ''}`,
-          html: `<span class="crPin"><span class="crPinLabel">${p.shortName}${p.pin === 'approx' ? ' (approx.)' : ''}</span><span class="crPinDot"></span></span>`,
+          html: `<span class="crPin"><span class="crPinLabel">${p.shortName}${p.pin === 'approx' ? LABELS.approxSuffix : ''}</span><span class="crPinDot"></span></span>`,
           iconSize: [44, 44],
           iconAnchor: [22, 40],
           popupAnchor: [0, -38],
         });
         const marker = L.marker([p.lat, p.lng], {
           icon,
-          title: `${p.name} — ${p.pinNote}`,
+          title: fill(LABELS.markerTitleTemplate, { projectName: p.name, pinNote: p.pinNote }),
           keyboard: true,
-          alt: `${p.name} marker`,
+          alt: fill(LABELS.markerAltTemplate, { projectName: p.name }),
         }).addTo(map);
         marker.bindPopup(popupHtml(p), { maxWidth: 320, closeButton: true });
         marker.on('click', () => setActive(p.id, { pan: false, openPopup: false, scrollCard: true }));
@@ -263,7 +270,7 @@ function initProjectMap() {
           iconAnchor: [22, 28],
           popupAnchor: [0, -24],
         });
-        return L.marker([l.lat, l.lng], { icon, title: l.name, keyboard: true, alt: `${l.name} landmark` })
+        return L.marker([l.lat, l.lng], { icon, title: l.name, keyboard: true, alt: fill(LABELS.landmarkAltTemplate, { landmarkName: l.name }) })
           .bindPopup(`<div class="mapPopup"><h3>${l.name}</h3><p class="popArea">${l.note}</p></div>`, { maxWidth: 300 });
       }));
 
@@ -275,7 +282,7 @@ function initProjectMap() {
       if (activeId) setActive(activeId, { pan: false, openPopup: false });
     } catch (err) {
       loadStarted = false;
-      setStatus('The interactive map could not load — use the project cards for directions, brochures and WhatsApp enquiry.');
+      setStatus(LABELS.messages.mapFailed);
     }
   }
 
@@ -299,10 +306,10 @@ function initProjectMap() {
 
     document.getElementById('mapLocateBtn').addEventListener('click', () => {
       if (!('geolocation' in navigator)) {
-        setStatus('Location is not available in this browser.');
+        setStatus(LABELS.messages.locationUnavailable);
         return;
       }
-      setStatus('Asking your browser for location permission…');
+      setStatus(LABELS.messages.locationAsking);
       // Permission-gated, one-shot, never stored or sent anywhere.
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -310,10 +317,10 @@ function initProjectMap() {
           if (userMarker) map.removeLayer(userMarker);
           userMarker = L.marker([latitude, longitude], {
             icon: L.divIcon({ className: 'crMarker', html: '<span class="crUserDot"></span>', iconSize: [18, 18], iconAnchor: [9, 9] }),
-            title: 'Your location',
-          }).addTo(map).bindPopup('You are here (shown only on your device).');
+            title: LABELS.messages.yourLocation,
+          }).addTo(map).bindPopup(LABELS.messages.youAreHere);
           map.flyTo([latitude, longitude], Math.max(map.getZoom(), 12), { animate: !reducedMotion });
-          setStatus('Showing your location on this device only — it is not stored or sent.');
+          setStatus(LABELS.messages.locationShown);
         },
         () => setStatus('Location permission was not granted — the map still works without it.'),
         { timeout: 10000, maximumAge: 60000 },
@@ -326,7 +333,7 @@ function initProjectMap() {
         if (document.fullscreenElement) await document.exitFullscreen();
         else await shell.requestFullscreen();
       } catch {
-        setStatus('Fullscreen is not available in this browser.');
+        setStatus(LABELS.messages.fullscreenUnavailable);
       }
     });
     document.addEventListener('fullscreenchange', () => {

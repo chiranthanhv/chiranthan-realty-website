@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "section": {
+  "id": "documents",
+  "eyebrow": "Know before you buy",
+  "heading": "Documents to check before buying a site in Mysore.",
+  "lede": "Our reels on @chiranthan.realty break down the paperwork most buyers are never taught. Start with these four — and always verify originals with a qualified advocate before registration.",
+  "imageAlt": "Illustrative view of EC, Mother Deed and Khata documents checked before buying a site in Mysore",
+  "imageWidth": 880,
+  "imageHeight": 660,
+  "plusLabel": "+"
+ },
+ "items": [
+  {
+   "id": "ec",
+   "title": "Encumbrance Certificate (EC)",
+   "open": true,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "bodyHtml": "The EC shows whether a property has any registered loans, mortgages or legal claims against it for a given period. <b>Never skip it:</b> a clean EC for a long period is one of the first checks before paying an advance."
+  },
+  {
+   "id": "mother-deed",
+   "title": "Mother Deed",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "bodyHtml": "The Mother Deed traces the chain of ownership — how the property passed from owner to owner over the years. Gaps or breaks in this chain are a red flag that must be explained with supporting records."
+  },
+  {
+   "id": "khata",
+   "title": "Khata",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "bodyHtml": "Khata is the municipal record of who pays property tax for a property. It supports ownership records for loans, licences and transfers — but <b>Khata alone is not a title deed</b>. Check it alongside the sale deed and EC."
+  },
+  {
+   "id": "muda-approval-myth",
+   "title": "The MUDA Approval Myth",
+   "open": false,
+   "published": true,
+   "updatedAt": "2026-12-27",
+   "bodyHtml": "\"MUDA approved\" is a phrase used loosely in marketing. Always ask <b>which approval, for which survey numbers, and see the order copy</b> — layout approval, conversion and release orders are different documents. We help you ask the right questions on every visit."
+  }
+ ],
+ "updatedAt": "2026-12-27"
+}
