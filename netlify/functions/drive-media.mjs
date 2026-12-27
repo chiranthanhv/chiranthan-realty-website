@@ -20,10 +20,16 @@
 //   POST ?action=trash {fileId}            Drive trash (recoverable), never permanent
 //   POST ?action=share {fileId,public}     public=anyone-with-link reader (website use)
 //   GET  ?action=registry&brand=           website media registry entries
+//   GET  ?action=preview&fileId=&variant=thumb|full
+//        Authenticated binary proxy. Private Drive thumbnailLink /
+//        drive.google.com/thumbnail / uc?export=view URLs need a Google
+//        login, so <img> on iOS shows a broken-image "?". The browser
+//        fetches preview bytes with the CRM session Bearer token instead
+//        and renders an object URL; Drive OAuth stays server-side.
 // Files are PRIVATE by default. Public only when share public=true explicitly.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-export const DRIVE_MEDIA_VERSION = 'drive-media-v2-env-normalize';
+export const DRIVE_MEDIA_VERSION = 'drive-media-v3-preview-proxy';
 
 export const BRANDS = {
   'chiranthan-realty': 'Chiranthan Realty',
@@ -267,6 +273,83 @@ export async function listMedia(env, fetchFn, { brand, folderId, q = '', type = 
   return (data.files || []).map((f) => toMedia(f, brand));
 }
 
+// ---- Authenticated preview proxy -------------------------------------------
+// Netlify Functions return binary as base64 with isBase64Encoded. Response
+// size is bounded by the platform, so full-variant video relies on Range
+// requests from the client fetch; thumbnails/posters are small JPEGs.
+export const isValidFileId = (id) => /^[A-Za-z0-9_-]{10,128}$/.test(String(id || ''));
+// thumbnailLink ends with =s220 (or =s220-c); ask Google for a bigger render.
+export function sizedThumbnail(link, width) {
+  if (!link) return null;
+  return /=s\d+(-c)?$/.test(link) ? link.replace(/=s\d+(-c)?$/, `=w${width}`) : link;
+}
+async function driveRaw(env, fetchFn, url, { headers = {} } = {}, retry = true) {
+  const token = await accessToken(env, fetchFn);
+  const res = await fetchFn(url, { headers: { authorization: `Bearer ${token}`, ...headers } });
+  if (res.status === 401 && retry) { cachedToken = null; return driveRaw(env, fetchFn, url, { headers }, false); }
+  return res;
+}
+const headerOf = (res, name) => {
+  try { return res.headers?.get?.(name) || null; } catch { return null; }
+};
+async function binaryResponse(res, { contentType, cacheControl, etag, filename } = {}) {
+  const buf = Buffer.from(await res.arrayBuffer());
+  const headers = {
+    'content-type': contentType || headerOf(res, 'content-type') || 'application/octet-stream',
+    'content-length': String(buf.length),
+    'cache-control': cacheControl || 'private, max-age=3600',
+    'x-content-type-options': 'nosniff',
+    'accept-ranges': 'bytes',
+  };
+  const range = headerOf(res, 'content-range');
+  if (range) headers['content-range'] = range;
+  if (etag) headers.etag = `"${etag}"`;
+  if (filename) {
+    const safe = String(filename).replace(/[^\w.\- ]+/g, '_').slice(0, 120) || 'media';
+    headers['content-disposition'] = `inline; filename="${safe}"`;
+  }
+  return { statusCode: res.status === 206 ? 206 : 200, headers,
+    body: buf.toString('base64'), isBase64Encoded: true };
+}
+export async function previewMedia(env, fetchFn, { fileId, variant = 'thumb', range } = {}) {
+  if (!isValidFileId(fileId)) return fail(400, 'bad_file_id');
+  const meta = await drive(env, fetchFn,
+    `files/${fileId}?fields=id,name,mimeType,size,thumbnailLink,md5Checksum,trashed`);
+  if (meta.trashed) return fail(404, 'drive_not_found');
+  const mime = meta.mimeType || 'application/octet-stream';
+  const etag = meta.md5Checksum || null;
+  // Thumbnail/poster: Drive's rendered JPEG (works for image, video, PDF,
+  // and converts HEIC). Fetched server-side with OAuth, never hot-linked.
+  const thumb = async (width) => {
+    const link = sizedThumbnail(meta.thumbnailLink, width);
+    if (!link) return null;
+    const res = await driveRaw(env, fetchFn, link);
+    const ct = headerOf(res, 'content-type') || '';
+    if (!res.ok || !ct.startsWith('image/')) return null;
+    return binaryResponse(res, { contentType: ct, etag: etag ? `${etag}-w${width}` : null });
+  };
+  if (variant !== 'full') {
+    const t = await thumb(800);
+    if (t) return t;
+    if (!mime.startsWith('image/')) return fail(404, 'preview_unavailable');
+    // Image with no thumbnail yet (just uploaded): stream the original.
+  } else if (mime === 'image/heic' || mime === 'image/heif') {
+    // Browsers other than Safari cannot decode HEIC in <img>; the large
+    // Drive-rendered JPEG is the viewable full preview.
+    const t = await thumb(1600);
+    if (t) return t;
+  }
+  const res = await driveRaw(env, fetchFn,
+    `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+    { headers: range ? { range } : {} });
+  if (!res.ok && res.status !== 206) {
+    const code = res.status === 404 ? 'drive_not_found'
+      : res.status === 403 ? 'drive_forbidden' : 'drive_error';
+    return fail(res.status < 500 ? res.status : 502, code);
+  }
+  return binaryResponse(res, { contentType: mime, etag, filename: meta.name });
+}
+
 export function validateUpload({ name, mimeType, size }) {
   if (!name || String(name).length > 200) return 'bad_name';
   if (!ALLOWED.test(mimeType || '')) return 'file_type_not_allowed';
@@ -315,6 +398,11 @@ export async function handler(event, deps = {}) {
       stages.listOk = true; stages.fileCount = files.length;
       return json(200, { ok: true, stages, env: envDiagnostics(rawEnv) });
     }
+    if (action === 'preview') {
+      const range = event.headers?.range || event.headers?.Range || null;
+      return previewMedia(env, fetchFn,
+        { fileId: params.fileId, variant: params.variant || 'thumb', range });
+    }
     if (action === 'folders') {
       const tree = await ensureTree(env, fetchFn, brand);
       return json(200, { ok: true, brand, tree, projects: PROJECTS, categories: CATEGORIES });
@@ -329,7 +417,9 @@ export async function handler(event, deps = {}) {
           media: files.map((f) => ({
             driveFileId: f.id, brand, project: params.project || 'General',
             type: f.type, title: f.name, publicUrl: f.shared ? f.publicUrl : null,
-            thumbnail: f.thumbnailUrl, shared: f.shared,
+            // Private thumbnail URLs need a Google login and render broken
+            // on the public website; only shared files get a thumbnail.
+            thumbnail: f.shared ? f.thumbnailUrl : null, shared: f.shared,
           })),
         });
       }
