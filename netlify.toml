@@ -60,3 +60,9 @@
   from = "/crm/*"
   to = "/crm/index.html"
   status = 200
+
+[[redirects]]
+  from = "/api/drive-media"
+  to = "/.netlify/functions/drive-media"
+  status = 200
+  force = true

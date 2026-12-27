@@ -1,0 +1,6 @@
+{
+  "_comment": "Google Drive media registry. Entries added via CRM Media tab / registry API. publicUrl only for files explicitly made public for website use; private files stay null.",
+  "brand": "chiranthan-realty",
+  "source": "google-drive",
+  "media": []
+}
