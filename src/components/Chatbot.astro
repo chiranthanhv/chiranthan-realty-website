@@ -7,7 +7,7 @@ const payload = chatbotPayload();
 const cfg = payload.chatbot;
 const L = cfg.labels;
 const theme = cfg.theme;
-const style = `--chat-accent:${theme.accent};--chat-launcher:${theme.launcherBg};--chat-bg:${theme.panelBg};--chat-text:${theme.panelText};--chat-muted:${theme.muted};--chat-bot:${theme.botBubble};--chat-user:${theme.userBubble};--chat-user-text:${theme.userText};--chat-border:${theme.border}`;
+const style = `--chat-accent:${theme.accent};--chat-launcher:${theme.launcherBg};--chat-launcher-text:${theme.launcherText};--chat-accent-text:${theme.accentText};--chat-bg:${theme.panelBg};--chat-text:${theme.panelText};--chat-muted:${theme.muted};--chat-bot:${theme.botBubble};--chat-user:${theme.userBubble};--chat-user-text:${theme.userText};--chat-border:${theme.border}`;
 const embed = JSON.stringify(payload).replace(/</g, '\\u003c');
 ---
 <div id="chatbot" style={style}>

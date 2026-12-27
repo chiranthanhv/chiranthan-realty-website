@@ -17,7 +17,8 @@
   "botBubble": "#211d17",
   "userBubble": "#c9a86a",
   "userText": "#0c0c0c",
-  "border": "rgba(201,168,106,.45)"
+  "border": "rgba(201,168,106,.45)",
+  "launcherText": "#f5f0e6"
  },
  "labels": {
   "launcher": "Chat with us",
