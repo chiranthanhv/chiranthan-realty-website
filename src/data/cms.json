@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "status": "published",
+ "published": true,
+ "brand": "chiranthan-realty",
+ "announcement": {
+  "published": false,
+  "text": "",
+  "linkLabel": "",
+  "linkHref": ""
+ },
+ "testimonials": {
+  "published": false,
+  "heading": "What buyers say",
+  "items": []
+ },
+ "blogFeaturedSlug": "",
+ "contactEmail": "",
+ "address": "",
+ "theme": {
+  "accent": "#c9a86a",
+  "background": "#0c0c0c",
+  "text": "#f5f0e6"
+ },
+ "logo": {
+  "variant": "default",
+  "note": "default or transparent; exact original logo only, never recoloured"
+ },
+ "updatedAt": "2026-12-27"
+}

@@ -1,6 +1,7 @@
 ---
 import '../styles/home.css';
 import Chatbot from '../components/Chatbot.astro';
+import CmsBlocks from '../components/CmsBlocks.astro';
 import '../styles/call-layout-fix.css';
 import '../styles/project-share.css';
 import '../styles/responsive-ux-2026-12-27.css';
@@ -47,7 +48,10 @@ const { home } = seo;
 <script type="application/ld+json" set:html={JSON.stringify(home.schema)}></script>
 </head>
 <body>
+<CmsBlocks part="theme" />
+<CmsBlocks part="announcement" />
 <slot />
+<CmsBlocks part="testimonials" />
 <Chatbot />
 </body>
 </html>

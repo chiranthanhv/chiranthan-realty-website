@@ -66,3 +66,9 @@
   to = "/.netlify/functions/drive-media"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/api/website-publish"
+  to = "/.netlify/functions/website-publish"
+  status = 200
+  force = true

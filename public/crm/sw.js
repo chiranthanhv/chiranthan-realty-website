@@ -1,4 +1,4 @@
-const CACHE='cr-slv-crm-v8';
+const CACHE='cr-slv-crm-v9';
 const BASE=new URL('./',self.location.href).pathname;
 const SHELL=['','index.html','manifest.webmanifest','/.netlify/functions/crm-icon?name=icon-192.png','/.netlify/functions/crm-icon?name=icon-512.png','/.netlify/functions/crm-icon?name=apple-touch-icon.png'].map(p=>p.startsWith('/')?p:BASE+p);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});

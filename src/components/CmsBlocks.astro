@@ -1,0 +1,41 @@
+---
+// CMS-controlled blocks (CRM Website Control -> src/data/cms.json):
+// announcement bar, testimonials, theme colours. Empty/unpublished = hidden.
+import cms from '../data/cms.json';
+const { part } = Astro.props;
+const ann = cms.announcement;
+const testi = cms.testimonials;
+const items = (testi?.items || []).filter((t) => t.published !== false && t.name && t.quote);
+const themeStyle = `:root{--cms-accent:${cms.theme.accent};--cms-bg:${cms.theme.background};--cms-text:${cms.theme.text}}`;
+---
+{part === 'theme' && <style is:inline set:html={themeStyle}></style>}
+{part === 'announcement' && ann?.published && ann.text && (
+  <div class="cms-announcement" role="region" aria-label="Announcement">
+    <span>{ann.text}</span>
+    {ann.linkHref && <a href={ann.linkHref}>{ann.linkLabel || 'Know more'}</a>}
+  </div>
+)}
+{part === 'testimonials' && testi?.published && items.length > 0 && (
+  <section class="cms-testimonials" aria-label={testi.heading}>
+    <h2>{testi.heading}</h2>
+    <div class="cms-testimonials-grid">
+      {items.map((t) => (
+        <figure>
+          <blockquote>{t.quote}</blockquote>
+          <figcaption><strong>{t.name}</strong>{t.role && <span>{t.role}</span>}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .cms-announcement{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;
+    background:var(--cms-accent,#c9a86a);color:#141005;padding:10px 18px;font-weight:600;text-align:center}
+  .cms-announcement a{color:#141005;text-underline-offset:3px}
+  .cms-testimonials{padding:64px 20px;background:var(--cms-bg,#0c0c0c);color:var(--cms-text,#f5f0e6)}
+  .cms-testimonials h2{text-align:center;margin:0 0 28px}
+  .cms-testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1100px;margin:0 auto}
+  .cms-testimonials figure{margin:0;padding:22px;border:1px solid color-mix(in srgb,var(--cms-accent,#c9a86a) 45%,transparent);border-radius:16px}
+  .cms-testimonials blockquote{margin:0 0 14px;line-height:1.6}
+  .cms-testimonials figcaption span{display:block;opacity:.75;font-size:.9em;margin-top:2px}
+</style>
