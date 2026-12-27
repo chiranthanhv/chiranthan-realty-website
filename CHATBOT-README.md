@@ -63,3 +63,13 @@ stripped from email. No sensitive documents are collected or stored.
 ```sh
 npm test   # engine conversations + email payload/mock provider
 ```
+
+## Recipient + Resend setup (27 Dec 2026)
+Recipient supplied by owner: hvchiranthan@gmail.com — set as Netlify env
+`CHAT_EMAIL_TO` (Functions scope) on both sites; not hardcoded in code.
+Still needed: Resend account, verify sender domain venthancs.com (add
+Resend DKIM/SPF DNS records in Netlify DNS), create API key, set
+`RESEND_API_KEY` + `CHAT_EMAIL_FROM` (e.g. chatbot@venthancs.com) in
+Netlify env via Secure Vault/Netlify UI. Until then endpoint returns
+emailConfigured:false and transcripts queue in visitor browser.
+Privacy policy published at /privacy/ (src/data/privacy.json).

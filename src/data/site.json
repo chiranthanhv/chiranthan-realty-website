@@ -142,6 +142,10 @@
    {
     "label": "Blog — Property Guides",
     "href": "/blog/"
+   },
+   {
+    "label": "Privacy Policy",
+    "href": "/privacy/"
    }
   ],
   "projectsHeading": "Projects",

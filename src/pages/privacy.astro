@@ -1,0 +1,12 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import privacy from '../data/privacy.json';
+---
+<BlogLayout title={privacy.title} description={privacy.description} canonical={privacy.canonical}>
+<main class="wrap" style="max-width:820px;padding:48px 20px 64px">
+<h1>{privacy.heading}</h1>
+<p class="meta">{privacy.updated}</p>
+<p>{privacy.intro}</p>
+{privacy.sections.map((s) => (<section><h2>{s.heading}</h2><p>{s.body}</p></section>))}
+</main>
+</BlogLayout>
