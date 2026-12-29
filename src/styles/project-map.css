@@ -118,9 +118,16 @@
 .mapLandmarkList ul{color:var(--muted);margin:6px 0 0;padding-left:20px}
 .mapLandmarkList li{margin:6px 0}
 
-/* Keep the 9-link header (with Map) on one line; burger below 981px. */
+/* Keep the 9-link header (with Map) on one line; burger below 981px.
+   Call/WhatsApp pills (.navCta) belong to the mobile menu only: hide them on
+   desktop. !important + higher specificity beats a.cta-pill{display:inline-flex!important}
+   in call-layout-fix.css, which otherwise resurrects them and crowds/wraps the header. */
 @media(min-width:981px){
-  .nav{gap:20px}.nav nav{gap:16px}.nav nav a{font-size:.78rem}
+  .nav{gap:20px;flex-wrap:nowrap}
+  .nav .brand,.nav nav,.nav nav a,.nav .btn{flex:none;white-space:nowrap}
+  .nav nav{gap:16px;flex-wrap:nowrap}
+  .nav nav a{font-size:.78rem}
+  .nav nav a.navCta.cta-pill{display:none!important}
   .nav .btn{padding-left:20px;padding-right:20px}
 }
 @media(min-width:981px) and (max-width:1180px){
