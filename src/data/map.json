@@ -21,6 +21,10 @@
    {
     "id": "DTCP",
     "label": "DTCP"
+   },
+   {
+    "id": "provisional",
+    "label": "Provisional"
    }
   ],
   "budgetFilterLabel": "Status / budget",
@@ -45,6 +49,10 @@
    {
     "id": "enquiry",
     "label": "Price on enquiry"
+   },
+   {
+    "id": "booked",
+    "label": "All sites booked"
    }
   ],
   "countAllTemplate": "Showing all {count} SLV projects.",
@@ -75,7 +83,8 @@
   "pinBadges": {
    "exact": "Exact pin",
    "approx": "Approx. area pin",
-   "none": "No public pin"
+   "none": "No public pin",
+   "link": "Directions link"
   },
   "cardAriaShowTemplate": "Show {projectName} on the map",
   "cardAriaNoPinTemplate": "{projectName} — location on enquiry, no public pin",
@@ -104,7 +113,8 @@
    "youAreHere": "You are here (shown only on your device).",
    "locationShown": "Showing your location on this device only — it is not stored or sent.",
    "locationDenied": "Location permission was not granted — the map still works without it.",
-   "fullscreenUnavailable": "Fullscreen is not available in this browser."
+   "fullscreenUnavailable": "Fullscreen is not available in this browser.",
+   "directionsStatusTemplate": "{projectName}: use the Directions link on this card for the location. All sites are booked — no sites are available."
   },
   "tiles": {
    "street": {
@@ -118,7 +128,8 @@
     "attribution": "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community"
    }
   },
-  "directionsUrlTemplate": "https://www.google.com/maps/dir/?api=1&destination={lat},{lng}"
+  "directionsUrlTemplate": "https://www.google.com/maps/dir/?api=1&destination={lat},{lng}",
+  "cardAriaDirectionsTemplate": "{projectName} — directions link available, all sites booked"
  },
  "landmarks": [
   {
@@ -185,5 +196,5 @@
    "updatedAt": "2026-12-27"
   }
  ],
- "updatedAt": "2026-12-27"
+ "updatedAt": "2026-12-30"
 }

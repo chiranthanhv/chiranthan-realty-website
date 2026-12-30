@@ -11,8 +11,8 @@ const MAP_LANDMARKS = mapCfg.landmarks.filter((l) => l.published);
 const LABELS = mapCfg.labels;
 const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
 const whatsappLink = (project) => `https://wa.me/${mapCfg.contact.whatsappNumber}?text=${encodeURIComponent(fill(mapCfg.whatsappMessageTemplate, { projectName: project.name }))}`;
-const directionsLink = (project) => (project.lat == null || project.lng == null)
-  ? null : fill(mapCfg.directionsUrlTemplate, { lat: project.lat, lng: project.lng });
+const directionsLink = (project) => project.directionsHref || ((project.lat == null || project.lng == null)
+  ? null : fill(mapCfg.directionsUrlTemplate, { lat: project.lat, lng: project.lng }));
 // ?url keeps Leaflet CSS out of the page <head> (Astro hoists plain CSS
 // imports); the stylesheet is injected only when the map actually loads.
 import leafletCssUrl from 'leaflet/dist/leaflet.css?url';
@@ -129,7 +129,7 @@ function initProjectMap() {
       if (card) card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
     }
     if (!p || p.lat == null) {
-      setStatus(fill(LABELS.messages.noPinTemplate, { projectName: p.name, phoneNational: mapCfg.contact.phoneNational }));
+      setStatus(p.directionsHref ? fill(LABELS.messages.directionsStatusTemplate, { projectName: p.name }) : fill(LABELS.messages.noPinTemplate, { projectName: p.name, phoneNational: mapCfg.contact.phoneNational }));
       return;
     }
     if (map && pan) {

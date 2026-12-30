@@ -5,7 +5,7 @@
   "id": "projects",
   "eyebrow": "By SLV Developers, Mysore",
   "heading": "Plots near Bannur Road, Mysore",
-  "lede": "Searching for residential sites or land in Mysore? Every project below is an SLV Developers project near Bannur Road, marketed by Chiranthan Realty. Locations and distances are as published on our Instagram; current availability is confirmed on enquiry, without guesswork.",
+  "lede": "Searching for residential sites or land in Mysore? Every project below is an SLV Developers project in Mysore, marketed by Chiranthan Realty. Locations are as published; current availability is confirmed on enquiry, without guesswork. Dejamma Layout is fully booked.",
   "filtersAriaLabel": "Filter projects",
   "filters": [
    {
@@ -19,24 +19,33 @@
    {
     "id": "enclave",
     "label": "Enclaves"
+   },
+   {
+    "id": "booked",
+    "label": "Booked"
    }
   ],
-  "filterCountAllTemplate": "Showing all {count} SLV projects near Bannur Road.",
+  "filterCountAllTemplate": "Showing all {count} SLV projects.",
   "filterCountTemplate": "Showing {count} {categoryLabel} project{plural} — tap All to see everything.",
   "filterCategoryLabels": {
    "signature": "signature",
-   "enclave": "enclave"
+   "enclave": "enclave",
+   "booked": "booked"
   },
   "localityAriaLabel": "Plot locations in Mysore",
   "localityCards": [
    {
     "id": "hanchya-vardhaman-nagar",
     "heading": "Sites in Hanchya & Vardhaman Nagar",
-    "text": "MyScape brings MUDA plots to Vardhaman Nagar, Hanchya — 1 km from Ring Road and 3 km from Bannur Road, near VTU College.",
+    "text": "MyScape brings MUDA plots to Vardhaman Nagar, Hanchya — 1 km from Ring Road and 3 km from Bannur Road, near VTU College. Dejamma Layout at Hanchya is fully booked — all 51 sites are booked.",
     "links": [
      {
       "label": "View MyScape plots →",
       "href": "#myscape"
+     },
+     {
+      "label": "Dejamma Layout (booked) →",
+      "href": "#dejamma"
      }
     ]
    },
@@ -497,7 +506,91 @@
     "pinNote": "Location on enquiry — no public pin",
     "search": "slv enclave enquiry"
    }
+  },
+  {
+   "status": "published",
+   "published": true,
+   "createdAt": "2026-12-30",
+   "updatedAt": "2026-12-30",
+   "sites": [],
+   "id": "dejamma",
+   "slug": "dejamma",
+   "name": "Dejamma Layout",
+   "shortName": "Dejamma Layout",
+   "category": "booked",
+   "enquiryLabel": "Dejamma Layout — All sites booked",
+   "footerLabel": "Dejamma Layout, Hanchya — All sites booked",
+   "tag": "All Sites Booked",
+   "illustrative": true,
+   "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27880%27%20height%3D%27550%27%20viewBox%3D%270%200%20880%20550%27%3E%3Crect%20width%3D%27880%27%20height%3D%27550%27%20fill%3D%27%23101820%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2755%27%20width%3D%27740%27%20height%3D%27350%27%20rx%3D%2718%27%20fill%3D%27%2316283a%27%20stroke%3D%27%23c9a86a%27%20stroke-width%3D%273%27%2F%3E%3Cg%20fill%3D%27%231e3a2f%27%20stroke%3D%27%23c9a86a%27%20stroke-opacity%3D%27.55%27%3E%3Crect%20x%3D%27120%27%20y%3D%2795%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27225%27%20y%3D%2795%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%2795%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27435%27%20y%3D%2795%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27540%27%20y%3D%2795%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27645%27%20y%3D%2795%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27163%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27225%27%20y%3D%27163%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27163%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27435%27%20y%3D%27163%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27540%27%20y%3D%27163%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27645%27%20y%3D%27163%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27231%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27225%27%20y%3D%27231%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27231%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27435%27%20y%3D%27231%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27540%27%20y%3D%27231%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27645%27%20y%3D%27231%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27299%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27225%27%20y%3D%27299%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27299%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27435%27%20y%3D%27299%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27540%27%20y%3D%27299%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3Crect%20x%3D%27645%27%20y%3D%27299%27%20width%3D%2788%27%20height%3D%2752%27%20rx%3D%276%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%27120%27%20y%3D%2795%27%20width%3D%2788%27%20height%3D%27256%27%20rx%3D%276%27%20fill%3D%27%2324513a%27%2F%3E%3Ctext%20x%3D%27164%27%20y%3D%27230%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2724%27%20fill%3D%27%23e8dcc0%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-90%20164%20230%29%27%3EPARK%3C%2Ftext%3E%3Ctext%20x%3D%2770%27%20y%3D%27485%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2742%27%20fill%3D%27%23f5f0e6%27%3EDejamma%20Layout%3C%2Ftext%3E%3Ctext%20x%3D%2772%27%20y%3D%27522%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2720%27%20letter-spacing%3D%273%27%20fill%3D%27%23c9a86a%27%3EHANCHYA%20%C2%B7%2051%20SITES%20%C2%B7%20ALL%20BOOKED%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "imageAlt": "Illustrative layout diagram for Dejamma Layout, Hanchya — all 51 sites booked",
+   "imageWidth": 880,
+   "imageHeight": 550,
+   "byline": "An SLV Developers Project · Provisional MDA layout",
+   "location": "Hanchya Village, Kasaba Hobli, Mysuru",
+   "descriptionHtml": "A 51-site residential layout by SLV at Hanchya (Sy. No. 137/1 &amp; 137/6, 2A-25G). <b>All sites are booked — no sites are available.</b> Provisional MDA layout, Resolution 62 dated 05-06-2026; this is not final approval.",
+   "facts": [
+    {
+     "label": "Status",
+     "value": "All 51 sites booked · No sites available"
+    },
+    {
+     "label": "Site sizes",
+     "value": "39 × 9×12 m (1,163 sq ft) · 12 × 9×15 m (1,453 sq ft)"
+    },
+    {
+     "label": "Facing",
+     "value": "East / west / south (approx. by road side)"
+    },
+    {
+     "label": "Park / CA",
+     "value": "Park 1,063 sqm (10%) · CA 532 sqm (5%)"
+    },
+    {
+     "label": "Roads",
+     "value": "9 m internal · East road 10 m, 18 m master-plan widening"
+    },
+    {
+     "label": "Approval",
+     "value": "Provisional MDA · Resolution 62, 05-06-2026"
+    }
+   ],
+   "approval": "provisional",
+   "approvalLabel": "Provisional MDA layout · Resolution 62, 05-06-2026",
+   "projectStatus": "booked",
+   "statusLabel": "All sites booked · No sites available",
+   "facing": "east-west-south",
+   "facingLabel": "East, west and south-facing sites (approx. by road side). All sites are booked.",
+   "totalSites": 51,
+   "sizesLabel": "51 sites · 9×12 m (1,163 sq ft) & 9×15 m (1,453 sq ft) · All booked",
+   "priceVisibility": "enquiry",
+   "pricePerSqft": null,
+   "priceLabel": "All sites booked",
+   "priceNote": "No sites available",
+   "mapPriceNote": "All 51 sites booked · No sites available",
+   "cardLinks": [
+    {
+     "label": "Directions",
+     "href": "https://maps.app.goo.gl/kUNjH6gGLzjqnPsH9?g_st=ic",
+     "icon": "pin"
+    }
+   ],
+   "brochure": null,
+   "shareTitle": "Dejamma Layout",
+   "shareText": "Dejamma Layout by SLV Developers, Hanchya, Mysuru — 51 sites, all sites booked. Provisional MDA layout, Resolution 62 dated 05-06-2026.",
+   "map": {
+    "area": "Hanchya Village, Kasaba Hobli, Mysuru",
+    "budget": "booked",
+    "detail": "51-site SLV layout at Hanchya (Sy. No. 137/1 & 137/6). All sites booked — no sites available. Provisional MDA layout, Resolution 62 dated 05-06-2026, not final approval.",
+    "distances": [],
+    "lat": null,
+    "lng": null,
+    "pin": "link",
+    "pinNote": "Directions link provided · All sites booked",
+    "directionsHref": "https://maps.app.goo.gl/kUNjH6gGLzjqnPsH9?g_st=ic",
+    "search": "dejamma layout hanchya kasaba hobli 137 booked sold out provisional mda"
+   }
   }
  ],
- "updatedAt": "2026-12-27"
+ "updatedAt": "2026-12-30"
 }

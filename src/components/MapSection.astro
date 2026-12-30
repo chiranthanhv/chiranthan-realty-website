@@ -16,12 +16,12 @@ const projects = projectsData.projects.filter((p) => p.published).map((p) => ({
   priceLabel: p.priceLabel, priceNote: p.mapPriceNote ?? p.priceNote,
   sizes: p.sizesLabel, detail: p.map.detail, distances: p.map.distances,
   brochure: p.brochure?.mapHref ?? null,
-  lat: p.map.lat, lng: p.map.lng, pin: p.map.pin, pinNote: p.map.pinNote,
+  lat: p.map.lat, lng: p.map.lng, pin: p.map.pin, pinNote: p.map.pinNote, directionsHref: p.map.directionsHref || null,
   search: p.map.search,
 }));
 const whatsappLink = (p) => waHref(fill(site.contact.messages.mapProjectTemplate, { projectName: p.name }));
-const directionsLink = (p) => (p.lat == null || p.lng == null)
-  ? null : fill(section.directionsUrlTemplate, { lat: p.lat, lng: p.lng });
+const directionsLink = (p) => p.directionsHref || ((p.lat == null || p.lng == null)
+  ? null : fill(section.directionsUrlTemplate, { lat: p.lat, lng: p.lng }));
 const clientData = {
   projects, landmarks,
   labels: {
@@ -86,7 +86,9 @@ const clientData = {
               <button type="button" class="mapCardMain" data-map-select={p.id}
                 aria-label={p.lat != null
                   ? fill(section.cardAriaShowTemplate, { projectName: p.name })
-                  : fill(section.cardAriaNoPinTemplate, { projectName: p.name })}>
+                  : p.directionsHref
+                    ? fill(section.cardAriaDirectionsTemplate, { projectName: p.name })
+                    : fill(section.cardAriaNoPinTemplate, { projectName: p.name })}>
                 <span class="mapCardTop">
                   <span class="mapCardName">{p.name}</span>
                   <span class="mapPinBadge" data-pin={p.pin}>{section.pinBadges[p.pin]}</span>

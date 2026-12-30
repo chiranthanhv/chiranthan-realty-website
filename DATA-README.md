@@ -18,7 +18,7 @@ a price or phone number in a component — there isn't one there to edit.
 | `src/data/seo.json` | Homepage title/meta/OG/Twitter/JSON-LD schema, blog index heading/meta/schema/labels, blog card + article labels/templates |
 | `src/data/hero.json` | Hero (image, heading, intro, CTAs, meta stats, footnote) and the trust strip (incl. "20 Layouts Completed by SLV") |
 | `src/data/about.json` | About section (roles, photo) and the "Why Chiranthan Realty" items |
-| `src/data/projects.json` | All 5 SLV projects: facts, prices, sizes, approvals, images, card links, brochures, share text, enquiry/footer labels, map fields, CRM-ready `sites[]`. Also projects-section copy, filters, locality cards, share-dialog labels/messages |
+| `src/data/projects.json` | All 6 SLV projects: facts, prices, sizes, approvals, images, card links, brochures, share text, enquiry/footer labels, map fields, CRM-ready `sites[]`. Also projects-section copy, filters, locality cards, share-dialog labels/messages |
 | `src/data/map.json` | Map section copy, search/filters/controls, pin badges, popup/action labels, status messages, tile layers, landmarks |
 | `src/data/showcase.json` | Reels section (cards reference `projects.json` by `projectId` for name + reel link) and Plots & Homes cards |
 | `src/data/documents.json` | Document-guide accordion items (EC, Mother Deed, Khata, MUDA myth) |
@@ -44,6 +44,11 @@ text and is escaped on render. Templates use `{placeholder}` tokens, e.g.
   ≈ ₹47.68 lakh; HDFC/ICICI loan tie-up is MyScape only.
 - MyDhāma: west-facing sites only, price on enquiry — never put a price.
 - MyVista, SLV Enclave: price/details on enquiry (`pricePerSqft: null`).
+- Dejamma Layout (Hanchya, Sy. No. 137/1 & 137/6, 51 sites): **all sites
+  booked, no sites available**, no price/brochure. Provisional MDA layout,
+  Resolution 62 dated 05-06-2026 — never claim final approval/RERA/ready
+  to register. Directions via the supplied Google Maps link only; no pin
+  coordinates or distances are published.
 - There is no Prithvi Enclave. Projects belong to SLV Developers;
   Chiranthan Realty markets them.
 - WhatsApp/call: 9019174520 (`site.json` → `contact`).
@@ -59,10 +64,10 @@ Every content record has a stable `id` (and `slug` for projects), a
 
 ### Projects (`projects.json` → `projects[]`)
 
-Stable IDs: `mysthala`, `myscape`, `mydhama`, `myvista`, `slv-enclave`.
+Stable IDs: `mysthala`, `myscape`, `mydhama`, `myvista`, `slv-enclave`, `dejamma`.
 Key fields: `id`, `slug`, `name`, `shortName`, `category`
 (`signature|enclave`), `approval` (`MUDA|DTCP|enquiry`), `projectStatus`
-(`upcoming|available|enquiry`), `status` (`published|draft`), `published`,
+(`upcoming|available|enquiry|booked`), `status` (`published|draft`), `published`,
 `totalSites` (known aggregate or `null`), `sizesLabel`, `facing` (where
 known), `priceVisibility` (`public|enquiry`), `pricePerSqft` (number or
 `null`), `priceLabel`, `priceNote`, `loanTieUp` (only where confirmed),

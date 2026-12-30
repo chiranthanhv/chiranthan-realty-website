@@ -70,7 +70,9 @@ export function createChatbot(data) {
   function answerProject(p, intent, lang) {
     const vars = { name: p.name, location: p.location || 'Location on enquiry', approvalLabel: p.approvalLabel || '', priceLabel: p.priceLabel || 'Price on enquiry', priceNote: p.priceNote || '', extra: priceExtra(p), distances: (p.distances || []).join(' · '), pinNote: p.pinNote || '', sizes: p.sizesLabel || 'On enquiry', facingText: p.facingText || 'Facing options are confirmed on enquiry for current availability.' };
     let text, links = [];
-    if (intent === 'location') {
+    if (p.projectStatus === 'booked' && ['availability', 'brochure'].includes(intent)) {
+      text = T('booked', lang, vars);
+    } else if (intent === 'location') {
       text = T('location', lang, vars);
       if (p.mapHref) links.push({ label: 'Open map / directions', href: p.mapHref });
       links.push({ label: 'View on project map', href: '/#map' });
@@ -80,6 +82,7 @@ export function createChatbot(data) {
     } else if (intent === 'availability') text = T('availability', lang, vars);
     else if (intent === 'facing') text = T('facing', lang, vars);
     else if (intent === 'size') text = T('size', lang, vars);
+    else if (p.projectStatus === 'booked') text = T('booked', lang, vars);
     else text = T(p.priceVisibility === 'public' && p.pricePerSqft ? 'pricePublic' : 'priceEnquiry', lang, vars);
     return { text, links, quickReplies: [
       { id: 'visit', label: 'Book site visit', text: 'Book a site visit for ' + p.shortName },
