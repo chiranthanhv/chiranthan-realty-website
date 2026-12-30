@@ -35,7 +35,7 @@ const shareClientData = { baseUrl: site.brand.baseUrl, storyPathTemplate: share.
       {projects.map((p) => (
       <ProjectCard id={p.id} category={p.category}>
         <div class="thumb" style={p.thumbStyle}><img src={p.image} alt={p.imageAlt} loading="lazy" width={p.imageWidth} height={p.imageHeight} decoding="async" style={p.imageStyle}><span class="tag">{p.tag}</span>{p.illustrative && <span class="illus">{section.illustrativeLabel}</span>}</div>
-        <div class="body"><h3>{p.name}</h3><p class="by">{p.byline}</p>
+        <div class="body">{p.logo && <img class="projLogo" src={p.logo} alt={p.logoAlt} loading="lazy" width={p.logoWidth} height={p.logoHeight} decoding="async">}<h3>{p.name}</h3><p class="by">{p.byline}</p>
           {p.location && <p class="loc">{p.location}</p>}
           <p class={p.descriptionClass === null ? undefined : 'desc'} set:html={p.descriptionHtml}></p>
           {p.facts.length > 0 && (

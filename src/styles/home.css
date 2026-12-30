@@ -369,3 +369,5 @@ form input::placeholder,form textarea::placeholder{color:#8f8774}
 .trust div{color:#181106}
 .trust small{color:#5c5344}
 .trust i{color:#8a6d3b}
+
+.card .projLogo{height:58px;width:auto;max-width:78%;object-fit:contain;object-position:left center;margin-bottom:14px}
